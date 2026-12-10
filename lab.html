@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pixel effects library</title>
+<meta name="robots" content="noindex" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Inter:wght@300;400;500&family=Playfair+Display:ital@1&display=swap" />
+<style>
+  :root { --ink:#141414; --grey:#8a8a85; --line:#e7e7e3; --paper:#fafaf8; --dark:#141414; --mono:'IBM Plex Mono', ui-monospace, Menlo, monospace; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:Inter, system-ui, sans-serif; background:var(--paper); color:var(--ink); -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 32px; }
+  header.top { padding:72px 0 40px; border-bottom:1px solid var(--line); }
+  .crumb { font-family:var(--mono); font-size:11px; color:var(--grey); }
+  .crumb b { font-weight:400; color:var(--ink); }
+  h1 { font-weight:400; font-size:clamp(2.2rem,4.6vw,3.6rem); letter-spacing:-.035em; line-height:1.02; margin:18px 0 14px; }
+  h1 i { font-family:'Playfair Display',serif; font-weight:400; }
+  .lead { color:#5d5d59; max-width:640px; line-height:1.55; font-size:15px; }
+  section.fx { padding:64px 0; border-bottom:1px solid var(--line); }
+  section.fx.dark { background:var(--dark); color:#f2f2ef; border-bottom-color:#222; }
+  .fx-head { display:grid; grid-template-columns:72px 1fr minmax(0,360px); gap:24px; align-items:start; margin-bottom:36px; }
+  .fx-n { font-family:var(--mono); font-size:11px; color:var(--grey); padding-top:6px; }
+  .fx-head h2 { font-weight:400; font-size:24px; letter-spacing:-.02em; }
+  .fx-head p { color:#6b6b66; font-size:14px; line-height:1.55; margin-top:6px; }
+  .dark .fx-head p { color:rgba(242,242,239,.55); }
+  .use { font-size:13px; line-height:1.55; color:#5d5d59; border-left:1px solid var(--line); padding-left:16px; }
+  .dark .use { color:rgba(242,242,239,.6); border-left-color:#2a2a2a; }
+  .use b { display:block; font-family:var(--mono); font-weight:400; font-size:10.5px; color:var(--grey); margin-bottom:6px; text-transform:lowercase; }
+  @media (max-width:860px) { .fx-head { grid-template-columns:1fr; gap:10px; } .use { border-left:0; padding-left:0; } }
+
+  /* 01 state grid */
+  .grid8 { display:grid; grid-template-columns:repeat(4,1fr); gap:36px 12px; }
+  .cell { display:flex; flex-direction:column; align-items:center; gap:12px; padding:18px 0; border-radius:14px; transition:background .4s; cursor:default; }
+  .cell:hover { background:rgba(0,0,0,.025); }
+  .dark .cell:hover { background:rgba(255,255,255,.04); }
+  .cell canvas.orb { width:76px; height:76px; color:var(--ink); }
+  .dark .cell canvas.orb { color:#f2f2ef; }
+  .lbl { font-size:12.5px; color:#6b6b66; }
+  .dark .lbl { color:rgba(242,242,239,.7); }
+  .lbl small { display:block; text-align:center; font-family:var(--mono); font-size:10px; color:#aaa; margin-top:3px; }
+  @media (max-width:640px) { .grid8 { grid-template-columns:repeat(2,1fr); } }
+
+  /* 02 single orb sequence */
+  .seq { display:flex; flex-direction:column; align-items:center; gap:18px; padding:30px 0 10px; }
+  .seq canvas.orb { width:132px; height:132px; color:#f2f2ef; }
+  .seq .orb-l { font-size:15px; color:rgba(242,242,239,.85); transition:opacity .18s, filter .18s; min-height:20px; }
+  .seq .orb-l.is-swap { opacity:0; filter:blur(2px); }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:8px; }
+  .chip { font:inherit; font-size:12px; padding:7px 12px; border-radius:999px; border:1px solid #2c2c2c; background:none; color:rgba(242,242,239,.6); cursor:pointer; transition:all .3s; }
+  .chip.on, .chip:hover { color:#fff; border-color:#555; }
+
+  /* 03 cubes + timeline */
+  .cubes { display:flex; gap:48px; flex-wrap:wrap; justify-content:center; }
+  canvas.cube { width:96px; height:96px; color:var(--ink); display:block; }
+  .tl { position:relative; display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:52px; }
+  .tl::before { content:""; position:absolute; left:28px; right:28px; top:28px; height:1px; background:var(--line); }
+  .tl-fill { position:absolute; left:28px; top:28px; height:1px; background:var(--ink); width:0; transition:width .9s cubic-bezier(.16,1,.3,1); }
+  .tl-step { position:relative; cursor:pointer; }
+  .tl-step canvas.cube { width:56px; height:56px; background:var(--paper); }
+  .tl-step h3 { font-weight:400; font-size:20px; letter-spacing:-.02em; margin-top:14px; }
+  .tl-step p { font-family:var(--mono); font-size:10.5px; color:var(--grey); margin-top:6px; }
+  @media (max-width:640px) { .tl { grid-template-columns:repeat(2,1fr); row-gap:28px; } .tl::before, .tl-fill { display:none; } }
+
+  /* 04 nav pixel progress */
+  .navdemo { position:relative; height:260px; border:1px solid var(--line); border-radius:18px; overflow:hidden; background:#fff; }
+  .navdemo .scroller { position:absolute; inset:0; overflow:auto; }
+  .navdemo .pill { position:sticky; top:14px; margin:0 auto; width:max-content; display:flex; gap:22px; align-items:center; padding:12px 26px 14px; border-radius:999px; background:rgba(255,255,255,.9); box-shadow:0 8px 30px rgba(0,0,0,.06), inset 0 0 0 1px rgba(0,0,0,.04); font-size:13px; color:#555; z-index:2; }
+  .navdemo .pill b { font-weight:600; color:var(--ink); letter-spacing:-.02em; display:flex; align-items:center; gap:8px; }
+  .navdemo .pill b canvas.orb { width:16px; height:16px; color:var(--ink); }
+  canvas.pbar { position:absolute; left:26px; right:26px; bottom:5px; height:4px; width:calc(100% - 52px); color:var(--ink); }
+  .navdemo .fake { padding:80px 40px 40px; }
+  .navdemo .fake div { height:110px; border-radius:12px; background:#f3f3f0; margin-bottom:16px; display:flex; align-items:center; padding-left:22px; font-family:var(--mono); font-size:11px; color:#aaa; }
+
+  /* 05 decode text */
+  .decode-row { display:flex; flex-direction:column; gap:26px; }
+  .decode { font-weight:400; font-size:clamp(2rem,5vw,4.2rem); letter-spacing:-.04em; line-height:1.05; position:relative; display:inline-block; cursor:pointer; }
+  .decode canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; color:var(--ink); }
+  .decode .txt { transition:opacity .5s ease; }
+  .hint { font-family:var(--mono); font-size:10.5px; color:var(--grey); }
+
+  /* 06 dither transition */
+  .dith { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; }
+  .dcard { position:relative; aspect-ratio:4/3; border-radius:16px; overflow:hidden; background:#1c1c1c; }
+  .dcard canvas { position:absolute; inset:0; width:100%; height:100%; }
+  .dcard .tg { position:absolute; left:14px; bottom:14px; display:flex; background:rgba(20,20,20,.55); backdrop-filter:blur(8px); border-radius:999px; padding:3px; }
+  .dcard .tg button { font:inherit; font-size:12px; color:rgba(255,255,255,.65); background:none; border:0; padding:6px 13px; border-radius:999px; cursor:pointer; }
+  .dcard .tg button.on { background:#fff; color:#111; }
+  @media (max-width:640px) { .dith { grid-template-columns:1fr; } }
+
+  /* 07 listening bars, 08 pixel field, 09 status */
+  .row3 { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .tile { border:1px solid var(--line); border-radius:16px; padding:22px; min-height:220px; display:flex; flex-direction:column; justify-content:space-between; gap:18px; background:#fff; }
+  .tile h4 { font-weight:400; font-size:15px; }
+  .tile p { font-size:12.5px; color:#77776f; line-height:1.5; }
+  canvas.eq { width:100%; height:70px; color:var(--ink); }
+  .field { position:relative; height:120px; border-radius:10px; overflow:hidden; }
+  canvas.pfield { position:absolute; inset:0; width:100%; height:100%; color:var(--ink); }
+  .status { display:inline-flex; align-items:center; gap:9px; font-size:13px; padding:8px 14px 8px 10px; border:1px solid var(--line); border-radius:999px; width:max-content; }
+  .status canvas.orb { width:18px; height:18px; color:var(--ink); }
+  @media (max-width:860px) { .row3 { grid-template-columns:1fr; } }
+
+  /* 10 map */
+  table.map { width:100%; border-collapse:collapse; font-size:14px; }
+  table.map td, table.map th { text-align:left; padding:14px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  table.map th { font-family:var(--mono); font-weight:400; font-size:10.5px; color:var(--grey); }
+  table.map td:first-child { color:var(--grey); font-family:var(--mono); font-size:11px; width:48px; }
+  footer { padding:40px 0 80px; font-family:var(--mono); font-size:11px; color:var(--grey); }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <p class="crumb">Illia › <b>lab.html</b></p>
+  <h1>Pixel effects <i>library</i></h1>
+  <p class="lead">One visual language for the whole site. Checker pixels on a sphere, a cube, a line or a word. Every piece works on white and on black and calms down under reduced motion. Each block says where it could live on the site. Hover things, most of them react.</p>
+</div></header>
+
+<!-- 01 -->
+<section class="fx"><div class="wrap">
+  <div class="fx-head"><span class="fx-n">01</span><div><h2>Thinking states, on white</h2><p>The eight states from the reference, plus three of ours. Hover a state and it turns toward the cursor.</p></div>
+  <p class="use"><b>where</b>Section orbs beside each breadcrumb, Process steps, a tiny one in the menu next to FeelmiX.</p></div>
+  <div class="grid8" id="g-light"></div>
+</div></section>
+
+<!-- 01b -->
+<section class="fx dark"><div class="wrap">
+  <div class="fx-head"><span class="fx-n">01b</span><div><h2>The same states, on black</h2><p>Light squares straight on the dark ground. No tiles.</p></div>
+  <p class="use"><b>where</b>Output section, the dark marquee band, the footer.</p></div>
+  <div class="grid8" id="g-dark"></div>
+</div></section>
+
+<!-- 02 -->
+<section class="fx dark"><div class="wrap">
+  <div class="fx-head"><span class="fx-n">02</span><div><h2>One orb, changing its mind</h2><p>A single sphere moves through the states, the way the reference does it. The label swaps softly. Click a chip to jump.</p></div>
+  <p class="use"><b>where</b>The Idea / Result switch in Explorations, a loading moment before a case opens, the contact form while it sends.</p></div>
+  <div class="seq" data-orb-host>
+    <canvas class="orb" id="seq-orb" data-state="think"></canvas>
+    <span class="orb-l" id="seq-l">Thinking…</span>
+    <div class="chips" id="seq-chips"></div>
+  </div>
+</div></section>
+
+<!-- 03 -->
+<section class="fx"><div class="wrap">
+  <div class="fx-head"><span class="fx-n">03</span><div><h2>Pixel cubes and a timeline</h2><p>The same checker pixels on a cube. Idle, assembling, spinning up and settled. Below, a process timeline where every step is a cube. Click or hover a step.</p></div>
+  <p class="use"><b>where</b>The Process timeline instead of the round dots. Done steps settle, the current one turns, the next ones wait as loose pixels.</p></div>
+  <div class="cubes">
+    <div class="cell"><canvas class="cube" data-mode="idle"></canvas><span class="lbl">idle<small>slow turn</small></span></div>
+    <div class="cell"><canvas class="cube" data-mode="assemble"></canvas><span class="lbl">assembling<small>pixels arrive</small></span></div>
+    <div class="cell"><canvas class="cube" data-mode="fast"></canvas><span class="lbl">working<small>spins up</small></span></div>
+    <div class="cell"><canvas class="cube" data-mode="done"></canvas><span class="lbl">settled<small>whole, still</small></span></div>
+    <div class="cell"><canvas class="cube" data-mode="wait"></canvas><span class="lbl">waiting<small>loose pixels</small></span></div>
+  </div>
+  <div class="tl" id="tl">
+    <span class="tl-fill"></span>
+    <div class="tl-step"><canvas class="cube" data-mode="done"></canvas><h3>Understand</h3><p>01 · the challenge</p></div>
+    <div class="tl-step"><canvas class="cube" data-mode="fast"></canvas><h3>Explore</h3><p>02 · the idea</p></div>
+    <div class="tl-step"><canvas class="cube" data-mode="wait"></canvas><h3>Shape</h3><p>03 · the approach</p></div>
+    <div class="tl-step"><canvas class="cube" data-mode="wait"></canvas><h3>Deliver</h3><p>04 · the result</p></div>
+  </div>
+</div></section>
+
+<!-- 04 -->
+<section class="fx"><div class="wrap">
+  <div class="fx-head"><span class="fx-n">04</span><div><h2>Under the menu</h2><p>A pixel progress line inside the menu pill fills as you scroll, its front edge flickers. A tiny orb beside the logo shows the state of the section you are in. Scroll inside the box.</p></div>
+  <p class="use"><b>where</b>The main menu pill. Quiet enough to stay on all the time.</p></div>
+  <div class="navdemo"><div class="scroller" id="nd-scroll">
+    <div class="pill"><span>Human</span><span>Process</span><b><canvas class="orb" id="nd-orb" data-state="think"></canvas>FeelmiX</b><span>Output</span><span>Connect</span><canvas class="pbar" id="nd-bar"></canvas></div>
+    <div class="fake"><div data-st="think">human · thinking</div><div data-st="search">process · searching</div><div data-st="generate">output · generating</div><div data-st="listen">connect · listening</div><div data-st="listen">end</div></div>
+  </div></div>
+</div></section>
+
+<!-- 05 -->
+<section class="fx"><div class="wrap">
+  <div class="fx-head"><span class="fx-n">05</span><div><h2>Words that resolve from pixels</h2><p>A heading arrives as loose squares and settles into type, once, when it scrolls into view. Click to replay.</p></div>
+  <p class="use"><b>where</b>Big section titles, at most one per section. Not the hero, it stays still.</p></div>
+  <div class="decode-row">
+    <div><span class="decode" data-decode><span class="txt">Think beyond the obvious.</span></span></div>
+    <div><span class="decode" data-decode><span class="txt">Let’s create what’s next.</span></span></div>
+    <p class="hint">click a line to replay</p>
+  </div>
+</div></section>
+
+<!-- 06 -->
+<section class="fx dark"><div class="wrap">
+  <div class="fx-head"><span class="fx-n">06</span><div><h2>Idea to result, through pixels</h2><p>The picture changes square by square in an ordered dither, like an old screen redrawing. Left is ordered, right grows from the centre.</p></div>
+  <p class="use"><b>where</b>The Idea / Result toggle on the Explorations cards.</p></div>
+  <div class="dith">
+    <div class="dcard" data-mode="bayer"><canvas></canvas><div class="tg"><button class="on" data-v="0">Idea</button><button data-v="1">Result</button></div></div>
+    <div class="dcard" data-mode="radial"><canvas></canvas><div class="tg"><button class="on" data-v="0">Idea</button><button data-v="1">Result</button></div></div>
+  </div>
+</div></section>
+
+<!-- 07-09 -->
+<section class="fx"><div class="wrap">
+  <div class="fx-head"><span class="fx-n">07–09</span><div><h2>Small pieces</h2><p>Three quieter parts made from the same pixels.</p></div>
+  <p class="use"><b>where</b>Connect, cards, status lines.</p></div>
+  <div class="row3">
+    <div class="tile" id="eq-tile"><div><h4>Listening</h4><p>Pixel columns rise like a voice. They lift higher while you hover. For Connect, beside the email.</p></div><canvas class="eq"></canvas></div>
+    <div class="tile"><div><h4>Pixel field</h4><p>A calm grid of squares. Near the cursor they turn and grow a little. For the Ways to start tiles or an empty case slot.</p></div><div class="field"><canvas class="pfield"></canvas></div></div>
+    <div class="tile"><div><h4>Status</h4><p>A tiny orb as a live dot. It breathes while open, it listens on hover. For the Connect line or the footer.</p></div><span class="status" data-orb-host data-orb-cue="listen:listening"><canvas class="orb" data-state="think"></canvas><span>open for projects</span></span></div>
+  </div>
+</div></section>
+
+<!-- 10 -->
+<section class="fx"><div class="wrap">
+  <div class="fx-head"><span class="fx-n">10</span><div><h2>Where I would put them</h2><p>A proposal, nothing is on the site yet except the orbs.</p></div><span></span></div>
+  <table class="map">
+    <tr><th>#</th><th>Block</th><th>Effect</th><th>Why</th></tr>
+    <tr><td>04</td><td>Menu pill</td><td>Pixel progress line under the links, tiny orb by the logo</td><td>Shows where you are without a new element</td></tr>
+    <tr><td>01</td><td>Human</td><td>Orb, thinking. Defining on the spec rows</td><td>Already there, keeps the voice</td></tr>
+    <tr><td>03</td><td>Process</td><td>Cube timeline instead of dots, cubes settle as you scroll</td><td>The process literally builds itself</td></tr>
+    <tr><td>05</td><td>Process title</td><td>Words resolve from pixels, once</td><td>One strong moment per section, no more</td></tr>
+    <tr><td>06</td><td>Explorations</td><td>Dither switch Idea to Result, with the single orb saying generating</td><td>Makes the idea to result story visible</td></tr>
+    <tr><td>01b</td><td>Output, marquee</td><td>Light orbs on black</td><td>Same system, dark ground</td></tr>
+    <tr><td>07–09</td><td>Connect</td><td>Listening bars by the email, status orb on open for projects</td><td>Feels like someone is there</td></tr>
+  </table>
+</div></section>
+
+<footer><div class="wrap">lab.html · vanilla canvas · respects reduced motion</div></footer>
+
+<script>
+(function () {
+  var S = [['think','Thinking'],['search','Searching'],['explore','Exploring'],['decide','Deciding'],['generate','Generating'],['extract','Extracting'],['accelerate','Accelerating'],['define','Defining'],['shape','Shaping','ours'],['deliver','Delivering','ours'],['listen','Listening','ours']];
+  ['g-light','g-dark'].forEach(function (id) {
+    var g = document.getElementById(id);
+    S.forEach(function (s) {
+      var d = document.createElement('div'); d.className = 'cell'; d.setAttribute('data-orb-host', '');
+      d.innerHTML = '<canvas class="orb" data-state="' + s[0] + '"></canvas><span class="lbl">' + s[1] + '<small>' + (s[2] || 'reference') + '</small></span>';
+      g.appendChild(d);
+    });
+  });
+  var c = document.getElementById('seq-chips');
+  S.forEach(function (s, i) { var b = document.createElement('button'); b.className = 'chip' + (i ? '' : ' on'); b.dataset.i = i; b.textContent = s[1]; c.appendChild(b); });
+  window.LAB_STATES = S;
+})();
+</script>
+<script src="orb.js" defer></script>
+<script src="lab.js" defer></script>
+</body>
+</html>
