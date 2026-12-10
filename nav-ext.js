@@ -1,29 +1,37 @@
-/* Menu file extensions: hidden by default. Hovering an item lets a small
-   extension fade in beside it and drift slowly through the formats
-   (.exe -> .bio -> .id -> .exe), then rest on the first while the cursor stays.
-   It sits out of the layout, so the menu never shifts. Mouse screens only. */
+/* Menu file extensions, on the same line as the word: hidden by default.
+   On hover a small grey extension fades in beside the word (Process.doc) and
+   rolls like a soft drum through the other formats (.doc -> .txt -> .md -> .doc),
+   then rests on the first while the cursor stays. Mouse screens only. */
 (function () {
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var STEP = 700, SWAP = 320;
+  var START = 650, HOLD = 900; // first roll after the fade-in, then one roll per HOLD ms
   document.querySelectorAll('.nav-in a').forEach(function (a) {
     var el = a.querySelector('.ext');
     if (!el) return;
-    var list = el.dataset.ext.split(','), timers = [];
-    var clear = function () { timers.forEach(clearTimeout); timers = []; };
-    var swapTo = function (text) {
-      el.classList.add('is-swap');
-      timers.push(setTimeout(function () { el.textContent = text; el.classList.remove('is-swap'); }, SWAP));
+    var list = el.dataset.ext.split(',');
+    var seq = list.concat(list[0]); // last cell repeats the first, so the drum ends where it began
+    el.textContent = '';
+    var roll = document.createElement('span');
+    roll.className = 'ext-roll';
+    seq.forEach(function (x) { var c = document.createElement('span'); c.textContent = '.' + x; roll.appendChild(c); });
+    el.appendChild(roll);
+    var timers = [];
+    var go = function (i, animate) {
+      roll.style.transition = animate ? '' : 'none';
+      roll.style.transform = 'translateY(' + (-i * 100 / seq.length) + '%)';
     };
+    var clear = function () { timers.forEach(clearTimeout); timers = []; };
     a.addEventListener('mouseenter', function () {
-      clear();
-      el.textContent = '.' + list[0];
-      el.classList.remove('is-swap');
+      clear(); go(0, false);
       el.classList.add('is-on');
       if (reduce) return;
-      var seq = list.slice(1).concat(list[0]); // ends on the default
-      seq.forEach(function (x, i) { timers.push(setTimeout(function () { swapTo('.' + x); }, STEP * (i + 1))); });
+      for (var i = 1; i < seq.length; i++) {
+        (function (k) { timers.push(setTimeout(function () { go(k, true); }, START + (k - 1) * HOLD)); })(i);
+      }
+      // back to cell 0 without motion (it shows the same text)
+      timers.push(setTimeout(function () { go(0, false); }, START + (seq.length - 1) * HOLD + 700));
     });
-    a.addEventListener('mouseleave', function () { clear(); el.classList.remove('is-on', 'is-swap'); });
+    a.addEventListener('mouseleave', function () { clear(); el.classList.remove('is-on'); });
   });
 })();
