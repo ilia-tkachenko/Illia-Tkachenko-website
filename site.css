@@ -32,7 +32,7 @@
   background-size:260% 100%; background-position:100% 0; transition:background-position 1.6s var(--ease2); }
 .nav-pill:has(.nav-in a:hover)::after { background-position:0% 0; }
 .nav-pill > * { position:relative; z-index:1; }
-.nav-side { overflow:hidden; width:150px; max-width:150px; transition:max-width 1s var(--ease2), width 1s var(--ease2), opacity .7s ease .15s; }
+.nav-side { overflow:hidden; width:176px; max-width:176px; transition:max-width 1s var(--ease2), width 1s var(--ease2), opacity .7s ease .15s; }
 .nav-side:first-of-type .nav-in { justify-content:flex-end; }
 .nav-in { display:flex; gap:2px; white-space:nowrap; }
 .nav-in a { padding:8px 13px; border-radius:9999px; font-size:13px; letter-spacing:-.01em; color:rgba(29,29,31,.72); transition:background .45s var(--ease2), color .45s var(--ease2); }
@@ -137,8 +137,8 @@
 @media (prefers-reduced-motion: reduce) { .marq-track { animation:none; } }
 
 /* ---- arrows: soft light sweep, nudge and fill on hover ---- */
-.s-statement .glass-pill, #lineup .glass-pill { background:rgba(255,255,255,.8); }
-.s-statement .glass-pill:hover, #lineup .glass-pill:hover { background:#fff; }
+.s-statement .glass-pill, #output .glass-pill { background:rgba(255,255,255,.8); }
+.s-statement .glass-pill:hover, #output .glass-pill:hover { background:#fff; }
 .gp-ic { overflow:hidden; transition:background .4s var(--ease), border-color .4s var(--ease), color .4s var(--ease); }
 .gp-ic svg { transition:transform .45s var(--ease); }
 .gp-ic::after { content:''; position:absolute; inset:-40%; pointer-events:none;
@@ -161,7 +161,7 @@
 @media (prefers-reduced-motion: reduce) {
   .fx-on .gp-ic::after, .fx-on .scroll-cap::after, .fx-on .glass-pill::before { animation:none; }
 }
-#lineup .r[id] , #direction, #idea, #sec-info, #footer { scroll-margin-top:96px; }
+#output .r[id] , #process, #human, #sec-info, #connect { scroll-margin-top:96px; }
 
 
 /* ---- hero right block: three quiet layers that match the headline's height ---- */
@@ -176,8 +176,8 @@
 .card-well { background:#f1f1f3; }
 .card-title { display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
 .card-num { font-size:12px; color:#a1a1a6; letter-spacing:.06em; }
-#lineup article { transition:transform .9s var(--ease2); }
-#lineup article:hover { transform:translateY(-6px); }
+#output article { transition:transform .9s var(--ease2); }
+#output article:hover { transform:translateY(-6px); }
 
 /* ---- footer links: slow fade, small slide and a line that draws in ---- */
 .ft a.dim-item { position:relative; width:max-content; }
