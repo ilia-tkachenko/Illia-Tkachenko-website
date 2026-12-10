@@ -548,7 +548,7 @@ a:focus-visible, button:focus-visible { outline:2px solid var(--accent); outline
 /* ---- menu file extensions: appear only on hover, as a small superscript beside the word ---- */
 .nav-in a { position:relative; transition:background .45s var(--ease2), color .45s var(--ease2), padding .6s var(--ease2); }
 .nav-in a:has(.ext.is-on) { padding-right:42px; }
-.nav-side { width:200px; max-width:200px; }
+.nav-side { width:180px; max-width:180px; }
 @media (max-width:480px) { .nav-side { width:130px; max-width:130px; } }
 .ext { position:absolute; left:calc(100% - 42px); top:8.4px; height:19.5px; display:flex; font-size:12px; line-height:19.5px;
   font-weight:400; letter-spacing:0; color:#9a9a94; white-space:nowrap; pointer-events:none; opacity:0; filter:blur(2px);
