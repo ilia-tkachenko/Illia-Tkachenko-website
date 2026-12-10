@@ -3,8 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FeelmiX · neural interface</title>
-    <meta name="claude:search" content="A light, white single-page hero site for a neural-interface brand called FeelmiX. The hero video of a person wearing a retro CRT headset is not autoplayed: moving the cursor left and right across the window scrubs the head turn, with eased seeking. Below the hero are a statement section, a numbered manifesto, three product cards, a dark info grid and a dark footer. Resembles a minimal Swiss-style tech brand landing page." />
+    <title>Illia Tkachenko · Creative Director, FeelmiX</title>
+    <meta name="description" content="Illia Tkachenko, Creative Director and founder of FeelmiX. Creative direction at the intersection of business, ideas and digital production." />
+    <meta property="og:title" content="Illia Tkachenko · Creative Director, FeelmiX" />
+    <meta property="og:description" content="Where ideas become solutions. Creative direction at the intersection of business, ideas and digital production." />
+    <meta property="og:type" content="website" />
+    <meta name="claude:search" content="Personal website of Illia Tkachenko, Creative Director and founder of FeelmiX. A white hero with a cursor-scrubbed video of a person in a retro CRT headset and the headline Where ideas become solutions, followed by four sections: HUMAN (introduction), PROCESS (four steps), OUTPUT (capabilities and selected work placeholders, dark) and CONNECT (contact)." />
     <link rel="stylesheet" href="tw.css" />
     <link rel="stylesheet" href="site.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -190,12 +194,12 @@
     <span id="top"></span>
     <header id="nav" class="nav" data-fx="nav">
       <nav class="nav-pill" aria-label="Main">
-        <div class="nav-side"><div class="nav-in"><a href="#human" data-section="human">HUMAN</a><a href="#process" data-section="process">PROCESS</a></div></div>
+        <div class="nav-side"><div class="nav-in"><a href="#human" data-section="human">Human</a><a href="#process" data-section="process">Process</a></div></div>
         <a class="nav-logo" href="#top" aria-label="FeelmiX home"><span class="logo-box"><img src="feelmix-logo-black.png" alt="FeelmiX" /><img src="feelmix-logo-white.png" alt="" /></span></a>
-        <div class="nav-side"><div class="nav-in"><a href="#output" data-section="output">OUTPUT</a><a href="#connect" data-section="connect">CONNECT</a></div></div>
+        <div class="nav-side"><div class="nav-in"><a href="#output" data-section="output">Output</a><a href="#connect" data-section="connect">Connect</a></div></div>
         <button class="nav-menu" id="menu-btn" aria-label="Menu"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/></svg></button>
       </nav>
-      <div class="nav-panel"><a href="#human" data-section="human">HUMAN</a><a href="#process" data-section="process">PROCESS</a><a href="#output" data-section="output">OUTPUT</a><a href="#connect" data-section="connect">CONNECT</a></div>
+      <div class="nav-panel" id="nav-panel"><a href="#human" data-section="human">Human</a><a href="#process" data-section="process">Process</a><a href="#output" data-section="output">Output</a><a href="#connect" data-section="connect">Connect</a></div>
     </header>
 
     <!-- ================= HERO ================= -->
@@ -235,156 +239,229 @@
         </div>
       </div>
 
+      <!-- HERO META: name + one-line introduction (corners on desktop, under the ticker on small screens) -->
+      <div class="hmeta" data-fx="hero-text">
+        <p class="hmeta-l anim fade" style="animation-delay:1.15s"><span class="hmeta-name">Illia Tkachenko</span><span>Creative Director &middot; FeelmiX</span></p>
+        <p class="hmeta-r anim fade" style="animation-delay:1.25s">Creative direction at the intersection of business, ideas and digital production.</p>
+      </div>
+
       <!-- SCROLL HINT -->
-      <a href="#human" aria-label="Scroll to the idea" class="scroll-hint absolute bottom-10 right-10 md:right-14 z-50">
+      <a href="#human" aria-label="Scroll to HUMAN" class="scroll-hint absolute bottom-10 right-10 md:right-14 z-50">
         <span class="scroll-cap w-8 h-12 rounded-full border border-neutral-300 flex items-start justify-center pt-2">
           <svg class="scroll-bounce w-4 h-4 text-neutral-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
         </span>
       </a>
     </section>
 
-    <!-- ================= STATEMENT ================= -->
-    <section id="human" class="s-statement">
+    <!-- ================= HUMAN ================= -->
+    <section id="human" class="sx s-human">
       <div class="wrap">
-        <p class="fx-fade" data-fx="fade"><span class="kicker pf">The idea</span></p>
-        <h2 class="s-head text-neutral-900" data-fx="mask">
-          <span class="font-playfair italic text-5xl sm:text-6xl md:text-7xl">Built to be felt,</span>
-          <span class="text-5xl sm:text-6xl md:text-7xl -mt-1" style="letter-spacing:-0.04em">not just used.</span>
-        </h2>
-        <p class="lede fx-fade" data-fx="fade" data-delay="120">What if the technology disappeared and <b class="hl">only the moment remained</b>? Three devices, one belief. <b class="hl">The best interface is the one you stop noticing.</b></p>
-        <a href="#output" class="glass-pill fx-fade" data-fx="fade" data-delay="260"><span class="gp-lbl">Explore the lineup</span><span class="gp-ic"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
+        <p class="sx-label fx-fade" data-fx="fade"><i class="sx-dot"></i><span class="n">01</span>Human</p>
+        <h2 class="h-xl" data-fx="mask"><span class="pf">Hello,</span> I&rsquo;m Illia.</h2>
+        <p class="h-sub fx-fade" data-fx="fade" data-delay="200">Creative Director. Independent by nature. Curious by default.</p>
+
+        <div class="hu-grid">
+          <!-- PLACEHOLDER: portrait. Swap .ph-box for <img src="..." alt="Illia Tkachenko"> when a photo is supplied. -->
+          <figure class="hu-portrait fx-fade" data-fx="fade" data-delay="120">
+            <div class="ph-box">
+              <span class="ph-frame" aria-hidden="true"></span>
+              <figcaption><span class="ph-tag">Placeholder</span><span class="ph-note">Portrait of Illia &mdash; to be supplied</span></figcaption>
+            </div>
+          </figure>
+          <div class="hu-copy">
+            <p class="hu-lead fx-fade" data-fx="fade">I&rsquo;m Illia Tkachenko, a <b class="hl">Creative Director</b> and the founder of <b class="hl">FeelmiX</b>.</p>
+            <div class="body-copy">
+              <p class="fx-fade" data-fx="fade" data-delay="80">I work at the intersection of business thinking, creative direction and digital production.</p>
+              <p class="fx-fade" data-fx="fade" data-delay="140">My approach starts with <b class="hl">understanding the challenge, not choosing a tool</b>. I connect ideas, people and capabilities to find the right way forward and turn it into something tangible.</p>
+              <p class="fx-fade" data-fx="fade" data-delay="200">Through FeelmiX, I work independently and collaborate with specialists when a project needs additional expertise.</p>
+              <p class="fx-fade" data-fx="fade" data-delay="260">The format can change. The goal stays the same: <b class="hl">create work that makes sense, looks right and delivers value.</b></p>
+            </div>
+            <dl class="hu-facts fx-fade" data-fx="fade" data-delay="200">
+              <div><dt>Role</dt><dd>Creative Director &amp; Founder</dd></div>
+              <div><dt>Practice</dt><dd>FeelmiX</dd></div>
+              <div><dt>Way of working</dt><dd>Independent, with specialists as needed</dd></div>
+              <!-- CONFIRM: location taken from the previous footer -->
+              <div><dt>Base</dt><dd>Da Nang, Vietnam &middot; working internationally</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="hu-trio">
+          <div class="trio-cell">
+            <span class="fx-rule" data-fx="rule" data-delay="0"></span>
+            <h3 data-fx="mask" data-delay="80">One perspective.</h3>
+            <p class="fx-fade" data-fx="fade" data-delay="220">Personal involvement and responsibility for the creative direction.</p>
+          </div>
+          <div class="trio-cell">
+            <span class="fx-rule" data-fx="rule" data-delay="120"></span>
+            <h3 data-fx="mask" data-delay="200">The right people.</h3>
+            <p class="fx-fade" data-fx="fade" data-delay="340">Specialists brought in when the project needs them, wherever they are.</p>
+          </div>
+          <div class="trio-cell">
+            <span class="fx-rule" data-fx="rule" data-delay="240"></span>
+            <h3 data-fx="mask" data-delay="320">A flexible way to make things happen.</h3>
+            <p class="fx-fade" data-fx="fade" data-delay="460">AI-assisted, traditional CGI/VFX or hybrid, depending on the challenge.</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- ================= MARQUEE ================= -->
+    <!-- ================= MARQUEE: bridge from HUMAN into PROCESS ================= -->
     <section class="marq" aria-hidden="true">
       <div class="marq-track">
-        <div class="marq-set"><span>Interfaces that disappear</span><i class="dot"></i><span>Feel before you touch</span><i class="dot"></i><span>Calm by design</span><i class="dot"></i><span>Less screen, more life</span><i class="dot"></i><span>Thought becomes action</span><i class="dot"></i><span>Designed for the senses</span><i class="dot"></i></div>
-        <div class="marq-set"><span>Interfaces that disappear</span><i class="dot"></i><span>Feel before you touch</span><i class="dot"></i><span>Calm by design</span><i class="dot"></i><span>Less screen, more life</span><i class="dot"></i><span>Thought becomes action</span><i class="dot"></i><span>Designed for the senses</span><i class="dot"></i></div>
+        <div class="marq-set"><span>Business challenge <em class="pf">first</em></span><i class="dot"></i><span>Creative thinking <em class="pf">second</em></span><i class="dot"></i><span>Tools and execution <em class="pf">follow</em></span><i class="dot"></i><span>The direction stays clear</span><i class="dot"></i></div>
+        <div class="marq-set"><span>Business challenge <em class="pf">first</em></span><i class="dot"></i><span>Creative thinking <em class="pf">second</em></span><i class="dot"></i><span>Tools and execution <em class="pf">follow</em></span><i class="dot"></i><span>The direction stays clear</span><i class="dot"></i></div>
       </div>
     </section>
 
-    <!-- ================= DIRECTION ================= -->
-    <section id="process" class="s-dir" data-nav="dark">
-      <div class="wrap dir-grid">
-        <div class="dir-left">
-          <h2 class="dir-title" data-fx="mask"><span class="font-playfair italic">Our</span> direction.</h2>
-          <p class="dir-copy fx-fade" data-fx="fade" data-delay="140">FeelmiX builds technology that steps back. <b class="hl">Smaller, quieter devices</b> that read intent instead of asking for attention. No screens to stare at, no menus to learn. Just <b class="hl">sound, play and presence</b>.</p>
-          <div class="dir-cta fx-fade" data-fx="fade" data-delay="260"><a href="#output" class="glass-pill"><span class="gp-lbl">Discover the new neural interface</span><span class="gp-ic"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a></div>
-        </div>
-        <div class="dir-right sib-dim">
-          <div class="dir-row dim-item">
-            <span class="fx-rule" data-fx="rule" data-delay="0"></span>
-            <span class="dir-num fx-fade" data-fx="fade" data-delay="200">0.1</span>
-            <div>
-              <h3 data-fx="mask" data-delay="100" class="font-playfair italic dir-h">Mission</h3>
-              <p class="fx-fade dir-cap" data-fx="fade" data-delay="320">Smaller, faster neural tools that fade into daily life.</p>
-            </div>
-          </div>
-          <div class="dir-row dim-item">
-            <span class="fx-rule" data-fx="rule" data-delay="120"></span>
-            <span class="dir-num fx-fade" data-fx="fade" data-delay="320">0.2</span>
-            <div>
-              <h3 data-fx="mask" data-delay="220" class="font-playfair italic dir-h">Vision</h3>
-              <p class="fx-fade dir-cap" data-fx="fade" data-delay="440">Lead the era of invisible, thought-driven computing.</p>
-            </div>
-          </div>
-          <div class="dir-row dim-item">
-            <span class="fx-rule" data-fx="rule" data-delay="240"></span>
-            <span class="dir-num fx-fade" data-fx="fade" data-delay="440">0.3</span>
-            <div>
-              <h3 data-fx="mask" data-delay="340" class="font-playfair italic dir-h">Ambition</h3>
-              <p class="fx-fade dir-cap" data-fx="fade" data-delay="560">Make the interface vanish entirely.</p>
-            </div>
-          </div>
-          <span class="fx-rule dir-rule-end" data-fx="rule" data-delay="360"></span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= PRODUCTS ================= -->
-    <section id="output" class="w-full bg-[#f5f5f7] transition-colors duration-700 py-32">
+    <!-- ================= PROCESS ================= -->
+    <section id="process" class="sx s-process">
       <div class="wrap">
-        <div class="hl-head">
-          <h2 class="hl-title" data-fx="mask">Take a closer <em class="pf">look.</em></h2>
-          <a href="#human" class="glass-pill fx-fade" data-fx="fade" data-delay="200"><span class="gp-lbl">The idea</span><span class="gp-ic"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
+        <p class="sx-label fx-fade" data-fx="fade"><i class="sx-dot"></i><span class="n">02</span>Process</p>
+        <div class="pr-head">
+          <h2 class="h-xl" data-fx="mask">Think <span class="pf">beyond</span> the obvious.</h2>
+          <div class="body-copy">
+            <p class="pr-lead fx-fade" data-fx="fade" data-delay="120">Every project starts with a reason.</p>
+            <p class="fx-fade" data-fx="fade" data-delay="180">Before choosing a format, technology or production method, I look at <b class="hl">the challenge, the audience and what the work needs to achieve.</b></p>
+            <p class="fx-fade" data-fx="fade" data-delay="240">Then I connect the creative idea with the right execution strategy.</p>
+            <p class="fx-fade" data-fx="fade" data-delay="300">The process is flexible. <b class="hl">The direction stays clear.</b></p>
+          </div>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <div class="r" id="card-hear" data-delay="0">
-            <article class="group rounded-[28px] bg-white p-4 aspect-[4/5] flex flex-col transition-all duration-300 ease-out">
-              <div class="relative flex-1 rounded-xl overflow-hidden card-well">
-                <div data-fx="parallax" data-speed="-46" class="absolute inset-0">
-                  <img src="cards/hear.jpg" alt="White over-ear headphones with black cushions" loading="lazy" class="absolute inset-0 w-full h-full object-contain p-6 mix-blend-multiply transition-transform duration-[1.4s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.07]" />
-                </div>
-              </div>
-              <div class="px-2 pt-5">
-                <div class="card-title"><h3 class="text-xl text-neutral-900">Hear</h3><span class="card-num">0.1</span></div>
-                <p class="text-neutral-500 text-sm mt-2 leading-snug min-h-10">Over-ear sound that fades away and leaves only the music.</p>
-              </div>
-            </article>
+
+        <div class="steps-wrap">
+        <span class="steps-line fx-rule" data-fx="rule" aria-hidden="true"></span>
+        <ol class="steps">
+          <li class="step fx-fade" data-fx="fade" data-delay="150">
+            <span class="st-node" aria-hidden="true"></span>
+            <span class="st-num">01</span>
+            <h3 class="st-h">Understand</h3>
+            <p class="st-p">Understand the business challenge, context, audience and objectives.</p>
+            <span class="st-tag">The challenge</span>
+          </li>
+          <li class="step fx-fade" data-fx="fade" data-delay="350">
+            <span class="st-node" aria-hidden="true"></span>
+            <span class="st-num">02</span>
+            <h3 class="st-h">Explore</h3>
+            <p class="st-p">Find the right angle, idea and creative direction.</p>
+            <span class="st-tag">The idea</span>
+          </li>
+          <li class="step fx-fade" data-fx="fade" data-delay="550">
+            <span class="st-node" aria-hidden="true"></span>
+            <span class="st-num">03</span>
+            <h3 class="st-h">Shape</h3>
+            <p class="st-p">Build the right approach, select the tools and bring together the capabilities the project needs.</p>
+            <span class="st-tag">The approach</span>
+          </li>
+          <li class="step fx-fade" data-fx="fade" data-delay="750">
+            <span class="st-node" aria-hidden="true"></span>
+            <span class="st-num">04</span>
+            <h3 class="st-h">Deliver</h3>
+            <p class="st-p">Turn the direction into a finished result, keeping quality, purpose and practical constraints in focus.</p>
+            <span class="st-tag">The result</span>
+          </li>
+        </ol>
+        </div>
+
+        <p class="pr-quote" data-fx="scrub" data-mode="color">The best solution isn&rsquo;t always the most complicated one. It&rsquo;s the one that works.</p>
+      </div>
+    </section>
+
+    <!-- ================= OUTPUT ================= -->
+    <section id="output" class="sx s-output" data-nav="dark">
+      <div class="wrap">
+        <p class="sx-label fx-fade" data-fx="fade"><i class="sx-dot"></i><span class="n">03</span>Output</p>
+        <h2 class="h-xl" data-fx="mask">From direction <span class="pf">to delivery.</span></h2>
+        <p class="h-sub fx-fade" data-fx="fade" data-delay="200">Different tools. One creative direction.</p>
+
+        <div class="out-intro">
+          <p class="out-lead fx-fade" data-fx="fade">The right solution can take many forms.</p>
+          <div class="body-copy">
+            <p class="fx-fade" data-fx="fade" data-delay="80">From CGI and VFX to AI-assisted production and digital experiences, I combine creative direction with the production approach that best fits the project.</p>
+            <p class="fx-fade" data-fx="fade" data-delay="140">Sometimes that means building everything through a traditional pipeline. Sometimes AI can make the process faster or open up new possibilities. Sometimes the strongest result comes from combining both.</p>
+            <p class="fx-fade" data-fx="fade" data-delay="200"><b class="hl">The technology serves the idea. Never the other way around.</b></p>
           </div>
-          <div class="r" id="card-play" data-delay="100">
-            <article class="group rounded-[28px] bg-white p-4 aspect-[4/5] flex flex-col transition-all duration-300 ease-out">
-              <div class="relative flex-1 rounded-xl overflow-hidden card-well">
-                <div data-fx="parallax" data-speed="-72" class="absolute inset-0">
-                  <img src="cards/play.jpg" alt="White handheld game console with a dark screen" loading="lazy" class="absolute inset-0 w-full h-full object-contain p-6 mix-blend-multiply transition-transform duration-[1.4s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.07]" />
-                </div>
-              </div>
-              <div class="px-2 pt-5">
-                <div class="card-title"><h3 class="text-xl text-neutral-900">Play</h3><span class="card-num">0.2</span></div>
-                <p class="text-neutral-500 text-sm mt-2 leading-snug min-h-10">A pocket console with a screen that never gets in the way.</p>
-              </div>
-            </article>
+        </div>
+
+        <!-- Capability system: one constant (direction) + tools chosen per project -->
+        <div class="cap">
+          <div class="cap-lead">
+            <p class="cap-k fx-fade" data-fx="fade"><i class="sx-dot"></i>The constant</p>
+            <h3 class="cap-h" data-fx="mask"><span class="pf">Creative</span> direction</h3>
+            <p class="cap-p fx-fade" data-fx="fade" data-delay="160">Concept development, visual storytelling, art direction and creative supervision.</p>
           </div>
-          <div class="r" id="card-feel" data-delay="200">
-            <article class="group rounded-[28px] bg-white p-4 aspect-[4/5] flex flex-col transition-all duration-300 ease-out">
-              <div class="relative flex-1 rounded-xl overflow-hidden card-well">
-                <div data-fx="parallax" data-speed="-54" class="absolute inset-0">
-                  <img src="cards/feel.jpg" alt="Pair of white egg-shaped speakers" loading="lazy" class="absolute inset-0 w-full h-full object-contain p-6 mix-blend-multiply transition-transform duration-[1.4s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.07]" />
-                </div>
-              </div>
-              <div class="px-2 pt-5">
-                <div class="card-title"><h3 class="text-xl text-neutral-900">Feel</h3><span class="card-num">0.3</span></div>
-                <p class="text-neutral-500 text-sm mt-2 leading-snug min-h-10">Speakers that fill the room without taking it over.</p>
-              </div>
+          <div class="cap-tools">
+            <p class="cap-k fx-fade" data-fx="fade">The tools &mdash; chosen per project</p>
+            <div class="cap-list sib-dim">
+              <div class="cap-row dim-item fx-fade" data-fx="fade" data-delay="0"><span class="cap-n">01</span><h4 class="cap-name">CGI &amp; 3D</h4><p class="cap-d">3D visuals, product imagery, look development, animation and realistic digital environments.</p></div>
+              <div class="cap-row dim-item fx-fade" data-fx="fade" data-delay="100"><span class="cap-n">02</span><h4 class="cap-name">VFX &amp; Motion</h4><p class="cap-d">Visual effects, simulations, compositing, motion design and hybrid production.</p></div>
+              <div class="cap-row dim-item fx-fade" data-fx="fade" data-delay="200"><span class="cap-n">03</span><h4 class="cap-name">AI-assisted production</h4><p class="cap-d">AI visual development, image and video generation, experimentation and hybrid AI/CGI workflows.</p></div>
+              <div class="cap-row dim-item fx-fade" data-fx="fade" data-delay="300"><span class="cap-n">04</span><h4 class="cap-name">Digital experiences</h4><p class="cap-d">Digital characters, immersive visuals, interactive concepts and new forms of visual communication.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Selected work. ALL SLOTS ARE PLACEHOLDERS: images are existing site assets used as stand-ins,
+             not confirmed projects. Each slot takes an <img> or a <video muted loop playsinline> in .wk-par. -->
+        <div class="work">
+          <div class="work-head">
+            <h3 class="work-title" data-fx="mask">Selected <span class="pf">work</span></h3>
+            <p class="fx-fade" data-fx="fade" data-delay="150"><span class="ph-tag ph-tag--dark">Placeholder</span> Project slots wait for confirmed projects. Visuals are temporary stand-ins from the current site.</p>
+          </div>
+          <div class="work-grid">
+            <article class="wk wk-a r" data-delay="0">
+              <div class="wk-media"><div class="wk-par" data-fx="parallax" data-speed="-28"><img src="hero-poster-sm.jpg" alt="Placeholder visual: still from the hero video" loading="lazy" /></div></div>
+              <div class="wk-meta"><span class="wk-num">01</span><h4 class="wk-title">[Project title]</h4><p class="wk-desc">[One line on the challenge and the idea.]</p><p class="wk-info"><span class="wk-chip">Role: [to confirm]</span><span class="wk-chip">Approach: [e.g. digital character]</span></p></div>
+            </article>
+            <article class="wk wk-b r" data-delay="120">
+              <div class="wk-media"><div class="wk-par" data-fx="parallax" data-speed="-40"><img src="cards/hear.jpg" alt="Placeholder visual: product image from the current site" loading="lazy" /></div></div>
+              <div class="wk-meta"><span class="wk-num">02</span><h4 class="wk-title">[Project title]</h4><p class="wk-desc">[One line on the challenge and the idea.]</p><p class="wk-info"><span class="wk-chip">Role: [to confirm]</span><span class="wk-chip">Approach: [e.g. CGI / 3D]</span></p></div>
+            </article>
+            <article class="wk wk-c r" data-delay="0">
+              <div class="wk-media"><div class="wk-par" data-fx="parallax" data-speed="-40"><img src="cards/play.jpg" alt="Placeholder visual: product image from the current site" loading="lazy" /></div></div>
+              <div class="wk-meta"><span class="wk-num">03</span><h4 class="wk-title">[Project title]</h4><p class="wk-desc">[One line on the challenge and the idea.]</p><p class="wk-info"><span class="wk-chip">Role: [to confirm]</span><span class="wk-chip">Approach: [e.g. AI-assisted]</span></p></div>
+            </article>
+            <article class="wk wk-d r" data-delay="120">
+              <div class="wk-media"><div class="wk-par" data-fx="parallax" data-speed="-28"><img src="cards/feel.jpg" alt="Placeholder visual: product image from the current site" loading="lazy" /></div></div>
+              <div class="wk-meta"><span class="wk-num">04</span><h4 class="wk-title">[Project title]</h4><p class="wk-desc">[One line on the challenge and the idea.]</p><p class="wk-info"><span class="wk-chip">Role: [to confirm]</span><span class="wk-chip">Approach: [e.g. hybrid production]</span></p></div>
             </article>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= INFO ================= -->
-    <section id="sec-info" data-nav="dark" class="w-full bg-[#0f1012] text-[#f2f2f4] transition-colors duration-700">
-      <div class="wrap grid sm:grid-cols-2 lg:grid-cols-4 gap-y-12 gap-x-8 py-32">
-        <div>
-          <p class="fx-fade text-white/40 text-sm mb-2" data-fx="fade" data-delay="0">Industries</p>
-          <p data-fx="mask" data-delay="150" class="text-white text-lg tracking-[-0.02em]">Neural &amp; Wearable</p>
+    <!-- ================= CONNECT ================= -->
+    <section id="connect" class="sx s-connect">
+      <div class="wrap">
+        <p class="sx-label fx-fade" data-fx="fade"><i class="sx-dot"></i><span class="n">04</span>Connect</p>
+        <h2 class="h-xxl" data-fx="mask"><span class="pf">Let&rsquo;s create</span> what&rsquo;s next.</h2>
+        <div class="cn-rule"><span class="fx-rule" data-fx="rule" data-delay="300"></span></div>
+        <div class="cn-grid">
+          <div class="cn-copy">
+            <p class="cn-lead fx-fade" data-fx="fade">Have a business challenge, an idea or a project in mind?</p>
+            <p class="body-copy fx-fade" data-fx="fade" data-delay="100">Let&rsquo;s explore what we can create together.</p>
+            <!-- TODO: point to mailto: once the email is confirmed -->
+            <a href="#cn-email" class="glass-pill fx-fade" data-fx="fade" data-delay="200"><span class="gp-lbl">Start a conversation</span><span class="gp-ic"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
+          </div>
+          <!-- CONTACTS: placeholders until real channels are confirmed. Rows become <a> links then. -->
+          <ul class="cn-list fx-fade" data-fx="fade" data-delay="150">
+            <li id="cn-email" class="cn-row"><span class="cn-k">Email</span><span class="cn-v is-ph">[email to be confirmed]</span></li>
+            <li class="cn-row"><span class="cn-k">LinkedIn</span><span class="cn-v is-ph">[profile link to be confirmed]</span></li>
+            <li class="cn-row"><span class="cn-k">FeelmiX</span><span class="cn-v">feelmix.com <span class="cn-note">confirm</span></span></li>
+            <li class="cn-row"><span class="cn-k">Based in</span><span class="cn-v">Da Nang, Vietnam &middot; working internationally</span></li>
+          </ul>
         </div>
-        <div>
-          <p class="fx-fade text-white/40 text-sm mb-2" data-fx="fade" data-delay="100">Core Business</p>
-          <p data-fx="mask" data-delay="250" class="text-white text-lg tracking-[-0.02em]">Invisible Computing</p>
-        </div>
-        <div>
-          <p class="fx-fade text-white/40 text-sm mb-2" data-fx="fade" data-delay="200">Domain</p>
-          <p data-fx="mask" data-delay="350" class="text-white text-lg tracking-[-0.02em]">feelmix.com</p>
-        </div>
-        <div>
-          <p class="fx-fade text-white/40 text-sm mb-2" data-fx="fade" data-delay="300">Approach</p>
-          <p data-fx="mask" data-delay="450" class="text-white text-lg tracking-[-0.02em]">Pro-Human</p>
-        </div>
+        <p class="cn-close fx-fade" data-fx="fade">Good ideas start with a conversation.</p>
       </div>
     </section>
 
     <!-- ================= FOOTER ================= -->
-    <footer id="connect" data-nav="dark" class="ft">
+    <footer data-nav="dark" class="ft">
       <div class="wrap">
-        <div class="ft-cols">
-          <div class="ft-brand"><img src="feelmix-logo-white.png" alt="FeelmiX" /><p>Where mind meets machine.</p></div>
-          <div class="sib-dim"><h4>Lineup</h4><a href="#card-hear" class="dim-item">Hear</a><a href="#card-play" class="dim-item">Play</a><a href="#card-feel" class="dim-item">Feel</a></div>
-          <div class="sib-dim"><h4>Explore</h4><a href="#" class="dim-item">System</a><a href="#" class="dim-item">Neural</a><a href="#" class="dim-item">Interface</a><a href="#" class="dim-item">Updates</a></div>
-          <div class="sib-dim"><h4>Company</h4><a href="#" class="dim-item">About</a><a href="#" class="dim-item">Journal</a><a href="#" class="dim-item">Careers</a><a href="#" class="dim-item">Contact</a></div>
+        <div class="ft-row">
+          <div class="ft-brand"><img src="feelmix-logo-white.png" alt="FeelmiX" /><p>Illia Tkachenko &mdash; Creative Director, FeelmiX.</p></div>
+          <nav class="ft-nav sib-dim" aria-label="Footer"><a href="#human" class="dim-item">Human</a><a href="#process" class="dim-item">Process</a><a href="#output" class="dim-item">Output</a><a href="#connect" class="dim-item">Connect</a></nav>
         </div>
-        <div class="ft-legal"><span>&#169; 2026 FeelmiX. All rights reserved.</span><span>Da Nang, Vietnam</span></div>
+        <div class="ft-legal"><span>&#169; 2026 Illia Tkachenko &middot; FeelmiX</span><span>Da Nang, Vietnam</span></div>
         <img class="ft-mark" data-fx="footer-mark" src="feelmix-logo-white.png" alt="" aria-hidden="true" />
       </div>
     </footer>
@@ -820,6 +897,20 @@ function initScrollFx() {
         if (!el) return;
         var line = 'marketing-minded · creatively driven · built to deliver · ';
         el.textContent = line + line;
+      })();
+    </script>
+    <script>
+      /* Mobile menu: keep aria-expanded in sync, close on Escape or a tap outside. */
+      (function () {
+        var nav = document.getElementById('nav');
+        var btn = document.getElementById('menu-btn');
+        if (!nav || !btn) return;
+        btn.setAttribute('aria-expanded', 'false');
+        btn.setAttribute('aria-controls', 'nav-panel');
+        var sync = function () { btn.setAttribute('aria-expanded', nav.classList.contains('open') ? 'true' : 'false'); };
+        new MutationObserver(sync).observe(nav, { attributes: true, attributeFilter: ['class'] });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') nav.classList.remove('open'); });
+        document.addEventListener('click', function (e) { if (!nav.contains(e.target)) nav.classList.remove('open'); });
       })();
     </script>
   </body>
