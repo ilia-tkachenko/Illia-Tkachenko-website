@@ -22,15 +22,15 @@
       body { margin: 0; }
       .font-playfair, .font-playfair *, .pf, .pf * { font-family: 'Playfair Display', serif; }
       /* signal line: one slow, continuous line that emerges from and dissolves into the white */
-      .hero-sig{position:absolute;top:100%;left:0;right:0;margin-top:-2px;display:flex;justify-content:center;pointer-events:none;}
+      .hero-sig{position:absolute;top:100%;left:0;right:0;margin-top:12px;display:flex;justify-content:center;pointer-events:none;}
       .sig-wrap{display:flex;align-items:center;justify-content:center;gap:5px;}
       /* static brackets framing the line — they echo the housing of the CRT screen */
       .sig-br{font-size:15px;font-weight:200;line-height:1;color:#b3b3ad;}
-      .sig-win{position:relative;width:150px;max-width:56vw;height:18px;overflow:hidden;
-        -webkit-mask-image:linear-gradient(to right, transparent 0, #000 17%, #000 83%, transparent 100%);
-        mask-image:linear-gradient(to right, transparent 0, #000 17%, #000 83%, transparent 100%);}
+      .sig-win{position:relative;width:200px;max-width:60vw;height:18px;overflow:hidden;
+        -webkit-mask-image:linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%);
+        mask-image:linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%);}
       .sig-track{position:absolute;top:0;left:0;height:100%;display:flex;align-items:center;width:max-content;white-space:nowrap;
-        font-size:12.5px;font-weight:400;letter-spacing:0;color:#7a7a75;
+        font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-size:11.5px;font-weight:400;letter-spacing:0;color:#6f6f6a;
         animation:sigCrawl 26s linear infinite;}
       @keyframes sigCrawl{from{transform:translateX(0);}to{transform:translateX(-50%);}}
       @media (prefers-reduced-motion:reduce){ .sig-track{animation:none;} }
