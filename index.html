@@ -295,29 +295,33 @@
         <div class="steps-wrap">
         <span class="steps-line fx-rule" data-fx="rule" aria-hidden="true"></span>
         <ol class="steps">
-          <li class="step fx-fade" data-fx="fade" data-delay="150">
+          <li data-orb-host class="step fx-fade" data-fx="fade" data-delay="150">
             <span class="st-node" aria-hidden="true"></span>
+            <span class="orb-wrap"><canvas class="orb" data-state="search" aria-hidden="true"></canvas><span class="orb-l">searching</span></span>
             <span class="st-num">01</span>
             <h3 class="st-h">Understand</h3>
             <p class="st-p">The business, the audience, the goal.</p>
             <span class="st-tag">The challenge</span>
           </li>
-          <li class="step fx-fade" data-fx="fade" data-delay="350">
+          <li data-orb-host class="step fx-fade" data-fx="fade" data-delay="350">
             <span class="st-node" aria-hidden="true"></span>
+            <span class="orb-wrap"><canvas class="orb" data-state="explore" aria-hidden="true"></canvas><span class="orb-l">exploring</span></span>
             <span class="st-num">02</span>
             <h3 class="st-h">Explore</h3>
             <p class="st-p">The angle and the idea.</p>
             <span class="st-tag">The idea</span>
           </li>
-          <li class="step fx-fade" data-fx="fade" data-delay="550">
+          <li data-orb-host class="step fx-fade" data-fx="fade" data-delay="550">
             <span class="st-node" aria-hidden="true"></span>
+            <span class="orb-wrap"><canvas class="orb" data-state="shape" aria-hidden="true"></canvas><span class="orb-l">shaping</span></span>
             <span class="st-num">03</span>
             <h3 class="st-h">Shape</h3>
             <p class="st-p">The approach and the right tools.</p>
             <span class="st-tag">The approach</span>
           </li>
-          <li class="step fx-fade" data-fx="fade" data-delay="750">
+          <li data-orb-host class="step fx-fade" data-fx="fade" data-delay="750">
             <span class="st-node" aria-hidden="true"></span>
+            <span class="orb-wrap"><canvas class="orb" data-state="deliver" aria-hidden="true"></canvas><span class="orb-l">delivering</span></span>
             <span class="st-num">04</span>
             <h3 class="st-h">Deliver</h3>
             <p class="st-p">A finished result that does its job.</p>
@@ -956,6 +960,7 @@ function initScrollFx() {
     <script src="explore.js" defer></script>
     <script src="hero-sheen.js" defer></script>
     <script src="nav-ext.js" defer></script>
+    <script src="orb.js" defer></script>
     <div class="pt-view" id="pt-view" hidden>
       <img src="portrait.jpg" alt="Illia Tkachenko on a video call, enlarged" />
       <button type="button" class="pt-close" aria-label="Close">Close</button>
