@@ -569,3 +569,19 @@ a:focus-visible, button:focus-visible { outline:2px solid var(--accent); outline
 .orb { display:block; width:60px; height:60px; color:var(--ink-2); }
 .orb-l { font-family:var(--mono); font-size:11px; color:#9a9a94; }
 @media (min-width:900px) { .orb-wrap { margin-top:6px; } }
+
+/* ---- orbs on black: small dark tiles (they read best on black) ---- */
+.orb-tile { display:grid; place-items:center; width:96px; height:96px; border-radius:20px; background:#151515; }
+.orb-tile .orb { width:70px; height:70px; color:#f2f2ef; }
+.orb-tile--sm { width:52px; height:52px; border-radius:13px; }
+.orb-tile--sm .orb { width:40px; height:40px; }
+.s-output .orb-tile { background:#202020; box-shadow:inset 0 0 0 1px rgba(255,255,255,.06); }
+/* one orb per section, top right, opposite the breadcrumb */
+.s-human > .wrap, .s-output > .wrap, .s-connect > .wrap { position:relative; }
+.sec-orb { position:absolute; right:var(--pad); top:0; display:flex; flex-direction:column; align-items:center; gap:10px; }
+.s-output .orb-l { color:rgba(255,255,255,.4); }
+@media (max-width:700px) {
+  .sec-orb { position:static; flex-direction:row; gap:12px; margin:0 0 22px; }
+  .sec-orb .orb-tile { width:56px; height:56px; border-radius:14px; }
+  .sec-orb .orb-tile .orb { width:42px; height:42px; }
+}
