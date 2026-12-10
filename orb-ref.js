@@ -27,16 +27,19 @@
 
   var draw = function (cv, ctx, size, state, t) {
     var c = size / 2, R = size * .44;
-    var phase = -5, pitch = 0, flat = 0, scale = 1;
-    if (state === 'explore') phase = -5 + t * 14;
-    if (state === 'accelerate') phase = -5 + t * 34;
-    if (state === 'decide') {
-      var p = (t % 4) / 4; // turn right, hold, turn back, hold
-      phase = -5 + 22 * (p < .35 ? sstep(0, .35, p) : p < .5 ? 1 : p < .85 ? 1 - sstep(.5, .85, p) : 0);
-    }
-    if (state === 'generate') pitch = t * 34;
-    if (state === 'extract') { var m = cycle(t + 1.2, 3.6); flat = 1 - m; scale = .52 + .48 * m; }
-    if (state === 'define') flat = 1 - cycle(t + .9, 3.4);
+    // timings measured from the reference video at 60 fps
+    var phase = -5, pitch = 0, flat = 0, scale = 1, TAU = Math.PI * 2;
+    var hold = function (p, segs) { // segs: [[len, from, to]...] in fractions of the period, eased between
+      var acc = 0;
+      for (var i = 0; i < segs.length; i++) { var g = segs[i]; if (p < acc + g[0]) return g[1] + (g[2] - g[1]) * sstep(0, 1, (p - acc) / g[0]); acc += g[0]; }
+      return segs[segs.length - 1][2];
+    };
+    if (state === 'explore') { phase = -5 + 13 * Math.sin(TAU * t / 2.27); pitch = 9 * Math.cos(TAU * t / 2.27); }
+    if (state === 'decide') { var n = Math.floor(t / .533), f = (t / .533) - n; phase = -5 + 30 * (n + sstep(.75, 1, f)); }
+    if (state === 'generate') { var ng = Math.floor(t / 2.6), fg = (t / 2.6) - ng; pitch = 120 * (ng + sstep(0, .615, fg)); }
+    if (state === 'accelerate') phase = -5 + 60 * t;
+    if (state === 'extract') { var m = hold((t % 1.6) / 1.6, [[.42, 1, 1], [.125, 1, 0], [.33, 0, 0], [.125, 0, 1]]); flat = 1 - m; scale = .67 + .33 * m; }
+    if (state === 'define') flat = hold((t % 1.6) / 1.6, [[.42, 0, 0], [.08, 0, 1], [.42, 1, 1], [.08, 1, 0]]);
     var cp = Math.cos(pitch * D), sp = Math.sin(pitch * D);
     var lonOff = ((phase % 30) + 30) % 30; // keep the checker parity stable while it turns
     var turns = Math.floor((phase - lonOff) / 30 + .5);
@@ -78,16 +81,16 @@
           ctr = [X + (gx - X) * flat, Y + (gy - Y) * flat, z];
           if ((Math.abs(th) > 61 || Math.abs(ph) > 61) && flat > .5) continue;
         }
-        var vis = sstep(.15, .4, ct) * sstep(.15, .4, cph) * (1 - sstep(1.0, 1.12, Math.hypot(X, Y)));
+        var vis = sstep(.3, .5, ct) * sstep(.2, .45, cph) * (1 - sstep(1.0, 1.12, Math.hypot(X, Y)));
         if (vis <= 0) continue;
         var b = 1, id = k - turns, idr = r - latTurns;
-        if (state === 'think') b = 1 - .75 * pulse(t, hash(id, idr), 2.6 + hash(idr, id) * 1.6, .16);
+        if (state === 'think') b = .38 + .62 * (.5 + .5 * Math.cos(TAU * t / 1.27 - (ctr[0] + 1) * 1.7 + hash(id, idr) * .5));
         if (state === 'search') {
-          var la = t * 2.2, lx = Math.cos(la) * .55, ly = Math.sin(la) * .62;
+          var la = -TAU * t / 1.53, lx = .12 + Math.cos(la) * .5, ly = Math.sin(la) * .55;
           var dd = Math.pow(ctr[0] - lx, 2) + Math.pow(ctr[1] - ly, 2);
-          b = .3 + .7 * Math.exp(-dd / .045);
+          b = .32 + .68 * Math.exp(-dd / .03);
         }
-        if (state === 'accelerate') b = .22 + .78 * Math.pow(Math.max(0, Math.cos((th - lightAng) * D * .9)), 2);
+        if (state === 'accelerate') b = .2 + .8 * Math.pow(sstep(-.9, .6, ctr[0]), 1.4) * (.75 + .25 * Math.cos(th * D));
         cells.push([z, corners, b * vis, flat]);
       }
     }

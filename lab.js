@@ -30,114 +30,72 @@
   var ease = function (x) { x = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - x, 3); };
   var hash = function (a, b) { var h = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return h - Math.floor(h); };
 
-  /* ---------- pixel cube ---------- */
-  var N = 4;
-  var FACES = [ // normal, u axis, v axis
-    [[0, 0, 1], [1, 0, 0], [0, 1, 0]], [[0, 0, -1], [-1, 0, 0], [0, 1, 0]],
-    [[1, 0, 0], [0, 0, -1], [0, 1, 0]], [[-1, 0, 0], [0, 0, 1], [0, 1, 0]],
-    [[0, 1, 0], [1, 0, 0], [0, 0, -1]], [[0, -1, 0], [1, 0, 0], [0, 0, 1]]
-  ];
-  var makeCube = function (cv) {
-    var pts = [];
-    FACES.forEach(function (f, fi) {
-      for (var u = 0; u < N; u++) for (var v = 0; v < N; v++) {
-        var a = (u + .5) / N * 2 - 1, b = (v + .5) / N * 2 - 1;
-        pts.push({ p: [f[0][0] + f[1][0] * a + f[2][0] * b, f[0][1] + f[1][1] * a + f[2][1] * b, f[0][2] + f[1][2] * a + f[2][2] * b],
-          n: f[0], fi: fi, on: (u + v + fi) % 2 === 0, r: [Math.random() - .5, Math.random() - .5, Math.random() - .5], d: Math.random() });
-      }
-    });
-    var st = { mode: cv.dataset.mode || 'idle', ax: .5, ay: .6, spd: .3, loose: 0, fill: 0, t0: performance.now() };
-    var target = function () {
-      var m = st.mode;
-      return { spd: m === 'fast' ? 2.2 : m === 'done' ? 0 : m === 'wait' ? .12 : .35, loose: m === 'wait' ? 1 : 0, fill: m === 'done' ? 1 : 0 };
-    };
-    cv._cube = { set: function (m) { if (m !== st.mode) { st.mode = m; st.t0 = performance.now(); } } };
-    add(cv, function (g, now) {
-      var ctx = g.ctx, w = g.w, h = g.h, c = w / 2, R = w * .27, t = (now - st.t0) / 1000;
-      var tg = target();
-      st.spd += (tg.spd - st.spd) * .05; st.loose += (tg.loose - st.loose) * .05; st.fill += (tg.fill - st.fill) * .05;
-      if (!reduce) st.ay += st.spd / 60;
-      if (st.mode === 'done') { st.ay += ((Math.round(st.ay / (Math.PI / 2)) * Math.PI / 2 + Math.PI / 4) - st.ay) * .06; }
-      var asm = 1;
-      if (st.mode === 'assemble' && !reduce) { var ph = t % 4.2; asm = ph < 2 ? ease(ph / 2) : ph < 3.4 ? 1 : 1 - ease((ph - 3.4) / .8); }
-      var ca = Math.cos(st.ax), sa = Math.sin(st.ax), cb = Math.cos(st.ay), sb = Math.sin(st.ay);
-      var rot = function (p) {
-        var x = p[0] * cb + p[2] * sb, z = -p[0] * sb + p[2] * cb, y = p[1];
-        return [x, y * ca - z * sa, y * sa + z * ca];
-      };
-      ctx.clearRect(0, 0, w, h);
-      var list = [];
-      pts.forEach(function (q) {
-        var nz = rot(q.n)[2];
-        if (nz < .02) return;
-        var vis = q.on ? 1 : .16 + .84 * st.fill;
-        var lo = Math.max(st.loose, 1 - asm);
-        var off = [q.r[0] * 2.4 * lo, q.r[1] * 2.4 * lo, q.r[2] * 2.4 * lo];
-        if (st.mode === 'wait' && !reduce) off[1] += Math.sin(now / 900 + q.d * 6) * .08;
-        var f = FACES[q.fi], hs = (1 / N) * .8, corners = [], zc = 0;
-        [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (k) {
-          var pp = [0, 1, 2].map(function (ax) { return q.p[ax] + off[ax] + (f[1][ax] * k[0] + f[2][ax] * k[1]) * hs; });
-          var r = rot(pp), persp = 1 / (1 - r[2] * .12); zc += r[2];
-          corners.push([c + r[0] * R * persp, c - r[1] * R * persp]);
-        });
-        list.push([zc / 4, corners, (.3 + .7 * nz) * vis * (1 - .5 * lo)]);
-      });
-      list.sort(function (a, b) { return a[0] - b[0]; });
-      list.forEach(function (s) {
-        ctx.globalAlpha = s[2]; ctx.beginPath(); ctx.moveTo(s[1][0][0], s[1][0][1]);
-        for (var k = 1; k < 4; k++) ctx.lineTo(s[1][k][0], s[1][k][1]);
-        ctx.closePath(); ctx.fill();
-      });
-      ctx.globalAlpha = 1;
-    });
-  };
-  document.querySelectorAll('canvas.cube').forEach(makeCube);
-
-  /* ---------- cube timeline ---------- */
-  var tl = document.getElementById('tl');
-  if (tl) {
-    var steps = Array.prototype.slice.call(tl.querySelectorAll('.tl-step')), fill = tl.querySelector('.tl-fill');
-    var cur = 1, auto = true;
-    var show = function (k) {
-      cur = k;
-      steps.forEach(function (s, i) { s.querySelector('canvas')._cube.set(i < k ? 'done' : i === k ? 'fast' : 'wait'); });
-      var a = steps[0].getBoundingClientRect(), b = steps[k].getBoundingClientRect();
-      fill.style.width = (b.left - a.left) + 'px';
-    };
-    steps.forEach(function (s, i) {
-      if (fine) s.addEventListener('pointerenter', function () { auto = false; show(i); });
-      s.addEventListener('click', function () { auto = false; show(i); });
-    });
-    tl.addEventListener('pointerleave', function () { auto = true; });
-    show(1);
-    if (!reduce) setInterval(function () { if (auto) show((cur + 1) % steps.length); }, 2400);
-    window.addEventListener('resize', function () { show(cur); });
-  }
-
   /* ---------- menu: pixel progress + section orb ---------- */
   var sc = document.getElementById('nd-scroll'), bar = document.getElementById('nd-bar');
   if (sc && bar) {
-    var prog = 0, shown = 0;
+    var prog = 0, shown = 0, pill = document.getElementById('mpill');
     var ndOrb = document.getElementById('nd-orb');
-    var blocks = Array.prototype.slice.call(sc.querySelectorAll('.fake div'));
-    sc.addEventListener('scroll', function () {
+    var secs = Array.prototype.slice.call(sc.querySelectorAll('.msec'));
+    var links = Array.prototype.slice.call(pill.querySelectorAll('a'));
+    var onScroll = function () {
       prog = sc.scrollTop / Math.max(1, sc.scrollHeight - sc.clientHeight);
-      var mid = sc.getBoundingClientRect().top + sc.clientHeight * .5, st = 'think';
-      blocks.forEach(function (b) { if (b.getBoundingClientRect().top < mid) st = b.dataset.st; });
-      if (ndOrb._orb) ndOrb._orb.set(st);
-    }, { passive: true });
+      var top = sc.getBoundingClientRect().top, cur = null;
+      secs.forEach(function (x) { if (x.getBoundingClientRect().top - top < sc.clientHeight * .45) cur = x; });
+      var pr = pill.getBoundingClientRect(), dark = false;
+      secs.forEach(function (x) { var r = x.getBoundingClientRect(); if (x.classList.contains('dk') && r.top < pr.bottom - 10 && r.bottom > pr.top + 10) dark = true; });
+      pill.classList.toggle('dark', dark);
+      links.forEach(function (l) { l.classList.toggle('on', !!cur && l.dataset.sec === cur.dataset.sec); });
+      if (ndOrb._ref) ndOrb._ref.set(cur ? cur.dataset.st : 'idle');
+    };
+    sc.addEventListener('scroll', onScroll, { passive: true }); onScroll();
     add(bar, function (g, now) {
-      var ctx = g.ctx, step = 6, n = Math.floor(g.w / step), sz = 3;
+      var ctx = g.ctx, step = 5, n = Math.floor(g.w / step), sz = 2;
       shown += (prog - shown) * .12;
       var f = shown * n;
       ctx.clearRect(0, 0, g.w, g.h);
       for (var i = 0; i < n; i++) {
-        var a = i < f - 3 ? .85 : i < f ? .25 + .6 * hash(i, Math.floor(now / 90)) : .08;
+        var a = i < f - 3 ? .85 : i < f ? .25 + .6 * hash(i, Math.floor(now / 110)) : .1;
         ctx.globalAlpha = a; ctx.fillRect(i * step, (g.h - sz) / 2, sz, sz);
       }
       ctx.globalAlpha = 1;
     });
   }
+
+  /* ---------- process timeline on orbs ---------- */
+  var otl = document.getElementById('otl');
+  if (otl) {
+    var steps = Array.prototype.slice.call(otl.querySelectorAll('.otl-step')), ofill = otl.querySelector('.otl-fill');
+    var cur = 0, auto = true;
+    var show = function (k) {
+      cur = k;
+      steps.forEach(function (st, i) {
+        var cv = st.querySelector('canvas');
+        st.classList.toggle('now', i === k); st.classList.toggle('wait', i > k);
+        if (cv._ref) cv._ref.set(i === k ? st.dataset.st : 'idle');
+        st.querySelector('.otl-s').textContent = i < k ? 'done' : i === k ? st.dataset.l + '\u2026' : 'next';
+      });
+      var a = steps[0].getBoundingClientRect(), b = steps[k].getBoundingClientRect();
+      ofill.style.width = (b.left - a.left) + 'px';
+    };
+    steps.forEach(function (st, i) {
+      if (fine) st.addEventListener('pointerenter', function () { auto = false; show(i); });
+      st.addEventListener('click', function () { auto = false; show(i); });
+    });
+    otl.addEventListener('pointerleave', function () { auto = true; });
+    setTimeout(function () { show(0); }, 0);
+    if (!reduce) setInterval(function () { if (auto) show((cur + 1) % steps.length); }, 2600);
+    window.addEventListener('resize', function () { show(cur); });
+  }
+
+  /* ---------- micro: send button ---------- */
+  var sb = document.getElementById('sendb');
+  if (sb) sb.addEventListener('click', function () {
+    var cv = sb.querySelector('canvas'), tx = sb.querySelector('span');
+    if (sb.dataset.busy) return; sb.dataset.busy = 1;
+    cv._ref.set('generate'); tx.textContent = 'Sending\u2026';
+    setTimeout(function () { cv._ref.set('idle'); tx.textContent = 'Sent. Talk soon'; }, 2200);
+    setTimeout(function () { tx.textContent = 'Start a conversation'; delete sb.dataset.busy; }, 4600);
+  });
 
   /* ---------- words that resolve from pixels ---------- */
   document.querySelectorAll('[data-decode]').forEach(function (el) {
@@ -222,45 +180,6 @@
       });
     });
   });
-
-  /* ---------- listening bars ---------- */
-  var eq = document.querySelector('canvas.eq'), eqTile = document.getElementById('eq-tile'), lift = 0, liftT = 0;
-  if (eq) {
-    if (fine) { eqTile.addEventListener('pointerenter', function () { liftT = 1; }); eqTile.addEventListener('pointerleave', function () { liftT = 0; }); }
-    add(eq, function (g, now) {
-      var ctx = g.ctx, step = 7, sz = 4, cols = Math.floor(g.w / step), rows = Math.floor(g.h / step), t = now / 1000;
-      lift += (liftT - lift) * .06;
-      ctx.clearRect(0, 0, g.w, g.h);
-      for (var x = 0; x < cols; x++) {
-        var env = Math.sin(Math.PI * x / cols);
-        var v = .5 + .25 * Math.sin(t * 2.1 + x * .45) + .25 * Math.sin(t * 3.3 - x * .8);
-        var hgt = Math.max(1, Math.round(rows * env * v * (.45 + .55 * lift)));
-        for (var y = 0; y < hgt; y++) { ctx.globalAlpha = .9 - y / rows * .6; ctx.fillRect(x * step, g.h - (y + 1) * step, sz, sz); }
-      }
-      ctx.globalAlpha = 1;
-    });
-  }
-
-  /* ---------- pixel field ---------- */
-  var pf = document.querySelector('canvas.pfield');
-  if (pf) {
-    var mx = -999, my = -999, near = 0;
-    if (fine) {
-      pf.parentNode.addEventListener('pointermove', function (e) { var r = pf.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
-      pf.parentNode.addEventListener('pointerleave', function () { mx = my = -999; });
-    }
-    add(pf, function (g, now) {
-      var ctx = g.ctx, step = 14, t = now / 1000;
-      ctx.clearRect(0, 0, g.w, g.h);
-      for (var y = step / 2; y < g.h; y += step) for (var x = step / 2; x < g.w; x += step) {
-        var d = Math.hypot(x - mx, y - my), k = Math.max(0, 1 - d / 90);
-        var wave = .5 + .5 * Math.sin(t * 1.2 + x * .03 + y * .05);
-        var s = 2.5 + 6 * k * k, a = .12 + .18 * wave + .7 * k;
-        ctx.save(); ctx.translate(x, y); ctx.rotate(k * Math.PI / 4); ctx.globalAlpha = a;
-        ctx.fillRect(-s / 2, -s / 2, s, s); ctx.restore();
-      }
-    });
-  }
 
   /* ---------- single orb sequence ---------- */
   var so = document.getElementById('seq-orb'), sl = document.getElementById('seq-l'), chips = document.getElementById('seq-chips');
