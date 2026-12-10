@@ -545,13 +545,15 @@ a:focus-visible, button:focus-visible { outline:2px solid var(--accent); outline
 .marq--dark span { color:rgba(242,242,239,.86); font-weight:300; }
 .marq .sl { font-style:normal; font-weight:200; font-size:clamp(1.25rem,2.5vw,2.1rem); color:rgba(255,255,255,.22); line-height:1; }
 
-/* ---- menu file extensions: Human.exe, Process.doc, Output.mp4, Connect.url ---- */
-.ext { display:inline-block; width:5.2ch; margin-left:1px; text-align:left; font-family:var(--mono); font-size:10.5px; font-weight:400; letter-spacing:0;
-  color:#9a9a94; vertical-align:baseline; transition:opacity .14s ease, transform .3s var(--ease2), filter .14s ease; }
-.ext.is-out { opacity:0; transform:translateY(-4px); filter:blur(2px); }
-.ext.is-in { opacity:0; transform:translateY(4px); filter:blur(2px); transition:none; }
-.nav.is-dark .ext { color:rgba(255,255,255,.4); }
-.nav-side { width:236px; max-width:236px; }
-@media (max-width:1000px) and (min-width:768px) { .nav-in a { padding:8px 9px; } .nav-side { width:204px; max-width:204px; } }
-.nav-panel .ext { font-size:13px; width:5.5ch; }
-@media (max-width:480px) { .nav-side { width:auto; } }
+/* ---- menu file extensions: appear only on hover, as a small superscript beside the word ---- */
+.nav-in a { position:relative; transition:background .45s var(--ease2), color .45s var(--ease2), padding .6s var(--ease2); }
+.nav-in a:has(.ext.is-on) { padding-right:42px; }
+.nav-side { width:200px; max-width:200px; }
+@media (max-width:480px) { .nav-side { width:130px; max-width:130px; } }
+.ext { position:absolute; left:calc(100% - 38px); top:6px; font-family:var(--mono); font-size:9.5px; font-weight:400; letter-spacing:0; line-height:1;
+  color:#8f8f89; white-space:nowrap; pointer-events:none; opacity:0; transform:translateY(3px); filter:blur(2px);
+  transition:opacity .45s var(--ease2), transform .6s var(--ease2), filter .45s var(--ease2); }
+.ext.is-on { opacity:1; transform:none; filter:none; }
+.ext.is-on.is-swap { opacity:0; transform:translateY(-3px); filter:blur(2px); transition:opacity .3s ease, transform .3s ease, filter .3s ease; }
+.nav.is-dark .ext { color:rgba(255,255,255,.45); }
+.nav-panel .ext { display:none; }
