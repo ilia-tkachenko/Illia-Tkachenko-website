@@ -25,8 +25,12 @@
       roll.style.transform = 'translateY(' + (-i * 100 / seq.length) + '%)';
     };
     var clear = function () { timers.forEach(clearTimeout); timers = []; };
+    var place = function () { // pin the extension right after the word, so it never slides over it
+      var r = document.createRange(); r.selectNodeContents(a.firstChild);
+      el.style.left = (r.getBoundingClientRect().right - a.getBoundingClientRect().left) + 'px';
+    };
     a.addEventListener('mouseenter', function () {
-      clear(); go(0, false);
+      clear(); go(0, false); place();
       el.classList.add('is-on');
       if (reduce) return;
       for (var i = 1; i < seq.length; i++) {

@@ -546,14 +546,14 @@ a:focus-visible, button:focus-visible { outline:2px solid var(--accent); outline
 .marq .sl { font-style:normal; font-weight:200; font-size:clamp(1.25rem,2.5vw,2.1rem); color:rgba(255,255,255,.22); line-height:1; }
 
 /* ---- menu file extensions: appear only on hover, as a small superscript beside the word ---- */
-.nav-in a { position:relative; transition:background .45s var(--ease2), color .45s var(--ease2), padding .6s var(--ease2); }
+.nav-in a { position:relative; transition:background .45s var(--ease2), color .45s var(--ease2), padding .75s var(--ease2); }
 .nav-in a:has(.ext.is-on) { padding-right:42px; }
 .nav-side { width:180px; max-width:180px; }
 @media (max-width:480px) { .nav-side { width:130px; max-width:130px; } }
-.ext { position:absolute; left:calc(100% - 42px); top:8.4px; height:19.5px; display:flex; font-size:12px; line-height:19.5px;
+.ext { position:absolute; left:calc(100% - 42px); top:8.4px; transform:translateX(-4px); height:19.5px; display:flex; font-size:12px; line-height:19.5px;
   font-weight:400; letter-spacing:0; color:#9a9a94; white-space:nowrap; pointer-events:none; opacity:0; filter:blur(2px);
-  transition:opacity .5s var(--ease2), filter .5s var(--ease2); }
-.ext.is-on { opacity:1; filter:none; }
+  transition:opacity .35s ease, filter .35s ease, transform .35s ease; }
+.ext.is-on { opacity:1; filter:none; transform:none; transition:opacity .7s var(--ease2) .12s, filter .7s var(--ease2) .12s, transform .9s var(--ease2) .12s; }
 .ext-dot { margin-left:.5px; }
 .ext-win { display:block; height:19.5px; overflow:hidden;
   -webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 24%, #000 76%, transparent 100%);
@@ -574,7 +574,7 @@ a:focus-visible, button:focus-visible { outline:2px solid var(--accent); outline
 .orb-tile { display:grid; place-items:center; width:96px; height:96px; border-radius:20px; background:#151515; }
 .orb-tile .orb { width:70px; height:70px; color:#f2f2ef; }
 .orb-tile--sm { width:52px; height:52px; border-radius:13px; }
-.orb-tile--sm .orb { width:40px; height:40px; }
+.orb-tile--sm .orb { width:48px; height:48px; }
 .s-output .orb-tile { background:#202020; box-shadow:inset 0 0 0 1px rgba(255,255,255,.06); }
 /* one orb per section, top right, opposite the breadcrumb */
 .s-human > .wrap, .s-output > .wrap, .s-connect > .wrap { position:relative; }
@@ -586,3 +586,26 @@ a:focus-visible, button:focus-visible { outline:2px solid var(--accent); outline
   .sec-orb .orb-tile .orb { width:42px; height:42px; }
 }
 @media (max-width:767px) { .hero-foot-c .hero-sig { margin-top:12px; } }
+
+/* ---- orbs straight on the page: dark on white, light on black (no tiles) ---- */
+.orb-tile, .s-output .orb-tile { background:none; box-shadow:none; border-radius:0; width:auto; height:auto; }
+.orb-tile .orb { width:64px; height:64px; color:#141414; }
+.orb-tile--sm .orb { width:48px; height:48px; }
+.s-output .orb-tile .orb { color:#f2f2ef; }
+.orb-l { transition:opacity .18s ease, filter .18s ease; }
+.orb-l.is-swap { opacity:0; filter:blur(2px); }
+@media (max-width:700px) { .sec-orb .orb-tile .orb { width:42px; height:42px; } }
+
+/* ---- hero balance on desktop: the small line scales with the headline, the serif line is larger,
+   the block sits a little lower so it clears the face ---- */
+@media (min-width:768px) {
+  .hero-foot-c { bottom:calc(var(--hu) * 7) !important; }
+  /* in small windows the fixed-size menu pushes the video down; take that back from its height so the face keeps its air */
+  .hero-video { height:calc(var(--hu) * 51.9 - max(calc(var(--hu) * 2.9), calc(90px - var(--hu) * 3.4))) !important; }
+  .hero-h1-c > span:first-child { font-size:calc(var(--hu) * 4.75) !important; }
+  .hero-h1-c > span:last-child { margin-top:calc(var(--hu) * -0.35) !important; }
+  .hero-foot-c .hero-sig { margin-top:calc(var(--hu) * 0.85); }
+  .sig-track { font-size:clamp(9.5px, calc(var(--hu) * .78), 11.5px) !important; }
+  .sig-br { font-size:clamp(11px, calc(var(--hu) * 1.02), 15px) !important; }
+  .sig-win { width:clamp(140px, calc(var(--hu) * 13.9), 200px) !important; height:clamp(14px, calc(var(--hu) * 1.25), 18px) !important; }
+}
