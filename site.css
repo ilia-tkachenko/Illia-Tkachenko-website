@@ -550,13 +550,16 @@ a:focus-visible, button:focus-visible { outline:2px solid var(--accent); outline
 .nav-in a:has(.ext.is-on) { padding-right:42px; }
 .nav-side { width:200px; max-width:200px; }
 @media (max-width:480px) { .nav-side { width:130px; max-width:130px; } }
-.ext { position:absolute; left:calc(100% - 39px); top:8.4px; height:19.5px; overflow:hidden; font-size:12px; line-height:19.5px;
+.ext { position:absolute; left:calc(100% - 42px); top:8.4px; height:19.5px; display:flex; font-size:12px; line-height:19.5px;
   font-weight:400; letter-spacing:0; color:#9a9a94; white-space:nowrap; pointer-events:none; opacity:0; filter:blur(2px);
-  -webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 22%, #000 78%, transparent 100%);
-  mask-image:linear-gradient(to bottom, transparent 0, #000 22%, #000 78%, transparent 100%);
   transition:opacity .5s var(--ease2), filter .5s var(--ease2); }
 .ext.is-on { opacity:1; filter:none; }
-.ext-roll { display:flex; flex-direction:column; transition:transform .75s cubic-bezier(.65,0,.25,1); }
+.ext-dot { margin-left:.5px; }
+.ext-win { display:block; height:19.5px; overflow:hidden;
+  -webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 24%, #000 76%, transparent 100%);
+  mask-image:linear-gradient(to bottom, transparent 0, #000 24%, #000 76%, transparent 100%); }
+/* quick start, long soft settle: it turns, then glides into place */
+.ext-roll { display:flex; flex-direction:column; transition:transform .95s cubic-bezier(.16,1,.3,1); }
 .ext-roll span { display:block; height:19.5px; }
 .nav.is-dark .ext { color:rgba(255,255,255,.45); }
 .nav-panel .ext { display:none; }
