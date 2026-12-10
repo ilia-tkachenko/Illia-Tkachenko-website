@@ -585,3 +585,4 @@ a:focus-visible, button:focus-visible { outline:2px solid var(--accent); outline
   .sec-orb .orb-tile { width:56px; height:56px; border-radius:14px; }
   .sec-orb .orb-tile .orb { width:42px; height:42px; }
 }
+@media (max-width:767px) { .hero-foot-c .hero-sig { margin-top:8px; } }

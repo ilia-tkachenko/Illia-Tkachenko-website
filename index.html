@@ -14,7 +14,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,500;1,600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Inter:wght@200;300;400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,500;1,600&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -22,15 +22,15 @@
       body { margin: 0; }
       .font-playfair, .font-playfair *, .pf, .pf * { font-family: 'Playfair Display', serif; }
       /* signal line: one slow, continuous line that emerges from and dissolves into the white */
-      .hero-sig{position:absolute;top:100%;left:0;right:0;margin-top:21px;display:flex;justify-content:center;pointer-events:none;}
-      .sig-wrap{display:flex;align-items:center;justify-content:center;gap:8px;}
+      .hero-sig{position:absolute;top:100%;left:0;right:0;margin-top:-2px;display:flex;justify-content:center;pointer-events:none;}
+      .sig-wrap{display:flex;align-items:center;justify-content:center;gap:5px;}
       /* static brackets framing the line — they echo the housing of the CRT screen */
-      .sig-br{font-size:19px;font-weight:300;line-height:1;color:#a3a3a3;}
-      .sig-win{position:relative;width:181px;max-width:62vw;height:20px;overflow:hidden;
+      .sig-br{font-size:15px;font-weight:200;line-height:1;color:#b3b3ad;}
+      .sig-win{position:relative;width:150px;max-width:56vw;height:18px;overflow:hidden;
         -webkit-mask-image:linear-gradient(to right, transparent 0, #000 17%, #000 83%, transparent 100%);
         mask-image:linear-gradient(to right, transparent 0, #000 17%, #000 83%, transparent 100%);}
       .sig-track{position:absolute;top:0;left:0;height:100%;display:flex;align-items:center;width:max-content;white-space:nowrap;
-        font-size:14px;font-weight:400;letter-spacing:0;color:#6d6d6d;
+        font-size:12.5px;font-weight:400;letter-spacing:0;color:#7a7a75;
         animation:sigCrawl 26s linear infinite;}
       @keyframes sigCrawl{from{transform:translateX(0);}to{transform:translateX(-50%);}}
       @media (prefers-reduced-motion:reduce){ .sig-track{animation:none;} }
@@ -942,7 +942,7 @@ function initScrollFx() {
       (function () {
         var el = document.getElementById('sig-track');
         if (!el) return;
-        var line = 'marketing at the core · digital in the pipeline · built to deliver · ';
+        var line = 'web · video · motion · AI · 3D · strategy · ';
         el.textContent = line + line;
       })();
     </script>
