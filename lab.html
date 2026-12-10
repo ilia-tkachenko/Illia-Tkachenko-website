@@ -43,6 +43,9 @@
   .ref-cell span { font-size:clamp(14px,1.55vw,20px); letter-spacing:-.005em; color:#f2f2ef; }
   .ref-w .ref-cell span { color:#141414; }
   section.fx.ref { background:#000; border-bottom-color:#111; }
+  canvas.orb-sig { width:clamp(84px,10vw,128px); height:clamp(84px,10vw,128px); color:#141414; display:block; }
+  .sig-d canvas.orb-sig { color:#fff; } .sig-w .ref-cell span { color:#141414; }
+  section.fx.sig-d { background:#000; border-bottom-color:#111; }
   .seq canvas.orb-ref { width:150px; height:150px; transition:opacity .2s ease; }
   @media (max-width:640px) { .ref-grid { grid-template-columns:repeat(2,1fr); } }
   .cell canvas.orb { width:76px; height:76px; color:var(--ink); }
@@ -179,9 +182,20 @@
   <p class="lead">One visual language for the whole site. Checker pixels on a sphere, a cube, a line or a word. Every piece works on white and on black and calms down under reduced motion. Each block says where it could live on the site. Hover things, most of them react.</p>
 </div></header>
 
+<!-- SIG: signature set -->
+<section class="fx sig-w"><div class="wrap">
+  <div class="fx-head"><span class="fx-n">★</span><div><h2>Signature set, on white</h2><p>Our own orbs as the base, with volume and rhythm taken from the reference. The lit side carries big squares, the far side small ones. Moves come in beats with pauses, like in the video.</p></div>
+  <p class="use"><b>where</b>The orb system for the whole site. The earlier versions stay below, unchanged.</p></div>
+  <div class="ref-grid" id="sig-light"></div>
+</div></section>
+<section class="fx dark sig-d"><div class="wrap">
+  <div class="fx-head"><span class="fx-n">★b</span><div><h2>Signature set, on black</h2><p>The same set on the dark ground.</p></div><span></span></div>
+  <div class="ref-grid" id="sig-dark"></div>
+</div></section>
+
 <!-- 00: reference, one to one -->
 <section class="fx dark ref"><div class="wrap">
-  <div class="fx-head"><span class="fx-n">00</span><div><h2>The reference, one to one</h2><p>The eight states rebuilt from the video, frame by frame. Same layout as your screenshot.</p></div>
+  <div class="fx-head"><span class="fx-n">00</span><div><h2>The reference, rebuilt in 3D</h2><p>For comparison. The eight states from the video on a 3D halftone sphere.</p></div>
   <p class="use"><b>where</b>The main orb system for the site. Pick the states per block below.</p></div>
   <div class="ref-grid" id="ref-dark"></div>
 </div></section>
@@ -300,6 +314,11 @@
 (function () {
   var REF = [['think','Thinking'],['search','Searching'],['explore','Exploring'],['decide','Deciding'],['generate','Generating'],['extract','Extracting'],['accelerate','Accelerating'],['define','Defining']];
   var S = [['think','Thinking'],['search','Searching'],['explore','Exploring'],['decide','Deciding'],['extract','Extracting'],['define','Defining'],['shape','Shaping','ours'],['deliver','Delivering','ours'],['listen','Listening','ours']];
+  var SIG = [['think','Thinking'],['search','Searching'],['explore','Exploring'],['decide','Deciding'],['generate','Generating'],['extract','Extracting'],['accelerate','Accelerating'],['define','Defining'],['shape','Shaping'],['deliver','Delivering'],['listen','Listening']];
+  ['sig-light','sig-dark'].forEach(function (id) {
+    var g = document.getElementById(id);
+    SIG.forEach(function (s) { var d = document.createElement('div'); d.className = 'ref-cell'; d.setAttribute('data-orb-host', ''); d.innerHTML = '<canvas class="orb-sig" data-state="' + s[0] + '"></canvas><span>' + s[1] + '</span>'; g.appendChild(d); });
+  });
   ['ref-dark','ref-light'].forEach(function (id) {
     var g = document.getElementById(id);
     REF.forEach(function (s) { var d = document.createElement('div'); d.className = 'ref-cell'; d.innerHTML = '<canvas class="orb-ref" data-state="' + s[0] + '"></canvas><span>' + s[1] + '</span>'; g.appendChild(d); });
@@ -319,6 +338,7 @@
 </script>
 <script src="orb.js" defer></script>
 <script src="orb-ref.js" defer></script>
+<script src="orb-sig.js" defer></script>
 <script src="lab.js" defer></script>
 </body>
 </html>
