@@ -194,12 +194,12 @@
     <span id="top"></span>
     <header id="nav" class="nav" data-fx="nav">
       <nav class="nav-pill" aria-label="Main">
-        <div class="nav-side"><div class="nav-in"><a href="#human" data-section="human">Human</a><a href="#process" data-section="process">Process</a></div></div>
+        <div class="nav-side"><div class="nav-in"><a href="#human" data-section="human">Human<span class="ext" data-ext="exe,bio,id" aria-hidden="true">.exe</span></a><a href="#process" data-section="process">Process<span class="ext" data-ext="doc,txt,md" aria-hidden="true">.doc</span></a></div></div>
         <a class="nav-logo" href="#top" aria-label="FeelmiX home"><span class="logo-box"><img src="feelmix-logo-black.png" alt="FeelmiX" /><img src="feelmix-logo-white.png" alt="" /></span></a>
-        <div class="nav-side"><div class="nav-in"><a href="#output" data-section="output">Output</a><a href="#connect" data-section="connect">Connect</a></div></div>
+        <div class="nav-side"><div class="nav-in"><a href="#output" data-section="output">Output<span class="ext" data-ext="mp4,app,web,png" aria-hidden="true">.mp4</span></a><a href="#connect" data-section="connect">Connect<span class="ext" data-ext="url,mail,link" aria-hidden="true">.url</span></a></div></div>
         <button class="nav-menu" id="menu-btn" aria-label="Menu"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/></svg></button>
       </nav>
-      <div class="nav-panel" id="nav-panel"><a href="#human" data-section="human">Human</a><a href="#process" data-section="process">Process</a><a href="#output" data-section="output">Output</a><a href="#connect" data-section="connect">Connect</a></div>
+      <div class="nav-panel" id="nav-panel"><a href="#human" data-section="human">Human<span class="ext" data-ext="exe,bio,id" aria-hidden="true">.exe</span></a><a href="#process" data-section="process">Process<span class="ext" data-ext="doc,txt,md" aria-hidden="true">.doc</span></a><a href="#output" data-section="output">Output<span class="ext" data-ext="mp4,app,web,png" aria-hidden="true">.mp4</span></a><a href="#connect" data-section="connect">Connect<span class="ext" data-ext="url,mail,link" aria-hidden="true">.url</span></a></div>
     </header>
 
     <!-- ================= HERO ================= -->
@@ -251,69 +251,32 @@
     <section id="human" class="sx s-human">
       <div class="wrap">
         <p class="sx-label crumb fx-fade" data-fx="fade"><span class="n">01</span><span class="c-root">Illia</span><span class="c-sep" aria-hidden="true">&rsaquo;</span><span class="c-file">human.exe</span></p>
-        <h2 class="h-xl" data-fx="mask"><span class="pf">Hello,</span> I&rsquo;m Illia.</h2>
-        <div class="hu-intro">
-          <p class="h-sub" data-fx="lines" data-delay="150">A creative director working worldwide. I figure out what makes your audience care, then make it real: websites, digital products, motion, visuals.</p>
-          <div class="sys fx-fade" data-fx="fade" data-delay="350">
-            <p class="sys-h"><span>config</span><span class="live">open for projects</span></p>
-            <dl>
-              <div><dt>core</dt><dd>marketing strategy</dd></div>
-              <div><dt>pipeline</dt><dd>digital execution</dd></div>
-              <div><dt>mode</dt><dd>solo &middot; crew on demand</dd></div>
+        <h2 class="h-doc" data-fx="mask">Illia Tkachenko</h2>
+        <p class="h-doc-sub" data-fx="lines" data-delay="120">Creative director. FeelmiX is my independent practice.</p>
+
+        <div class="hu-body">
+          <div class="hu-left">
+            <p class="hu-short" data-fx="lines" data-delay="200">I find what makes your audience care. Then I build it myself, from the first idea to the final frame.</p>
+            <dl class="spec fx-fade" data-fx="fade" data-delay="300">
+              <div><dt>Core</dt><dd>Marketing strategy</dd></div>
+              <div><dt>Pipeline</dt><dd>Digital execution</dd></div>
+              <div><dt>Toolkit</dt><dd>Websites, motion, AI video, 3D</dd></div>
+              <div><dt>Mode</dt><dd>Remote, solo, crew on demand</dd></div>
             </dl>
           </div>
-        </div>
-
-        <div class="hu-grid">
-          <!-- PLACEHOLDER: portrait. Swap .ph-box for <img src="..." alt="Illia Tkachenko"> when a photo is supplied. -->
-          <figure class="hu-portrait fx-fade" data-fx="fade" data-delay="120">
-            <div class="pt-panel">
-              <button type="button" class="pt-btn" aria-label="Enlarge portrait"><img src="portrait.jpg" alt="Illia Tkachenko on a video call" width="780" height="726" loading="lazy" /></button>
-              <figcaption class="pt-cap"><span class="live">on a call</span><span>Illia Tkachenko</span></figcaption>
-            </div>
+          <figure class="hu-photo fx-fade" data-fx="fade" data-delay="250">
+            <button type="button" class="pt-btn" aria-label="Enlarge portrait"><img src="portrait.jpg" alt="Illia Tkachenko on a video call" width="780" height="726" loading="lazy" /></button>
+            <figcaption>Illia Tkachenko</figcaption>
           </figure>
-          <div class="hu-copy">
-            <p class="hu-lead" data-fx="lines">I&rsquo;m Illia Tkachenko. <b class="hl">FeelmiX</b> is my independent creative practice.</p>
-            <div class="body-copy">
-              <p class="fx-fade" data-fx="fade" data-delay="80"><b class="hl">Marketing sits at the core.</b> Before any visual, I look at the business, the audience and what the work needs to change.</p>
-              <p class="fx-fade" data-fx="fade" data-delay="140">Then I build it hands-on: scroll-driven websites, digital products, motion and video, with AI and 3D when the idea calls for them.</p>
-              <p class="fx-fade" data-fx="fade" data-delay="200"><b class="hl">Solo by default. With a trusted crew when the project needs more hands.</b></p>
-              <p class="fx-fade" data-fx="fade" data-delay="260">The format can change. The goal stays the same: work that makes sense, looks right and does its job.</p>
-            </div>
-            <dl class="hu-facts fx-fade" data-fx="fade" data-delay="200">
-              <div><dt>Role</dt><dd>Creative Director</dd></div>
-              <div><dt>Practice</dt><dd>FeelmiX</dd></div>
-              <div><dt>Way of working</dt><dd>Solo, with a trusted crew when needed</dd></div>
-              <div><dt>Clients</dt><dd>Worldwide, remote</dd></div>
-            </dl>
-          </div>
-        </div>
-
-        <div class="hu-trio">
-          <div class="trio-cell">
-            <span class="fx-rule" data-fx="rule" data-delay="0"></span>
-            <h3 data-fx="mask" data-delay="80">One perspective.</h3>
-            <p class="fx-fade" data-fx="fade" data-delay="220">Personal involvement and responsibility for the creative direction.</p>
-          </div>
-          <div class="trio-cell">
-            <span class="fx-rule" data-fx="rule" data-delay="120"></span>
-            <h3 data-fx="mask" data-delay="200">The right people.</h3>
-            <p class="fx-fade" data-fx="fade" data-delay="340">Specialists brought in when the project needs them, wherever they are.</p>
-          </div>
-          <div class="trio-cell">
-            <span class="fx-rule" data-fx="rule" data-delay="240"></span>
-            <h3 data-fx="mask" data-delay="320">A flexible way to make things happen.</h3>
-            <p class="fx-fade" data-fx="fade" data-delay="460">Code, motion, AI or 3D: whatever the idea actually needs.</p>
-          </div>
         </div>
       </div>
     </section>
 
     <!-- ================= MARQUEE: bridge from HUMAN into PROCESS ================= -->
-    <section class="marq" aria-hidden="true">
+    <section class="marq marq--dark" aria-hidden="true">
       <div class="marq-track">
-        <div class="marq-set"><span>Business challenge <em class="pf">first</em></span><i class="dot"></i><span>Creative thinking <em class="pf">second</em></span><i class="dot"></i><span>Tools and execution <em class="pf">follow</em></span><i class="dot"></i><span>The direction stays clear</span><i class="dot"></i></div>
-        <div class="marq-set"><span>Business challenge <em class="pf">first</em></span><i class="dot"></i><span>Creative thinking <em class="pf">second</em></span><i class="dot"></i><span>Tools and execution <em class="pf">follow</em></span><i class="dot"></i><span>The direction stays clear</span><i class="dot"></i></div>
+        <div class="marq-set"><span>Audience first</span><i class="sl">/</i><span>Idea second</span><i class="sl">/</i><span>Tools follow</span><i class="sl">/</i><span>A result that works</span><i class="sl">/</i></div>
+        <div class="marq-set"><span>Audience first</span><i class="sl">/</i><span>Idea second</span><i class="sl">/</i><span>Tools follow</span><i class="sl">/</i><span>A result that works</span><i class="sl">/</i></div>
       </div>
     </section>
 
@@ -325,9 +288,7 @@
           <h2 class="h-xl" data-fx="mask">Think <span class="pf">beyond</span> the obvious.</h2>
           <div class="body-copy">
             <p class="pr-lead" data-fx="lines" data-delay="120">Every project starts with a reason.</p>
-            <p class="fx-fade" data-fx="fade" data-delay="180">Before choosing a format, technology or production method, I look at <b class="hl">the challenge, the audience and what the work needs to achieve.</b></p>
-            <p class="fx-fade" data-fx="fade" data-delay="240">Then I connect the creative idea with the right execution strategy.</p>
-            <p class="fx-fade" data-fx="fade" data-delay="300">The process is flexible. <b class="hl">The direction stays clear.</b></p>
+            <p class="fx-fade" data-fx="fade" data-delay="180">I look at the challenge and the audience first. Then I choose the idea and the tools that fit.</p>
           </div>
         </div>
 
@@ -338,28 +299,28 @@
             <span class="st-node" aria-hidden="true"></span>
             <span class="st-num">01</span>
             <h3 class="st-h">Understand</h3>
-            <p class="st-p">Understand the business challenge, context, audience and objectives.</p>
+            <p class="st-p">The business, the audience, the goal.</p>
             <span class="st-tag">The challenge</span>
           </li>
           <li class="step fx-fade" data-fx="fade" data-delay="350">
             <span class="st-node" aria-hidden="true"></span>
             <span class="st-num">02</span>
             <h3 class="st-h">Explore</h3>
-            <p class="st-p">Find the right angle, idea and creative direction.</p>
+            <p class="st-p">The angle and the idea.</p>
             <span class="st-tag">The idea</span>
           </li>
           <li class="step fx-fade" data-fx="fade" data-delay="550">
             <span class="st-node" aria-hidden="true"></span>
             <span class="st-num">03</span>
             <h3 class="st-h">Shape</h3>
-            <p class="st-p">Build the right approach, select the tools and bring together the capabilities the project needs.</p>
+            <p class="st-p">The approach and the right tools.</p>
             <span class="st-tag">The approach</span>
           </li>
           <li class="step fx-fade" data-fx="fade" data-delay="750">
             <span class="st-node" aria-hidden="true"></span>
             <span class="st-num">04</span>
             <h3 class="st-h">Deliver</h3>
-            <p class="st-p">Turn the direction into a finished result, keeping quality, purpose and practical constraints in focus.</p>
+            <p class="st-p">A finished result that does its job.</p>
             <span class="st-tag">The result</span>
           </li>
         </ol>
@@ -371,7 +332,6 @@
             <ul>
               <li>You need the idea and the execution from one person.</li>
               <li>The audience is clear, but the message isn&rsquo;t.</li>
-              <li>You want something people engage with, not just a nice visual.</li>
             </ul>
           </div>
           <div class="fit-col fx-fade" data-fx="fade" data-delay="120">
@@ -379,7 +339,6 @@
             <ul>
               <li>You need production to a fixed spec, with no thinking required.</li>
               <li>The project needs a large agency team from day one.</li>
-              <li>The goal is volume over quality.</li>
             </ul>
           </div>
         </div>
@@ -398,8 +357,7 @@
         <div class="out-intro">
           <p class="out-lead" data-fx="lines">The right solution can take many forms.</p>
           <div class="body-copy">
-            <p class="fx-fade" data-fx="fade" data-delay="80">A scroll-driven website, an app concept, a launch video or a set of product visuals. I pick the format that fits the idea and the audience, then direct and produce it.</p>
-            <p class="fx-fade" data-fx="fade" data-delay="140">Sometimes that means building everything through a traditional pipeline. Sometimes AI can make the process faster or open up new possibilities. Sometimes the strongest result comes from combining both.</p>
+            <p class="fx-fade" data-fx="fade" data-delay="80">A website, an app concept, a launch video or product visuals. I pick the format that fits, then direct and make it.</p>
             <p class="fx-fade" data-fx="fade" data-delay="200"><b class="hl">The technology serves the idea. Never the other way around.</b></p>
           </div>
         </div>
@@ -428,7 +386,7 @@
           <div class="ex-head">
             <div>
               <h3 class="work-title" data-fx="mask">Explorations</h3>
-              <p class="ex-sub fx-fade" data-fx="fade" data-delay="150"><span class="tag">[ concept ]</span> Self-initiated concepts that show how I would approach a brief. Not client work. Real cases join as they are cleared.</p>
+              <p class="ex-sub fx-fade" data-fx="fade" data-delay="150"><span class="tag">[ concept ]</span> Self-initiated concepts. Not client work. Real cases join as they are cleared.</p>
             </div>
             <div class="ex-nav fx-fade" data-fx="fade" data-delay="200">
               <button type="button" class="ex-btn" data-dir="-1" aria-label="Previous concept"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>
@@ -447,7 +405,7 @@
                 <h4 class="ex-title">[The marketing challenge, in one line]</h4>
                 <dl class="ex-spec">
                   <div><dt>Why this way</dt><dd>[Why this format and tool fit the audience]</dd></div>
-                  <div><dt>Who did what</dt><dd>[Solo: direction, design, build &middot; or crew]</dd></div>
+                  <div><dt>Who did what</dt><dd>[Solo, or with a crew, and who did what]</dd></div>
                 </dl>
               </div>
             </article>
@@ -462,7 +420,7 @@
                 <h4 class="ex-title">[The marketing challenge, in one line]</h4>
                 <dl class="ex-spec">
                   <div><dt>Why this way</dt><dd>[Why this format and tool fit the audience]</dd></div>
-                  <div><dt>Who did what</dt><dd>[Solo: direction, design, build &middot; or crew]</dd></div>
+                  <div><dt>Who did what</dt><dd>[Solo, or with a crew, and who did what]</dd></div>
                 </dl>
               </div>
             </article>
@@ -477,7 +435,7 @@
                 <h4 class="ex-title">[The marketing challenge, in one line]</h4>
                 <dl class="ex-spec">
                   <div><dt>Why this way</dt><dd>[Why this format and tool fit the audience]</dd></div>
-                  <div><dt>Who did what</dt><dd>[Solo: direction, design, build &middot; or crew]</dd></div>
+                  <div><dt>Who did what</dt><dd>[Solo, or with a crew, and who did what]</dd></div>
                 </dl>
               </div>
             </article>
@@ -492,7 +450,7 @@
                 <h4 class="ex-title">[The marketing challenge, in one line]</h4>
                 <dl class="ex-spec">
                   <div><dt>Why this way</dt><dd>[Why this format and tool fit the audience]</dd></div>
-                  <div><dt>Who did what</dt><dd>[Solo: direction, design, build &middot; or crew]</dd></div>
+                  <div><dt>Who did what</dt><dd>[Solo, or with a crew, and who did what]</dd></div>
                 </dl>
               </div>
             </article>
@@ -997,6 +955,7 @@ function initScrollFx() {
     </script>
     <script src="explore.js" defer></script>
     <script src="hero-sheen.js" defer></script>
+    <script src="nav-ext.js" defer></script>
     <div class="pt-view" id="pt-view" hidden>
       <img src="portrait.jpg" alt="Illia Tkachenko on a video call, enlarged" />
       <button type="button" class="pt-close" aria-label="Close">Close</button>

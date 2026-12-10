@@ -522,3 +522,36 @@ a:focus-visible, button:focus-visible { outline:2px solid var(--accent); outline
 @media (prefers-reduced-motion:reduce) { .ex-toggle::before, .pt-view, .pt-view img, .pt-btn { transition:none; } }
 .pt-view[hidden] { display:none; }
 .sys *, .pt-cap .live { font-family:var(--mono); }
+
+/* =====================================================================
+   ROUND 4: docs-style Human, dark marquee
+   ===================================================================== */
+.h-doc { font-size:clamp(2.6rem,6vw,4.6rem); line-height:1.02; letter-spacing:-.04em; font-weight:400; color:var(--ink-2); }
+.h-doc-sub { margin-top:14px; font-size:clamp(1.05rem,1.5vw,1.25rem); line-height:1.4; letter-spacing:-.015em; color:var(--grey); }
+.hu-body { display:grid; gap:2.5rem clamp(2rem,6vw,6rem); margin-top:clamp(2.4rem,5vw,3.6rem); padding-top:clamp(2.4rem,5vw,3.6rem); border-top:1px solid rgba(0,0,0,.09); }
+@media (min-width:800px) { .hu-body { grid-template-columns:minmax(0,1fr) minmax(0,300px); align-items:start; } }
+.hu-short { font-size:clamp(1.2rem,1.9vw,1.5rem); line-height:1.35; letter-spacing:-.025em; color:var(--ink-2); max-width:24em; }
+.spec { margin:clamp(1.8rem,3vw,2.4rem) 0 0; max-width:34rem; }
+.spec div { display:grid; grid-template-columns:110px 1fr; gap:16px; padding:13px 0; border-top:1px solid rgba(0,0,0,.08); }
+.spec div:last-child { border-bottom:1px solid rgba(0,0,0,.08); }
+.spec dt { font-size:14px; color:#8a8a85; }
+.spec dd { margin:0; font-size:15px; color:var(--ink-2); letter-spacing:-.01em; }
+.hu-photo { margin:0; padding:9px 9px 12px; border:1px solid rgba(0,0,0,.1); border-radius:18px; max-width:300px; }
+@media (max-width:799px) { .hu-photo { max-width:240px; } }
+.hu-photo .pt-btn { width:100%; border-radius:11px; box-shadow:none; }
+.hu-photo figcaption { margin-top:10px; padding:0 3px; font-size:13px; color:var(--grey); }
+
+.marq--dark { background:var(--dark); }
+.marq--dark span { color:rgba(242,242,239,.86); font-weight:300; }
+.marq .sl { font-style:normal; font-weight:200; font-size:clamp(1.25rem,2.5vw,2.1rem); color:rgba(255,255,255,.22); line-height:1; }
+
+/* ---- menu file extensions: Human.exe, Process.doc, Output.mp4, Connect.url ---- */
+.ext { display:inline-block; width:5.2ch; margin-left:1px; text-align:left; font-family:var(--mono); font-size:10.5px; font-weight:400; letter-spacing:0;
+  color:#9a9a94; vertical-align:baseline; transition:opacity .26s ease, transform .4s var(--ease2), filter .26s ease; }
+.ext.is-out { opacity:0; transform:translateY(-4px); filter:blur(2px); }
+.ext.is-in { opacity:0; transform:translateY(4px); filter:blur(2px); transition:none; }
+.nav.is-dark .ext { color:rgba(255,255,255,.4); }
+.nav-side { width:236px; max-width:236px; }
+@media (max-width:1000px) and (min-width:768px) { .nav-in a { padding:8px 9px; } .nav-side { width:204px; max-width:204px; } }
+.nav-panel .ext { font-size:13px; width:5.5ch; }
+@media (max-width:480px) { .nav-side { width:auto; } }
