@@ -36,6 +36,15 @@
   .cell { display:flex; flex-direction:column; align-items:center; gap:12px; padding:18px 0; border-radius:14px; transition:background .4s; cursor:default; }
   .cell:hover { background:rgba(0,0,0,.025); }
   .dark .cell:hover { background:rgba(255,255,255,.04); }
+  .ref-grid { display:grid; grid-template-columns:repeat(4,1fr); row-gap:clamp(48px,9vw,120px); padding:30px 0 20px; }
+  .ref-cell { display:flex; flex-direction:column; align-items:center; gap:clamp(28px,4vw,52px); }
+  canvas.orb-ref { width:clamp(84px,10vw,128px); height:clamp(84px,10vw,128px); color:#fff; display:block; }
+  .ref-w canvas.orb-ref { color:#141414; }
+  .ref-cell span { font-size:clamp(14px,1.55vw,20px); letter-spacing:-.005em; color:#f2f2ef; }
+  .ref-w .ref-cell span { color:#141414; }
+  section.fx.ref { background:#000; border-bottom-color:#111; }
+  .seq canvas.orb-ref { width:150px; height:150px; transition:opacity .2s ease; }
+  @media (max-width:640px) { .ref-grid { grid-template-columns:repeat(2,1fr); } }
   .cell canvas.orb { width:76px; height:76px; color:var(--ink); }
   .dark .cell canvas.orb { color:#f2f2ef; }
   .lbl { font-size:12.5px; color:#6b6b66; }
@@ -117,9 +126,20 @@
   <p class="lead">One visual language for the whole site. Checker pixels on a sphere, a cube, a line or a word. Every piece works on white and on black and calms down under reduced motion. Each block says where it could live on the site. Hover things, most of them react.</p>
 </div></header>
 
+<!-- 00: reference, one to one -->
+<section class="fx dark ref"><div class="wrap">
+  <div class="fx-head"><span class="fx-n">00</span><div><h2>The reference, one to one</h2><p>The eight states rebuilt from the video, frame by frame. Same layout as your screenshot.</p></div>
+  <p class="use"><b>where</b>The main orb system for the site. Pick the states per block below.</p></div>
+  <div class="ref-grid" id="ref-dark"></div>
+</div></section>
+<section class="fx ref-w"><div class="wrap">
+  <div class="fx-head"><span class="fx-n">00b</span><div><h2>The reference, on white</h2><p>Same orbs, dark squares on the page.</p></div><span></span></div>
+  <div class="ref-grid" id="ref-light"></div>
+</div></section>
+
 <!-- 01 -->
 <section class="fx"><div class="wrap">
-  <div class="fx-head"><span class="fx-n">01</span><div><h2>Thinking states, on white</h2><p>The eight states from the reference, plus three of ours. Hover a state and it turns toward the cursor.</p></div>
+  <div class="fx-head"><span class="fx-n">01</span><div><h2>My versions, on white</h2><p>The earlier take on the states you liked, plus three of ours. Hover a state and it turns toward the cursor.</p></div>
   <p class="use"><b>where</b>Section orbs beside each breadcrumb, Process steps, a tiny one in the menu next to FeelmiX.</p></div>
   <div class="grid8" id="g-light"></div>
 </div></section>
@@ -133,10 +153,10 @@
 
 <!-- 02 -->
 <section class="fx dark"><div class="wrap">
-  <div class="fx-head"><span class="fx-n">02</span><div><h2>One orb, changing its mind</h2><p>A single sphere moves through the states, the way the reference does it. The label swaps softly. Click a chip to jump.</p></div>
+  <div class="fx-head"><span class="fx-n">02</span><div><h2>One orb, changing its mind</h2><p>A single reference orb moves through the eight states, the way the second half of the video does it. The label swaps softly. Click a chip to jump.</p></div>
   <p class="use"><b>where</b>The Idea / Result switch in Explorations, a loading moment before a case opens, the contact form while it sends.</p></div>
   <div class="seq" data-orb-host>
-    <canvas class="orb" id="seq-orb" data-state="think"></canvas>
+    <canvas class="orb-ref" id="seq-orb" data-state="think"></canvas>
     <span class="orb-l" id="seq-l">Thinking…</span>
     <div class="chips" id="seq-chips"></div>
   </div>
@@ -223,21 +243,27 @@
 
 <script>
 (function () {
-  var S = [['think','Thinking'],['search','Searching'],['explore','Exploring'],['decide','Deciding'],['generate','Generating'],['extract','Extracting'],['accelerate','Accelerating'],['define','Defining'],['shape','Shaping','ours'],['deliver','Delivering','ours'],['listen','Listening','ours']];
+  var REF = [['think','Thinking'],['search','Searching'],['explore','Exploring'],['decide','Deciding'],['generate','Generating'],['extract','Extracting'],['accelerate','Accelerating'],['define','Defining']];
+  var S = [['think','Thinking'],['search','Searching'],['explore','Exploring'],['decide','Deciding'],['extract','Extracting'],['define','Defining'],['shape','Shaping','ours'],['deliver','Delivering','ours'],['listen','Listening','ours']];
+  ['ref-dark','ref-light'].forEach(function (id) {
+    var g = document.getElementById(id);
+    REF.forEach(function (s) { var d = document.createElement('div'); d.className = 'ref-cell'; d.innerHTML = '<canvas class="orb-ref" data-state="' + s[0] + '"></canvas><span>' + s[1] + '</span>'; g.appendChild(d); });
+  });
   ['g-light','g-dark'].forEach(function (id) {
     var g = document.getElementById(id);
     S.forEach(function (s) {
       var d = document.createElement('div'); d.className = 'cell'; d.setAttribute('data-orb-host', '');
-      d.innerHTML = '<canvas class="orb" data-state="' + s[0] + '"></canvas><span class="lbl">' + s[1] + '<small>' + (s[2] || 'reference') + '</small></span>';
+      d.innerHTML = '<canvas class="orb" data-state="' + s[0] + '"></canvas><span class="lbl">' + s[1] + '<small>' + (s[2] || 'mine') + '</small></span>';
       g.appendChild(d);
     });
   });
   var c = document.getElementById('seq-chips');
-  S.forEach(function (s, i) { var b = document.createElement('button'); b.className = 'chip' + (i ? '' : ' on'); b.dataset.i = i; b.textContent = s[1]; c.appendChild(b); });
-  window.LAB_STATES = S;
+  REF.forEach(function (s, i) { var b = document.createElement('button'); b.className = 'chip' + (i ? '' : ' on'); b.dataset.i = i; b.textContent = s[1]; c.appendChild(b); });
+  window.LAB_STATES = REF;
 })();
 </script>
 <script src="orb.js" defer></script>
+<script src="orb-ref.js" defer></script>
 <script src="lab.js" defer></script>
 </body>
 </html>

@@ -265,10 +265,10 @@
   /* ---------- single orb sequence ---------- */
   var so = document.getElementById('seq-orb'), sl = document.getElementById('seq-l'), chips = document.getElementById('seq-chips');
   var S = window.LAB_STATES || [];
-  if (so && so._orb && S.length) {
+  if (so && so._ref && S.length) {
     var si = 0, manual = 0;
     var go = function (i) {
-      si = i; so._orb.set(S[i][0]);
+      si = i; so.style.opacity = 0; setTimeout(function () { so._ref.set(S[i][0]); so.style.opacity = 1; }, 200);
       sl.classList.add('is-swap');
       setTimeout(function () { sl.textContent = S[i][1] + '…'; sl.classList.remove('is-swap'); }, 180);
       chips.querySelectorAll('.chip').forEach(function (c) { c.classList.toggle('on', +c.dataset.i === i); });
