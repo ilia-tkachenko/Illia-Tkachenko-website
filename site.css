@@ -547,7 +547,7 @@ a:focus-visible, button:focus-visible { outline:2px solid var(--accent); outline
 
 /* ---- menu file extensions: Human.exe, Process.doc, Output.mp4, Connect.url ---- */
 .ext { display:inline-block; width:5.2ch; margin-left:1px; text-align:left; font-family:var(--mono); font-size:10.5px; font-weight:400; letter-spacing:0;
-  color:#9a9a94; vertical-align:baseline; transition:opacity .26s ease, transform .4s var(--ease2), filter .26s ease; }
+  color:#9a9a94; vertical-align:baseline; transition:opacity .14s ease, transform .3s var(--ease2), filter .14s ease; }
 .ext.is-out { opacity:0; transform:translateY(-4px); filter:blur(2px); }
 .ext.is-in { opacity:0; transform:translateY(4px); filter:blur(2px); transition:none; }
 .nav.is-dark .ext { color:rgba(255,255,255,.4); }
