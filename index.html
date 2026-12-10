@@ -14,7 +14,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,500;1,600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,500;1,600&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -25,12 +25,12 @@
       .hero-sig{position:absolute;top:100%;left:0;right:0;margin-top:21px;display:flex;justify-content:center;pointer-events:none;}
       .sig-wrap{display:flex;align-items:center;justify-content:center;gap:8px;}
       /* static brackets framing the line — they echo the housing of the CRT screen */
-      .sig-br{font-size:19.5px;font-weight:400;line-height:1;color:#444;}
+      .sig-br{font-size:19px;font-weight:300;line-height:1;color:#a3a3a3;}
       .sig-win{position:relative;width:181px;max-width:62vw;height:20px;overflow:hidden;
         -webkit-mask-image:linear-gradient(to right, transparent 0, #000 17%, #000 83%, transparent 100%);
         mask-image:linear-gradient(to right, transparent 0, #000 17%, #000 83%, transparent 100%);}
       .sig-track{position:absolute;top:0;left:0;height:100%;display:flex;align-items:center;width:max-content;white-space:nowrap;
-        font-size:14.5px;font-weight:500;letter-spacing:0;color:#6d6d6d;
+        font-size:14px;font-weight:400;letter-spacing:0;color:#6d6d6d;
         animation:sigCrawl 26s linear infinite;}
       @keyframes sigCrawl{from{transform:translateX(0);}to{transform:translateX(-50%);}}
       @media (prefers-reduced-motion:reduce){ .sig-track{animation:none;} }
@@ -252,10 +252,16 @@
       <div class="wrap">
         <p class="sx-label fx-fade" data-fx="fade"><i class="sx-dot"></i><span class="n">01</span>Human</p>
         <h2 class="h-xl" data-fx="mask"><span class="pf">Hello,</span> I&rsquo;m Illia.</h2>
-        <p class="h-sub" data-fx="lines" data-delay="150">A creative director working worldwide. I figure out what makes your audience care, then make it real: websites, digital products, motion, visuals.</p>
-        <div class="hu-tags fx-fade" data-fx="fade" data-delay="350">
-          <p class="formula"><span class="fm-br">[</span>strategy at the core<span class="fm-br">]</span><span class="fm-plus">+</span><span class="fm-br">[</span>digital in the pipeline<span class="fm-br">]</span></p>
-          <span class="chip chip--live">Open for projects</span>
+        <div class="hu-intro">
+          <p class="h-sub" data-fx="lines" data-delay="150">A creative director working worldwide. I figure out what makes your audience care, then make it real: websites, digital products, motion, visuals.</p>
+          <div class="sys fx-fade" data-fx="fade" data-delay="350">
+            <p class="sys-h"><span>human.exe</span><span class="live">open for projects</span></p>
+            <dl>
+              <div><dt>core</dt><dd>marketing strategy</dd></div>
+              <div><dt>pipeline</dt><dd>digital execution</dd></div>
+              <div><dt>mode</dt><dd>solo &middot; crew on demand</dd></div>
+            </dl>
+          </div>
         </div>
 
         <div class="hu-grid">
@@ -263,7 +269,7 @@
           <figure class="hu-portrait fx-fade" data-fx="fade" data-delay="120">
             <div class="ph-box">
               <span class="ph-frame" aria-hidden="true"></span>
-              <figcaption><span class="ph-tag">Placeholder</span><span class="ph-note">Portrait of Illia &mdash; to be supplied</span></figcaption>
+              <figcaption><span class="ph-tag">Placeholder</span><span class="ph-note">Small portrait, e.g. on a call in headphones</span></figcaption>
             </div>
           </figure>
           <div class="hu-copy">
@@ -300,7 +306,6 @@
             <p class="fx-fade" data-fx="fade" data-delay="460">Code, motion, AI or 3D: whatever the idea actually needs.</p>
           </div>
         </div>
-        <a class="next-card fx-fade" data-fx="fade" href="#process"><span class="nc-k">Next</span><span class="nc-t">Process</span><span class="nc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></a>
       </div>
     </section>
 
@@ -360,8 +365,26 @@
         </ol>
         </div>
 
+        <div class="fit">
+          <div class="fit-col fx-fade" data-fx="fade">
+            <h3 class="fit-h">A good fit when</h3>
+            <ul>
+              <li>You need the idea and the execution from one person.</li>
+              <li>The audience is clear, but the message isn&rsquo;t.</li>
+              <li>You want something people engage with, not just a nice visual.</li>
+            </ul>
+          </div>
+          <div class="fit-col fx-fade" data-fx="fade" data-delay="120">
+            <h3 class="fit-h">Probably not a fit when</h3>
+            <ul>
+              <li>You need production to a fixed spec, with no thinking required.</li>
+              <li>The project needs a large agency team from day one.</li>
+              <li>The goal is volume over quality.</li>
+            </ul>
+          </div>
+        </div>
+
         <p class="pr-quote" data-fx="scrub" data-mode="color">The best solution isn&rsquo;t always the most complicated one. It&rsquo;s the one that works.</p>
-        <a class="next-card fx-fade" data-fx="fade" href="#output"><span class="nc-k">Next</span><span class="nc-t">Output</span><span class="nc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></a>
       </div>
     </section>
 
@@ -404,8 +427,8 @@
         <div class="ex">
           <div class="ex-head">
             <div>
-              <h3 class="work-title" data-fx="mask">Explo<span class="pf">rations</span></h3>
-              <p class="ex-sub fx-fade" data-fx="fade" data-delay="150"><span class="chip chip--br">concept</span> Self-initiated concepts that show how I would approach a brief. Not client work. Real cases join as they are cleared.</p>
+              <h3 class="work-title" data-fx="mask">Explorations</h3>
+              <p class="ex-sub fx-fade" data-fx="fade" data-delay="150"><span class="tag">[ concept ]</span> Self-initiated concepts that show how I would approach a brief. Not client work. Real cases join as they are cleared.</p>
             </div>
             <div class="ex-nav fx-fade" data-fx="fade" data-delay="200">
               <button type="button" class="ex-btn" data-dir="-1" aria-label="Previous concept"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>
@@ -420,14 +443,11 @@
                 <div class="ex-toggle" role="group" aria-label="Show idea or result"><button type="button" data-v="idea" aria-pressed="false">Idea</button><button type="button" data-v="result" aria-pressed="true">Result</button></div>
               </div>
               <div class="ex-meta">
-                <p class="ex-chips"><span class="chip chip--br">concept</span><span class="chip">Scroll-driven website</span></p>
-                <h4 class="ex-title">[Concept title]</h4>
+                <p class="ex-kind">01 &middot; concept &middot; Scroll-driven website</p>
+                <h4 class="ex-title">[The marketing challenge, in one line]</h4>
                 <dl class="ex-spec">
-                  <div><dt>Idea</dt><dd>[One line on the idea]</dd></div>
-                  <div><dt>Audience</dt><dd>[Who it is for]</dd></div>
-                  <div><dt>Approach</dt><dd>[How it works]</dd></div>
-                  <div><dt>Tools</dt><dd>[Tools used]</dd></div>
-                  <div><dt>For a client</dt><dd>[What a client gets]</dd></div>
+                  <div><dt>Why this way</dt><dd>[Why this format and tool fit the audience]</dd></div>
+                  <div><dt>Who did what</dt><dd>[Solo: direction, design, build &middot; or crew]</dd></div>
                 </dl>
               </div>
             </article>
@@ -438,14 +458,11 @@
                 <div class="ex-toggle" role="group" aria-label="Show idea or result"><button type="button" data-v="idea" aria-pressed="false">Idea</button><button type="button" data-v="result" aria-pressed="true">Result</button></div>
               </div>
               <div class="ex-meta">
-                <p class="ex-chips"><span class="chip chip--br">concept</span><span class="chip">App concept</span></p>
-                <h4 class="ex-title">[Concept title]</h4>
+                <p class="ex-kind">02 &middot; concept &middot; App concept</p>
+                <h4 class="ex-title">[The marketing challenge, in one line]</h4>
                 <dl class="ex-spec">
-                  <div><dt>Idea</dt><dd>[One line on the idea]</dd></div>
-                  <div><dt>Audience</dt><dd>[Who it is for]</dd></div>
-                  <div><dt>Approach</dt><dd>[How it works]</dd></div>
-                  <div><dt>Tools</dt><dd>[Tools used]</dd></div>
-                  <div><dt>For a client</dt><dd>[What a client gets]</dd></div>
+                  <div><dt>Why this way</dt><dd>[Why this format and tool fit the audience]</dd></div>
+                  <div><dt>Who did what</dt><dd>[Solo: direction, design, build &middot; or crew]</dd></div>
                 </dl>
               </div>
             </article>
@@ -456,14 +473,11 @@
                 <div class="ex-toggle" role="group" aria-label="Show idea or result"><button type="button" data-v="idea" aria-pressed="false">Idea</button><button type="button" data-v="result" aria-pressed="true">Result</button></div>
               </div>
               <div class="ex-meta">
-                <p class="ex-chips"><span class="chip chip--br">concept</span><span class="chip">AI video</span></p>
-                <h4 class="ex-title">[Concept title]</h4>
+                <p class="ex-kind">03 &middot; concept &middot; AI video</p>
+                <h4 class="ex-title">[The marketing challenge, in one line]</h4>
                 <dl class="ex-spec">
-                  <div><dt>Idea</dt><dd>[One line on the idea]</dd></div>
-                  <div><dt>Audience</dt><dd>[Who it is for]</dd></div>
-                  <div><dt>Approach</dt><dd>[How it works]</dd></div>
-                  <div><dt>Tools</dt><dd>[Tools used]</dd></div>
-                  <div><dt>For a client</dt><dd>[What a client gets]</dd></div>
+                  <div><dt>Why this way</dt><dd>[Why this format and tool fit the audience]</dd></div>
+                  <div><dt>Who did what</dt><dd>[Solo: direction, design, build &middot; or crew]</dd></div>
                 </dl>
               </div>
             </article>
@@ -474,20 +488,16 @@
                 <div class="ex-toggle" role="group" aria-label="Show idea or result"><button type="button" data-v="idea" aria-pressed="false">Idea</button><button type="button" data-v="result" aria-pressed="true">Result</button></div>
               </div>
               <div class="ex-meta">
-                <p class="ex-chips"><span class="chip chip--br">concept</span><span class="chip">Product visuals</span></p>
-                <h4 class="ex-title">[Concept title]</h4>
+                <p class="ex-kind">04 &middot; concept &middot; Product visuals</p>
+                <h4 class="ex-title">[The marketing challenge, in one line]</h4>
                 <dl class="ex-spec">
-                  <div><dt>Idea</dt><dd>[One line on the idea]</dd></div>
-                  <div><dt>Audience</dt><dd>[Who it is for]</dd></div>
-                  <div><dt>Approach</dt><dd>[How it works]</dd></div>
-                  <div><dt>Tools</dt><dd>[Tools used]</dd></div>
-                  <div><dt>For a client</dt><dd>[What a client gets]</dd></div>
+                  <div><dt>Why this way</dt><dd>[Why this format and tool fit the audience]</dd></div>
+                  <div><dt>Who did what</dt><dd>[Solo: direction, design, build &middot; or crew]</dd></div>
                 </dl>
               </div>
             </article>
           </div>
         </div>
-        <a class="next-card fx-fade" data-fx="fade" href="#connect"><span class="nc-k">Next</span><span class="nc-t">Connect</span><span class="nc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></a>
       </div>
     </section>
 
@@ -499,7 +509,7 @@
         <div class="cn-rule"><span class="fx-rule" data-fx="rule" data-delay="300"></span></div>
         <div class="cn-grid">
           <div class="cn-copy">
-            <span class="chip chip--live fx-fade" data-fx="fade">Open for projects</span>
+            <span class="live fx-fade" data-fx="fade">open for projects</span>
             <p class="cn-lead" data-fx="lines">Have a business challenge, an idea or a project in mind?</p>
             <p class="body-copy fx-fade" data-fx="fade" data-delay="100">Let&rsquo;s explore what we can create together.</p>
             <!-- TODO: point to mailto: once the email is confirmed -->
@@ -512,6 +522,15 @@
             <li class="cn-row"><span class="cn-k">FeelmiX</span><span class="cn-v">feelmix.com <span class="cn-note">confirm</span></span></li>
             <li class="cn-row"><span class="cn-k">Based in</span><span class="cn-v">Da Nang, Vietnam &middot; working worldwide</span></li>
           </ul>
+        </div>
+        <div class="starts">
+          <h3 class="fit-h fx-fade" data-fx="fade">Ways to start</h3>
+          <div class="start-grid">
+            <a class="start fx-fade" data-fx="fade" data-delay="0" href="#cn-email"><span class="start-t">A business challenge</span><span class="start-d">Something isn&rsquo;t working and you need a fresh angle.</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+            <a class="start fx-fade" data-fx="fade" data-delay="80" href="#cn-email"><span class="start-t">A launch</span><span class="start-d">Your audience needs to see, feel or try something new.</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+            <a class="start fx-fade" data-fx="fade" data-delay="160" href="#cn-email"><span class="start-t">An idea to test</span><span class="start-d">A concept you want to see before you commit.</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+            <a class="start fx-fade" data-fx="fade" data-delay="240" href="#cn-email"><span class="start-t">A site or product refresh</span><span class="start-d">Make it clearer, more engaging and more yours.</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+          </div>
         </div>
         <p class="cn-close fx-fade" data-fx="fade">Good ideas start with a conversation.</p>
       </div>
@@ -958,7 +977,7 @@ function initScrollFx() {
       (function () {
         var el = document.getElementById('sig-track');
         if (!el) return;
-        var line = 'marketing-minded · creatively driven · built to deliver · ';
+        var line = 'marketing at the core · digital in the pipeline · built to deliver · ';
         el.textContent = line + line;
       })();
     </script>
