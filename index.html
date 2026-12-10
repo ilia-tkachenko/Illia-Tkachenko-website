@@ -214,6 +214,8 @@
             mask-image: linear-gradient(to bottom, transparent 0%, #000 4%, #000 56%, transparent 86%);
           "
         ></video>
+        <!-- monitor screen tint: hue-blended over the screen area, shown while the cursor is on the monitor (desktop only) -->
+        <div class="screen-tint" id="screen-tint" aria-hidden="true"></div>
       </div>
 
       <div class="hero-vignette absolute inset-0 z-[15] pointer-events-none" aria-hidden="true"></div>
@@ -811,6 +813,35 @@ function initScrollFx() {
           }
           requestAnimationFrame(tick);
         })();
+      })();
+    </script>
+    <script>
+      /* Monitor screen tint. Separate from the hero scrub: it only reads the video's
+         layout box and the pointer position, and never touches the video or its timing. */
+      (function () {
+        var tint = document.getElementById('screen-tint');
+        var video = document.getElementById('hero-video');
+        var wrap = tint && tint.parentElement;
+        if (!tint || !video || !wrap) return;
+        if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+        /* Screen area as a share of the video frame; it holds across the whole head turn. */
+        var AREA = { l: 0.22, r: 0.22, t: 0.06, h: 0.44 };
+        function place() {
+          var w = video.offsetWidth, h = video.offsetHeight;
+          tint.style.left = (video.offsetLeft + w * AREA.l) + 'px';
+          tint.style.top = (video.offsetTop + h * AREA.t) + 'px';
+          tint.style.width = (w * (1 - AREA.l - AREA.r)) + 'px';
+          tint.style.height = (h * AREA.h) + 'px';
+        }
+        place();
+        window.addEventListener('resize', place);
+        video.addEventListener('loadedmetadata', place);
+        window.addEventListener('pointermove', function (e) {
+          var r = tint.getBoundingClientRect();
+          var on = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+          wrap.classList.toggle('screen-on', on);
+        }, { passive: true });
+        document.documentElement.addEventListener('pointerleave', function () { wrap.classList.remove('screen-on'); });
       })();
     </script>
     <script>

@@ -106,6 +106,18 @@
   .hero-video-wrap { padding-top:max(90px, 6vh) !important; }
   .hero-video { width:auto !important; height:72vh !important; max-width:92vw !important; transform:none !important; }
 }
+/* ---- hero monitor: the green screen turns amber while the cursor is on it ----
+   mix-blend-mode:hue takes only the hue of the layer, so near-grey pixels (housing,
+   background) barely change and the saturated green screen turns orange. The layer
+   stops above the mouth, so skin and lips are untouched. */
+.screen-tint { position:absolute; display:none; pointer-events:none; background:#ff8a1e; mix-blend-mode:hue; opacity:0;
+  -webkit-mask-image:radial-gradient(ellipse 60% 55% at 50% 50%, #000 70%, transparent 100%);
+  mask-image:radial-gradient(ellipse 60% 55% at 50% 50%, #000 70%, transparent 100%);
+  transition:opacity .6s var(--ease2); }
+@media (hover:hover) and (pointer:fine) { .screen-tint { display:block; } }
+.screen-on .screen-tint { opacity:1; }
+@media (prefers-reduced-motion: reduce) { .screen-tint { transition:none; } }
+
 /* DESKTOP hero: one scale unit (u) so the composition keeps the same proportions in any window.
    u = 1vw on narrow/tall windows, 1.6vh on wide/short ones; the hero is capped to the 16:10 frame. */
 @media (min-width:768px) {
