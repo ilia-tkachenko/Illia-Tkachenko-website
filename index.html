@@ -445,7 +445,7 @@ function initScrollFx() {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const nav = document.querySelector('[data-fx="nav"]');
     const darkSections = q('[data-nav="dark"]');
-    const navLinks = q('.nav-in a[data-section]').map((el) => ({ el, id: el.dataset.section }));
+    const navLinks = q('.nav-in a[data-section], .nav-panel a[data-section]').map((el) => ({ el, id: el.dataset.section }));
     let lastY = window.scrollY;
     let navY = lastY;
     let vel = 0;
