@@ -90,4 +90,18 @@
       });
     });
   });
+
+  /* ---------- portrait: small on the page, opens larger on click ---------- */
+  var view = document.getElementById('pt-view');
+  var openBtn = document.querySelector('.pt-btn');
+  if (view && openBtn) {
+    var close = function () { view.classList.remove('is-open'); setTimeout(function () { view.hidden = true; }, reduce ? 0 : 400); openBtn.focus(); };
+    openBtn.addEventListener('click', function () {
+      view.hidden = false;
+      requestAnimationFrame(function () { view.classList.add('is-open'); });
+      view.querySelector('.pt-close').focus();
+    });
+    view.addEventListener('click', close);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !view.hidden) close(); });
+  }
 })();

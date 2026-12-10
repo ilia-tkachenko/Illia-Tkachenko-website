@@ -483,3 +483,42 @@ a:focus-visible, button:focus-visible { outline:2px solid var(--accent); outline
 .start-d { font-size:13.5px; line-height:1.5; color:var(--grey); }
 .start svg { position:absolute; right:16px; bottom:18px; width:16px; height:16px; color:#9a9a94; transition:transform .6s var(--ease2), color .5s var(--ease2); }
 @media (hover:hover) { .start:hover { border-color:rgba(0,0,0,.18); } .start:hover svg { transform:translateX(3px); color:var(--ink-2); } }
+
+/* =====================================================================
+   ROUND 3: breadcrumb labels, portrait panel, sliding toggle
+   ===================================================================== */
+/* section labels read like a docs breadcrumb: Illia › human.exe */
+.crumb { gap:9px; font-size:13px; }
+.crumb .n { color:#a6a6a0; margin-right:4px; }
+.c-root { color:var(--grey); }
+.c-sep { color:#b5b5af; }
+.c-file { font-family:var(--mono); font-size:12.5px; color:var(--ink-2); }
+.s-output .crumb .n, .s-output .c-sep { color:rgba(255,255,255,.3); }
+.s-output .c-root { color:rgba(255,255,255,.5); }
+.s-output .c-file { color:#fff; }
+
+/* portrait: small photo resting in a quiet grey panel, opens larger on click */
+.pt-panel { position:relative; display:flex; flex-direction:column; align-items:center; gap:18px; padding:clamp(26px,3vw,36px) 22px 18px; border-radius:20px; background:#ecece8; }
+.pt-btn { display:block; width:66%; padding:0; border:0; border-radius:14px; overflow:hidden; background:#111; cursor:zoom-in;
+  box-shadow:0 14px 34px -20px rgba(0,0,0,.45); transition:transform .7s var(--ease2), box-shadow .7s var(--ease2); }
+.pt-btn img { display:block; width:100%; height:auto; aspect-ratio:780/726; object-fit:cover; }
+@media (hover:hover) { .pt-btn:hover { transform:translateY(-2px); box-shadow:0 20px 40px -20px rgba(0,0,0,.5); } }
+.pt-cap { display:flex; justify-content:space-between; align-items:center; gap:12px; width:100%; font-size:12px; color:#8a8a85; }
+.pt-view { position:fixed; inset:0; z-index:200; display:grid; place-items:center; padding:5vw; background:rgba(236,236,232,.72);
+  backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); opacity:0; transition:opacity .4s var(--ease2); cursor:zoom-out; }
+.pt-view.is-open { opacity:1; }
+.pt-view img { max-width:min(640px,90vw); max-height:80vh; width:auto; height:auto; border-radius:18px; box-shadow:0 30px 80px -30px rgba(0,0,0,.5);
+  transform:scale(.96); transition:transform .6s var(--ease2); }
+.pt-view.is-open img { transform:none; }
+.pt-close { position:absolute; top:20px; right:20px; padding:8px 14px; border-radius:9999px; border:1px solid rgba(0,0,0,.12); background:#fff; font-size:13px; color:var(--ink-2); cursor:pointer; }
+
+/* Idea / Result: one white fill glides between the two options */
+.ex-toggle { display:grid; grid-template-columns:1fr 1fr; gap:0; }
+.ex-toggle::before { content:''; position:absolute; top:3px; bottom:3px; left:3px; width:calc(50% - 3px); border-radius:9999px; background:#fff;
+  transform:translateX(100%); transition:transform .55s cubic-bezier(.3,1.25,.5,1); }
+.ex-card[data-view="idea"] .ex-toggle::before { transform:none; }
+.ex-toggle button { position:relative; z-index:1; }
+.ex-toggle button[aria-pressed="true"] { background:transparent; color:#151515; }
+@media (prefers-reduced-motion:reduce) { .ex-toggle::before, .pt-view, .pt-view img, .pt-btn { transition:none; } }
+.pt-view[hidden] { display:none; }
+.sys *, .pt-cap .live { font-family:var(--mono); }

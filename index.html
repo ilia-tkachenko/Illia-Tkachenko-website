@@ -250,12 +250,12 @@
     <!-- ================= HUMAN ================= -->
     <section id="human" class="sx s-human">
       <div class="wrap">
-        <p class="sx-label fx-fade" data-fx="fade"><i class="sx-dot"></i><span class="n">01</span>Human</p>
+        <p class="sx-label crumb fx-fade" data-fx="fade"><span class="n">01</span><span class="c-root">Illia</span><span class="c-sep" aria-hidden="true">&rsaquo;</span><span class="c-file">human.exe</span></p>
         <h2 class="h-xl" data-fx="mask"><span class="pf">Hello,</span> I&rsquo;m Illia.</h2>
         <div class="hu-intro">
           <p class="h-sub" data-fx="lines" data-delay="150">A creative director working worldwide. I figure out what makes your audience care, then make it real: websites, digital products, motion, visuals.</p>
           <div class="sys fx-fade" data-fx="fade" data-delay="350">
-            <p class="sys-h"><span>human.exe</span><span class="live">open for projects</span></p>
+            <p class="sys-h"><span>config</span><span class="live">open for projects</span></p>
             <dl>
               <div><dt>core</dt><dd>marketing strategy</dd></div>
               <div><dt>pipeline</dt><dd>digital execution</dd></div>
@@ -267,9 +267,9 @@
         <div class="hu-grid">
           <!-- PLACEHOLDER: portrait. Swap .ph-box for <img src="..." alt="Illia Tkachenko"> when a photo is supplied. -->
           <figure class="hu-portrait fx-fade" data-fx="fade" data-delay="120">
-            <div class="ph-box">
-              <span class="ph-frame" aria-hidden="true"></span>
-              <figcaption><span class="ph-tag">Placeholder</span><span class="ph-note">Small portrait, e.g. on a call in headphones</span></figcaption>
+            <div class="pt-panel">
+              <button type="button" class="pt-btn" aria-label="Enlarge portrait"><img src="portrait.jpg" alt="Illia Tkachenko on a video call" width="780" height="726" loading="lazy" /></button>
+              <figcaption class="pt-cap"><span class="live">on a call</span><span>Illia Tkachenko</span></figcaption>
             </div>
           </figure>
           <div class="hu-copy">
@@ -320,7 +320,7 @@
     <!-- ================= PROCESS ================= -->
     <section id="process" class="sx s-process">
       <div class="wrap">
-        <p class="sx-label fx-fade" data-fx="fade"><i class="sx-dot"></i><span class="n">02</span>Process</p>
+        <p class="sx-label crumb fx-fade" data-fx="fade"><span class="n">02</span><span class="c-root">Illia</span><span class="c-sep" aria-hidden="true">&rsaquo;</span><span class="c-file">process.doc</span></p>
         <div class="pr-head">
           <h2 class="h-xl" data-fx="mask">Think <span class="pf">beyond</span> the obvious.</h2>
           <div class="body-copy">
@@ -391,7 +391,7 @@
     <!-- ================= OUTPUT ================= -->
     <section id="output" class="sx s-output" data-nav="dark">
       <div class="wrap">
-        <p class="sx-label fx-fade" data-fx="fade"><i class="sx-dot"></i><span class="n">03</span>Output</p>
+        <p class="sx-label crumb fx-fade" data-fx="fade"><span class="n">03</span><span class="c-root">Illia</span><span class="c-sep" aria-hidden="true">&rsaquo;</span><span class="c-file">output.mp4</span></p>
         <h2 class="h-xl" data-fx="mask">From direction <span class="pf">to delivery.</span></h2>
         <p class="h-sub fx-fade" data-fx="fade" data-delay="200">Different tools. One creative direction.</p>
 
@@ -504,7 +504,7 @@
     <!-- ================= CONNECT ================= -->
     <section id="connect" class="sx s-connect">
       <div class="wrap">
-        <p class="sx-label fx-fade" data-fx="fade"><i class="sx-dot"></i><span class="n">04</span>Connect</p>
+        <p class="sx-label crumb fx-fade" data-fx="fade"><span class="n">04</span><span class="c-root">Illia</span><span class="c-sep" aria-hidden="true">&rsaquo;</span><span class="c-file">connect.url</span></p>
         <h2 class="h-xxl" data-fx="mask"><span class="pf">Let&rsquo;s create</span> what&rsquo;s next.</h2>
         <div class="cn-rule"><span class="fx-rule" data-fx="rule" data-delay="300"></span></div>
         <div class="cn-grid">
@@ -996,8 +996,10 @@ function initScrollFx() {
       })();
     </script>
     <script src="explore.js" defer></script>
-    <script src="hero-depth.js" defer></script>
-    <script src="hero-look.js" defer></script>
-    <script src="hero-ticker.js" defer></script>
+    <script src="hero-sheen.js" defer></script>
+    <div class="pt-view" id="pt-view" hidden>
+      <img src="portrait.jpg" alt="Illia Tkachenko on a video call, enlarged" />
+      <button type="button" class="pt-close" aria-label="Close">Close</button>
+    </div>
   </body>
 </html>
