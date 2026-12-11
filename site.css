@@ -1562,6 +1562,21 @@ a.mpill--dark:hover { border-color:rgba(255,255,255,.45); background:rgba(255,25
   .nav-panel a::after { content:none; }
   .nav-panel canvas.nav-orb { position:absolute; left:18px; top:50%; width:14px; height:14px; margin-top:-7px; color:#3a3a3e; opacity:0; transform:scale(.6); transition:opacity .35s ease, transform .45s var(--e-out); }
   .nav-panel a.active canvas.nav-orb { opacity:1; transform:none; }
-  .nav.is-dark .nav-panel canvas.nav-orb { color:#c8c8cc; }
+  .nav.is-dark .nav-panel canvas.nav-orb { color:#ffffff; }
 }
 @media (max-width:767px) { .nav.is-dark .nav-panel a.active { background:none; } }
+/* v4.5: orb sits right before the label, panel colour eases between light and dark, lighter slower edge light */
+@media (max-width:767px) {
+  .nav-panel a { justify-content:center; gap:8px; transition:opacity .35s ease, transform .5s var(--e-out), color .6s ease; }
+  .nav-panel canvas.nav-orb { position:static; order:-1; margin:0; flex-shrink:0; }
+  .nav-panel a::after { content:""; width:14px; flex-shrink:0; opacity:0; }
+  .nav-panel, .nav.is-dark .nav-panel { background-color:rgba(250,250,252,.5);
+    background-image:linear-gradient(160deg, rgba(255,255,255,.35), rgba(255,255,255,0) 60%);
+    transition:clip-path .55s var(--e-out), background-color .7s ease, box-shadow .7s ease; }
+  .nav.is-dark .nav-panel { background-color:rgba(28,28,32,.55); background-image:linear-gradient(160deg, rgba(255,255,255,.08), rgba(255,255,255,0) 60%); }
+  .nav-panel canvas.nav-orb { transition:opacity .35s ease, transform .45s var(--e-out), color .6s ease; }
+  .nav-panel::before { animation-duration:11s;
+    background:conic-gradient(from var(--na), rgba(255,255,255,1), rgba(214,214,220,.55) 22%, rgba(255,255,255,.9) 48%, rgba(222,222,228,.5) 72%, rgba(255,255,255,1)); }
+  .nav.is-dark .nav-panel::before { background:conic-gradient(from var(--na), rgba(255,255,255,.75), rgba(255,255,255,.12) 25%, rgba(255,255,255,.5) 50%, rgba(255,255,255,.1) 75%, rgba(255,255,255,.75)); }
+}
+@media (max-width:767px) { .nav-panel a::after, .nav-panel a.active::after { position:static; margin:0; height:1px; background:none; box-shadow:none; opacity:0; } }

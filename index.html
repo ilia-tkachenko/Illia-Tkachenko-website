@@ -199,7 +199,7 @@
         <div class="nav-side"><div class="nav-in"><a href="#output" data-section="output">Output<span class="ext" data-ext="mp4,app,web,png" aria-hidden="true">.mp4</span></a><a href="#connect" data-section="connect">Connect<span class="ext" data-ext="url,mail,link" aria-hidden="true">.url</span></a></div></div>
         <button class="nav-menu" id="menu-btn" aria-label="Menu" aria-expanded="false"><i class="mb1"></i><i class="mb2"></i></button>
       </nav>
-      <div class="nav-panel" id="nav-panel"><a href="#human" data-section="human">Human<span class="ext" data-ext="exe,bio,id" aria-hidden="true">.exe</span><canvas class="orb-ref nav-orb" data-state="think" aria-hidden="true"></canvas></a><a href="#process" data-section="process">Process<span class="ext" data-ext="doc,txt,md" aria-hidden="true">.doc</span><canvas class="orb-ref nav-orb" data-state="think" aria-hidden="true"></canvas></a><a href="#output" data-section="output">Output<span class="ext" data-ext="mp4,app,web,png" aria-hidden="true">.mp4</span><canvas class="orb-ref nav-orb" data-state="think" aria-hidden="true"></canvas></a><a href="#connect" data-section="connect">Connect<span class="ext" data-ext="url,mail,link" aria-hidden="true">.url</span><canvas class="orb-ref nav-orb" data-state="think" aria-hidden="true"></canvas></a></div>
+      <div class="nav-panel" id="nav-panel"><a href="#human" data-section="human">Human<span class="ext" data-ext="exe,bio,id" aria-hidden="true">.exe</span><canvas class="orb-ref nav-orb" data-state="think" aria-hidden="true"></canvas></a><a href="#process" data-section="process">Process<span class="ext" data-ext="doc,txt,md" aria-hidden="true">.doc</span><canvas class="orb-ref nav-orb" data-state="search" aria-hidden="true"></canvas></a><a href="#output" data-section="output">Output<span class="ext" data-ext="mp4,app,web,png" aria-hidden="true">.mp4</span><canvas class="orb-ref nav-orb" data-state="decide" aria-hidden="true"></canvas></a><a href="#connect" data-section="connect">Connect<span class="ext" data-ext="url,mail,link" aria-hidden="true">.url</span><canvas class="orb-ref nav-orb" data-state="generate" aria-hidden="true"></canvas></a></div>
     </header>
     <div class="nav-scrim" id="nav-scrim" aria-hidden="true"></div>
 
@@ -579,8 +579,8 @@ function initScrollFx() {
             el.style.opacity = (1 - hp * 0.55).toFixed(3);
         });
         heroText.forEach((el) => {
-            el.style.transform = `translate3d(0,${(hp * h * 0.5).toFixed(1)}px,0) scale(${(1 - hp * 0.1).toFixed(4)})`;
-            el.style.opacity = clamp(1 - hp * 1.5).toFixed(3);
+            el.style.transform = `translate3d(0,${(hp * h * 0.2).toFixed(1)}px,0) scale(${(1 - hp * 0.06).toFixed(4)})`;
+            el.style.opacity = clamp(1 - hp * 1.25).toFixed(3);
         });
         // scrubbed words
         scrubs.forEach((s) => {
