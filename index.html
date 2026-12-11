@@ -231,7 +231,7 @@
           <span class="block" style="letter-spacing: -0.04em; margin-top:-8px; font-size:clamp(2.15rem, min(8.8vw, 12.9vh), 6.9rem)"><span class="hw" style="--i:2">become</span> <span class="hw" style="--i:3">solutions.</span></span>
         </h1>
         <div class="hero-sig anim fade" style="animation-delay:.85s">
-          <a href="#connect" class="hero-pill" id="heropill"><canvas class="orb-ref" data-state="think" aria-hidden="true"></canvas><span>Start a conversation</span></a>
+          <p class="hero-sign"><canvas class="orb-ref" data-state="think" aria-hidden="true"></canvas><span class="shim">Independent creative &amp; digital partner</span></p>
         </div>
       </div>
 
@@ -244,7 +244,7 @@
     </section>
 
     <!-- ================= BAND: what I make, light, right after the hero ================= -->
-    <section class="marq marq--light marq--orbs" aria-label="What I make">
+    <section class="marq marq--dark marq--orbs" aria-label="What I make">
       <div class="marq-track">
         <div class="marq-set"><span>Interactive websites</span><canvas class="orb-ref" data-state="think"></canvas><span>Apps and digital products</span><canvas class="orb-ref" data-state="search"></canvas><span>Immersive web experiences</span><canvas class="orb-ref" data-state="explore"></canvas><span>Commercials that convert</span><canvas class="orb-ref" data-state="decide"></canvas><span>3D and motion design</span><canvas class="orb-ref" data-state="extract"></canvas><span>Brand visuals and content</span><canvas class="orb-ref" data-state="define"></canvas><span>AI-assisted production</span><canvas class="orb-ref" data-state="generate"></canvas></div>
         <div class="marq-set" aria-hidden="true"><span>Interactive websites</span><canvas class="orb-ref" data-state="think"></canvas><span>Apps and digital products</span><canvas class="orb-ref" data-state="search"></canvas><span>Immersive web experiences</span><canvas class="orb-ref" data-state="explore"></canvas><span>Commercials that convert</span><canvas class="orb-ref" data-state="decide"></canvas><span>3D and motion design</span><canvas class="orb-ref" data-state="extract"></canvas><span>Brand visuals and content</span><canvas class="orb-ref" data-state="define"></canvas><span>AI-assisted production</span><canvas class="orb-ref" data-state="generate"></canvas></div>
@@ -258,17 +258,46 @@
 
         <button type="button" class="pt-btn hu-pic fx-fade" data-fx="fade" aria-label="Enlarge portrait"><img src="portrait.jpg" alt="Illia Tkachenko" width="780" height="726" loading="lazy" /></button>
         <h2 class="v3-h" data-fx="mask">Hello, I&rsquo;m Illia Tkachenko.</h2>
-        <p class="v3-role fx-fade" data-fx="fade" data-delay="120">Independent creative &amp; digital partner</p>
+        <p class="v3-role fx-fade" data-fx="fade" data-delay="120">Marketing, creative and digital, from idea to result</p>
 
-        <div class="v3-bio">
-          <!-- Roles and companies to be confirmed by Illia -->
-          <p data-fx="lines" data-delay="160">My background is in marketing and business. Over the years I&rsquo;ve worked as [roles and companies to be confirmed]. Now I help caf&eacute;s, studios, brands and digital products turn a task into a clear solution.</p>
-          <p class="fx-fade" data-fx="fade" data-delay="220">When a project needs more hands, I bring in trusted specialists through <span class="fmx">FeelmiX</span>, my independent creative space.</p>
+        <div class="seg fx-fade" data-fx="fade" data-delay="200" role="tablist" aria-label="About me">
+          <span class="seg-pill" aria-hidden="true"></span>
+          <button type="button" role="tab" aria-selected="true" aria-controls="hp-about" id="ht-about">About</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="hp-exp" id="ht-exp" tabindex="-1">Experience</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="hp-skills" id="ht-skills" tabindex="-1">Skills</button>
         </div>
 
-        <ul class="v3-tags fx-fade" data-fx="fade" data-delay="260" aria-label="Expertise">
-          <li>Marketing strategy</li><li>Creative direction</li><li>Brand &amp; content</li><li>Websites &amp; digital</li><li>Video &amp; motion</li><li>Project lead</li>
-        </ul>
+        <div class="seg-panels">
+          <div class="seg-panel v3-bio is-on" role="tabpanel" id="hp-about" aria-labelledby="ht-about">
+            <!-- Roles and companies to be confirmed by Illia -->
+            <p>My background is in marketing and business. Over the years I&rsquo;ve worked as [roles and companies to be confirmed]. Now I help caf&eacute;s, studios, brands and digital products turn a task into a clear solution.</p>
+            <p>When a project needs more hands, I bring in trusted specialists through <span class="fmx">FeelmiX</span>, my independent creative space.</p>
+          </div>
+
+          <div class="seg-panel" role="tabpanel" id="hp-exp" aria-labelledby="ht-exp" hidden>
+            <!-- Roles in [brackets] wait for real ones. No dates until confirmed. -->
+            <ol class="log">
+              <li class="log-row"><div class="log-side"><span>Marketing</span><code>01</code></div>
+                <div class="log-main"><p class="log-st"><i></i>Core</p><h3>Business &amp; marketing</h3><p class="log-d">Where I learned to start with the goal and the audience.</p>
+                <ul><li>[Roles and companies to be confirmed]</li><li>Strategy, positioning and campaigns</li></ul></div></li>
+              <li class="log-row"><div class="log-side"><span>Creative</span><code>02</code></div>
+                <div class="log-main"><p class="log-st"><i></i>Craft</p><h3>Creative &amp; digital</h3><p class="log-d">Ideas, brands, websites and content that people actually use.</p>
+                <ul><li>[Projects to be confirmed]</li><li>From the first sketch to the finished piece</li></ul></div></li>
+              <li class="log-row"><div class="log-side"><span>Projects</span><code>03</code></div>
+                <div class="log-main"><p class="log-st"><i></i>Lead</p><h3>Projects &amp; people</h3><p class="log-d">Taking work from the first brief to launch, small or large.</p>
+                <ul><li>Teams, budgets and deadlines</li><li>Good ideas that actually get finished</li></ul></div></li>
+              <li class="log-row"><div class="log-side"><span>FeelmiX</span><code>now</code></div>
+                <div class="log-main"><p class="log-st is-live"><i></i>Now</p><h3>FeelmiX</h3><p class="log-d">My independent creative space.</p>
+                <ul><li>Explore ideas and develop solutions</li><li>Bring the right people together when a project grows</li></ul></div></li>
+            </ol>
+          </div>
+
+          <div class="seg-panel" role="tabpanel" id="hp-skills" aria-labelledby="ht-skills" hidden>
+            <ul class="v3-tags" aria-label="Skills">
+              <li>Marketing strategy</li><li>Creative direction</li><li>Brand &amp; content</li><li>Websites &amp; digital</li><li>Video &amp; motion</li><li>Project lead</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -317,29 +346,36 @@
 
         <!-- SELECTED WORK: ALL PLACEHOLDER. Images are stand-ins from the current site,
              every text in [brackets] waits for a real project. -->
-        <div class="v3-work">
-          <div class="v3-work-head">
+        <div class="wk">
+          <div class="wk-head">
             <h3 data-fx="mask">Selected work</h3>
-            <p class="fx-fade" data-fx="fade" data-delay="120">Example layout. Real projects are being added.</p>
+            <div class="wk-nav"><span class="wk-count" aria-live="polite"><b>1</b> / 4</span>
+              <button type="button" class="wk-btn" data-dir="-1" aria-label="Previous project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+              <button type="button" class="wk-btn" data-dir="1" aria-label="Next project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></div>
           </div>
-          <div class="v3-grid">
-            <article class="sw-card fx-fade" data-fx="fade">
+          <div class="wk-track" tabindex="0" aria-label="Selected work, scroll sideways">
+            <article class="wk-card sw-card">
               <div class="sw-media"><img src="cards/play.jpg" alt="Placeholder image" loading="lazy" /><span class="sw-load"><canvas class="orb-ref" data-state="search" aria-hidden="true"></canvas>case coming soon</span></div>
-              <div class="sw-meta"><ul class="sw-tags"><li>App</li><li>Education</li></ul><h4 class="sw-title">[Language school app]</h4><p class="sw-d">[A simple app keeps students practising between lessons.]</p></div>
+              <div class="wk-meta"><p class="log-st"><i></i>App &middot; Education</p><h4>[Language school app]</h4>
+                <ul><li>[Why. Students lost rhythm between lessons]</li><li>[How. A simple app for daily practice]</li></ul></div>
             </article>
-            <article class="sw-card fx-fade" data-fx="fade" data-delay="100">
+            <article class="wk-card sw-card">
               <div class="sw-media"><img src="cards/feel.jpg" alt="Placeholder image" loading="lazy" /><span class="sw-load"><canvas class="orb-ref" data-state="search" aria-hidden="true"></canvas>case coming soon</span></div>
-              <div class="sw-meta"><ul class="sw-tags"><li>Video</li><li>Caf&eacute;</li></ul><h4 class="sw-title">[Launch film for a caf&eacute;]</h4><p class="sw-d">[A short film for a new menu, made to be shared.]</p></div>
+              <div class="wk-meta"><p class="log-st"><i></i>Video &middot; Caf&eacute;</p><h4>[Launch film for a caf&eacute;]</h4>
+                <ul><li>[Why. A new menu needed attention]</li><li>[How. A short film made to be shared]</li></ul></div>
             </article>
-            <article class="sw-card fx-fade" data-fx="fade">
+            <article class="wk-card sw-card">
               <div class="sw-media"><img src="cards/hear.jpg" alt="Placeholder image" loading="lazy" /><span class="sw-load"><canvas class="orb-ref" data-state="search" aria-hidden="true"></canvas>case coming soon</span></div>
-              <div class="sw-meta"><ul class="sw-tags"><li>3D</li><li>Product</li></ul><h4 class="sw-title">[Product visuals for a small brand]</h4><p class="sw-d">[3D visuals show the product from every side, no shoot needed.]</p></div>
+              <div class="wk-meta"><p class="log-st"><i></i>3D &middot; Product</p><h4>[Product visuals for a small brand]</h4>
+                <ul><li>[Why. No budget for a photo shoot]</li><li>[How. 3D shows the product from every side]</li></ul></div>
             </article>
-            <article class="sw-card fx-fade" data-fx="fade" data-delay="100">
+            <article class="wk-card sw-card">
               <div class="sw-media"><img src="hero-poster-sm.jpg" alt="Placeholder image" loading="lazy" /><span class="sw-load"><canvas class="orb-ref" data-state="search" aria-hidden="true"></canvas>case coming soon</span></div>
-              <div class="sw-meta"><ul class="sw-tags"><li>Website</li><li>Creative studio</li></ul><h4 class="sw-title">[Website for a creative studio]</h4><p class="sw-d">[A calm site that puts the projects first.]</p></div>
+              <div class="wk-meta"><p class="log-st"><i></i>Website &middot; Creative studio</p><h4>[Website for a creative studio]</h4>
+                <ul><li>[Why. The old site hid the work]</li><li>[How. A calm site that puts projects first]</li></ul></div>
             </article>
           </div>
+          <p class="wk-note">Example layout. Real projects are being added.</p>
         </div>
       </div>
     </section>
@@ -350,13 +386,13 @@
         <nav class="sx-label crumb fx-fade" data-fx="fade" aria-label="Where you are"><span class="n">04</span><span class="cr-p">Human</span><span class="c-sep" aria-hidden="true">&rsaquo;</span><span class="cr-p">Process</span><span class="c-sep" aria-hidden="true">&rsaquo;</span><span class="cr-p">Output</span><span class="c-sep" aria-hidden="true">&rsaquo;</span><span class="cr-p is-cur" aria-current="location">Connect</span></nav>
         <h2 class="v3-h" data-fx="mask">Have something in mind?</h2>
         <p class="v3-sub fx-fade" data-fx="fade" data-delay="120">A project, a challenge or just an idea. Let&rsquo;s talk and see what we can make happen.</p>
-        <!-- TODO: point to mailto: or WhatsApp once confirmed -->
-        <a href="#cn-email" class="sendb fx-fade" id="sendb" data-fx="fade" data-delay="200"><canvas class="orb-ref" data-state="think" aria-hidden="true"></canvas><span>Start a conversation</span></a>
-        <!-- CONTACTS: placeholders until real channels are confirmed. Items become <a> links then. -->
-        <ul class="v3-cn fx-fade" data-fx="fade" data-delay="260">
-          <li id="cn-email"><span>Email</span><b class="is-ph">[to be confirmed]</b></li>
-          <li><span>LinkedIn</span><b class="is-ph">[to be confirmed]</b></li>
-          <li><span>WhatsApp</span><b class="is-ph">[to be confirmed]</b></li>
+        <!-- TODO: point to https://wa.me/<number> once the number is confirmed -->
+        <a href="#cn-list" class="sendb fx-fade" id="sendb" data-fx="fade" data-delay="200"><canvas class="orb-ref" data-state="think" aria-hidden="true"></canvas><span>Start a conversation</span></a>
+        <!-- CONTACTS: placeholders until real channels are confirmed. Rows become <a> links then. -->
+        <ul class="cn-card fx-fade" id="cn-list" data-fx="fade" data-delay="260">
+          <li><span class="k">WhatsApp</span><span class="v is-ph">[number to be confirmed]</span><i aria-hidden="true">&rarr;</i></li>
+          <li id="cn-email"><span class="k">Email</span><span class="v is-ph">[email to be confirmed]</span><i aria-hidden="true">&rarr;</i></li>
+          <li><span class="k">LinkedIn</span><span class="v is-ph">[profile to be confirmed]</span><i aria-hidden="true">&rarr;</i></li>
         </ul>
         <p class="v3-base fx-fade" data-fx="fade" data-delay="300">Based in Da Nang. Working worldwide.</p>
       </div>
@@ -812,7 +848,6 @@ function initScrollFx() {
       })();
     </script>
     <script src="explore.js" defer></script>
-    <script src="hero-sheen.js" defer></script>
     <script src="nav-ext.js" defer></script>
     <script src="orb.js" defer></script>
     <script src="orb-ref.js" defer></script>

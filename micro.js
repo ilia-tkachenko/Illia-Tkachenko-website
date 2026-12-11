@@ -59,3 +59,66 @@
     setTimeout(function () { turn(); setInterval(turn, 4200); }, 1800 + n * 700);
   });
 })();
+
+/* Human: segmented switch About / Experience / Skills, sliding pill, arrow keys. */
+(function () {
+  var seg = document.querySelector('.seg');
+  if (!seg) return;
+  var pill = seg.querySelector('.seg-pill');
+  var tabs = Array.prototype.slice.call(seg.querySelectorAll('[role="tab"]'));
+  var place = function (t) { pill.style.width = t.offsetWidth + 'px'; pill.style.transform = 'translateX(' + t.offsetLeft + 'px)'; };
+  var pick = function (t, focus) {
+    tabs.forEach(function (o) {
+      var on = o === t, p = document.getElementById(o.getAttribute('aria-controls'));
+      o.setAttribute('aria-selected', on); o.tabIndex = on ? 0 : -1;
+      if (p) { p.hidden = !on; }
+    });
+    place(t); if (focus) t.focus();
+  };
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { pick(t); });
+    t.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); }
+    });
+  });
+  var sel = function () { return tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0] || tabs[0]; };
+  var first = function () { pill.style.transition = 'none'; place(sel()); pill.offsetWidth; pill.style.transition = ''; };
+  first(); window.addEventListener('resize', first);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(first);
+})();
+
+/* Selected work: one project per view on native scroll-snap. Buttons, counter, current card. */
+(function () {
+  var wk = document.querySelector('.wk');
+  if (!wk) return;
+  var track = wk.querySelector('.wk-track');
+  var cards = Array.prototype.slice.call(track.querySelectorAll('.wk-card'));
+  var btns = wk.querySelectorAll('.wk-btn');
+  var count = wk.querySelector('.wk-count b');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cur = function () {
+    var x = track.scrollLeft, best = 0, d = 1e9;
+    cards.forEach(function (c, i) { var k = Math.abs(c.offsetLeft - x); if (k < d) { d = k; best = i; } });
+    return best;
+  };
+  var sync = function () {
+    var i = cur(), max = track.scrollWidth - track.clientWidth - 2;
+    cards.forEach(function (c, n) { c.classList.toggle('is-cur', n === i); });
+    if (track.scrollLeft >= max) cards.forEach(function (c, n) { c.classList.toggle('is-cur', n === cards.length - 1); }), i = cards.length - 1;
+    if (count) count.textContent = i + 1;
+    btns.forEach(function (b) { b.disabled = +b.dataset.dir < 0 ? track.scrollLeft <= 2 : track.scrollLeft >= max; });
+  };
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var i = Math.max(0, Math.min(cards.length - 1, cur() + +b.dataset.dir));
+      track.scrollTo({ left: cards[i].offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  });
+  track.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); btns[e.key === 'ArrowRight' ? 1 : 0].click(); }
+  });
+  var raf = 0;
+  track.addEventListener('scroll', function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(sync); }, { passive: true });
+  window.addEventListener('resize', sync); sync();
+})();
