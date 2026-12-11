@@ -155,3 +155,13 @@
     sync();
   });
 })();
+
+/* Hero side note: Illia's local time in Da Nang, updated each minute. */
+(function () {
+  var el = document.getElementById('localtime');
+  if (!el) return;
+  var f;
+  try { f = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Ho_Chi_Minh' }); } catch (e) { return; }
+  var tick = function () { el.textContent = f.format(new Date()); };
+  tick(); setInterval(tick, 30000);
+})();

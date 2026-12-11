@@ -1267,3 +1267,16 @@ a.mpill--dark:hover { border-color:rgba(255,255,255,.45); background:rgba(255,25
 .deco-pill--dk canvas.orb-ref { color:#f2f2ef; }
 .deco-pill--lt { background:#fff; color:var(--ink-2); box-shadow:0 0 0 1px rgba(0,0,0,.05); }
 .deco-pill--lt canvas.orb-ref { color:var(--ink-2); }
+
+/* v3.8: hero side notes */
+.hero-side { position:absolute; z-index:50; top:50%; margin:0; display:flex; align-items:center; gap:10px; pointer-events:none; white-space:nowrap;
+  font-family:var(--mono); font-size:11px; letter-spacing:.02em; color:#9a9a94; writing-mode:vertical-rl; }
+.hero-side i { width:4px; height:4px; border-radius:50%; background:#c4c4bf; }
+.hero-side--l { left:clamp(18px,2.4vw,36px); transform:translateY(-50%) rotate(180deg); }
+.hero-side--r { right:clamp(18px,2.4vw,36px); transform:translateY(-50%); }
+.hero-side span { color:var(--ink-2); font-variant-numeric:tabular-nums; }
+@media (max-width:900px) { .hero-side { display:none; } }
+@media (min-width:768px) {
+  .hero-h1-c > span:last-child { font-size:calc(var(--hu) * 8.5) !important; }
+  .hero-h1-c > span:first-child { font-size:calc(var(--hu) * 5.1) !important; }
+}
