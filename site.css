@@ -1656,50 +1656,31 @@ a.mpill--dark:hover { border-color:rgba(255,255,255,.45); background:rgba(255,25
 /* Human opens with its own section pill; the role reads as a quiet line under the name */
 .v3-role--plain { display:block; margin-top:8px; padding:0; background:none; border-radius:0; font-size:15px; color:var(--grey); letter-spacing:-.005em; white-space:normal !important; }
 .hu-pill { margin-bottom:clamp(1.2rem,2.4vw,1.6rem); }
-/* v4.7: the impulse rides inside the line itself (background, not a moving box), so it glides without stepping */
-.v3-step:not(:last-child)::before { display:none !important; animation:none !important; }
+/* v4.8: impulse as its own small glowing element, transform-only so it stays smooth everywhere */
+.v3-step:not(:last-child)::before { content:""; position:absolute; z-index:1; pointer-events:none; opacity:0;
+  background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.9), rgba(255,255,255,0));
+  filter:blur(.5px) drop-shadow(0 0 4px rgba(255,255,255,.55)); animation:impulse-go 5.2s cubic-bezier(.4,.05,.25,1) infinite 2s; }
+.v3-step:nth-child(2)::before { animation-delay:3.6s; }
 @media (min-width:701px) {
-  .v3-step:not(:last-child)::after { top:27.5px; height:3px; background:
-      linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.12) 30%, rgba(255,255,255,.75) 82%, #fff 92%, rgba(255,255,255,0)) no-repeat,
-      linear-gradient(rgba(255,255,255,.18), rgba(255,255,255,.18)) 0 50% / 100% 1px no-repeat;
-    background-size:90px 100%, 100% 1px; background-position:-40% 0, 0 50%;
-    filter:drop-shadow(0 0 3px rgba(255,255,255,.45)); animation:impulse-x 5.2s infinite 2s; }
-  .v3-step:nth-child(2)::after { animation-delay:3.6s; }
-}
-@keyframes impulse-x {
-  0% { background-position:-40% 0, 0 50%; animation-timing-function:cubic-bezier(.45,.05,.25,1); }
-  42% { background-position:140% 0, 0 50%; }
-  100% { background-position:140% 0, 0 50%; }
-}
-@media (max-width:700px) {
-  .v3-step:not(:last-child)::after { left:calc(50% - 1px); width:3px; background:
-      linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,.12) 30%, rgba(255,255,255,.75) 82%, #fff 92%, rgba(255,255,255,0)) no-repeat,
-      linear-gradient(rgba(255,255,255,.18), rgba(255,255,255,.18)) 50% 0 / 1px 100% no-repeat;
-    background-size:100% 26px, 1px 100%; background-position:0 -60%, 50% 0;
-    filter:drop-shadow(0 0 3px rgba(255,255,255,.45)); animation:impulse-y 6s infinite 2s; }
-  .v3-step:nth-child(2)::after { animation-delay:3.8s; }
-}
-@keyframes impulse-y {
-  0% { background-position:0 -60%, 50% 0; animation-timing-function:cubic-bezier(.45,.05,.25,1); }
-  40% { background-position:0 160%, 50% 0; }
-  100% { background-position:0 160%, 50% 0; }
-}
-@media (prefers-reduced-motion:reduce) { .v3-step::after { animation:none !important; } }
-@media (min-width:701px) {
-  .v3-step:not(:last-child)::after { background-size:110px 1.5px, 100% 1px;
-    -webkit-mask:linear-gradient(90deg, transparent, #000 10%, #000 88%, transparent); mask:linear-gradient(90deg, transparent, #000 10%, #000 88%, transparent); }
-  @keyframes impulse-x {
-    0% { background-position:-40% 50%, 0 50%; animation-timing-function:cubic-bezier(.45,.05,.25,1); }
-    42% { background-position:140% 50%, 0 50%; }
-    100% { background-position:140% 50%, 0 50%; }
+  .v3-step:not(:last-child)::before { top:27px; left:calc(50% + 46px); width:52px; height:2px; }
+  @keyframes impulse-go {
+    0% { opacity:0; transform:translateX(0); }
+    5% { opacity:1; }
+    80% { opacity:1; }
+    88% { opacity:0; transform:translateX(calc(100% + var(--g) - 144px)); }
+    100% { opacity:0; transform:translateX(calc(100% + var(--g) - 144px)); }
   }
 }
 @media (max-width:700px) {
-  .v3-step:not(:last-child)::after { background-size:1.5px 30px, 1px 100%;
-    -webkit-mask:linear-gradient(180deg, transparent, #000 15%, #000 85%, transparent); mask:linear-gradient(180deg, transparent, #000 15%, #000 85%, transparent); }
-  @keyframes impulse-y {
-    0% { background-position:50% -60%, 50% 0; animation-timing-function:cubic-bezier(.45,.05,.25,1); }
-    40% { background-position:50% 160%, 50% 0; }
-    100% { background-position:50% 160%, 50% 0; }
+  .v3-step:not(:last-child)::before { top:calc(100% + 12px); left:calc(50% - 1px); width:2px; height:26px;
+    background:linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,.9), rgba(255,255,255,0)); animation-duration:6s; }
+  .v3-step:nth-child(2)::before { animation-delay:3.8s; }
+  @keyframes impulse-go {
+    0% { opacity:0; transform:translateY(0); }
+    6% { opacity:1; }
+    76% { opacity:1; }
+    86% { opacity:0; transform:translateY(calc(3.4rem - 50px)); }
+    100% { opacity:0; transform:translateY(calc(3.4rem - 50px)); }
   }
 }
+@media (prefers-reduced-motion:reduce) { .v3-step::before { display:none !important; } }
