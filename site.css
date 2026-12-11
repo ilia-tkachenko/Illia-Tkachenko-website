@@ -1751,3 +1751,19 @@ a.mpill--dark:hover { border-color:rgba(255,255,255,.45); background:rgba(255,25
 .wc-tx { opacity:1; transition:opacity .5s ease, transform .6s var(--e-out), filter .6s var(--e-out); }
 .wc-bb.typing .wc-dots { opacity:1; }
 .wc-bb.typing .wc-tx { opacity:0; transform:translateY(4px); filter:blur(3px); }
+/* v5.4: cases switch with quiet hairline segments, no arrows, no note */
+.cs-nav { margin-top:14px !important; }
+.cs-dots { display:flex; gap:6px; }
+.cs-dots button { position:relative; width:26px; height:20px; padding:0; border:0; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.cs-dots button::before { content:""; position:absolute; left:0; right:0; top:9px; height:2px; border-radius:2px; background:rgba(0,0,0,.12); }
+.cs-dots button::after { content:""; position:absolute; left:0; right:0; top:9px; height:2px; border-radius:2px; background:var(--ink-2); transform:scaleX(0); transform-origin:left; transition:transform .55s var(--e-out); }
+.cs-dots button.on::after { transform:scaleX(1); }
+@media (hover:hover) and (pointer:fine) { .cs-dots button:not(.on):hover::before { background:rgba(0,0,0,.28); } }
+.s-output.v3c { padding-bottom:clamp(3.5rem,7vw,5rem); }
+/* Process: Learn and Build use the reference orbs (explore, generate), Shape keeps its search orb */
+.v3-step canvas.p-orb { display:block; width:58px; height:58px; color:#fff; transition:opacity 1s var(--e-out), filter 1s var(--e-out); }
+.fx-on .v3-step:not(.lit) canvas.p-orb { opacity:.28; filter:blur(1px); }
+@media (min-width:701px) { .v3-step:nth-child(3) canvas.p-orb { transition-delay:.6s; } }
+@media (max-width:700px) { .v3-step canvas.p-orb { width:44px; height:44px; } }
+.v3-step canvas.p-orb { width:50px; height:50px; margin:4px auto; color:rgba(242,242,239,.78); }
+@media (max-width:700px) { .v3-step canvas.p-orb { width:38px; height:38px; margin:3px auto; } }

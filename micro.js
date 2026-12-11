@@ -130,23 +130,19 @@
   document.querySelectorAll('.cs-car').forEach(function (car) {
     var track = car.querySelector('.cs-track');
     var slides = Array.prototype.slice.call(track.children);
-    var btns = car.querySelectorAll('.wk-btn');
     var dots = car.querySelector('.cs-dots');
-    slides.forEach(function () { dots.appendChild(document.createElement('b')); });
+    var go = function (i) { i = Math.max(0, Math.min(slides.length - 1, i)); glide(slides[i].offsetLeft); };
+    slides.forEach(function (sl, n) {
+      var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Case ' + (n + 1) + ' of ' + slides.length);
+      d.addEventListener('click', function () { go(n); }); dots.appendChild(d);
+    });
     var cur = function () { return track.clientWidth ? Math.round(track.scrollLeft / track.clientWidth) : 0; };
     var sync = function () {
       var i = cur();
-      Array.prototype.forEach.call(dots.children, function (d, n) { d.classList.toggle('on', n === i); });
-      btns[0].disabled = i <= 0; btns[1].disabled = i >= slides.length - 1;
+      Array.prototype.forEach.call(dots.children, function (d, n) { d.classList.toggle('on', n === i); d.setAttribute('aria-current', n === i ? 'true' : 'false'); });
     };
-    btns.forEach(function (b) {
-      b.addEventListener('click', function () {
-        var i = Math.max(0, Math.min(slides.length - 1, cur() + +b.dataset.dir));
-        glide(slides[i].offsetLeft);
-      });
-    });
     track.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); btns[e.key === 'ArrowRight' ? 1 : 0].click(); }
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); go(cur() + (e.key === 'ArrowRight' ? 1 : -1)); }
     });
     /* arrows: a soft eased glide instead of the browser's quick smooth scroll */
     var gl = 0;
