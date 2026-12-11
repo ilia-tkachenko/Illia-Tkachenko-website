@@ -243,6 +243,12 @@
   if (reduce) return;
   document.querySelectorAll('.marq-track').forEach(function (track) {
     var wrap = track.closest('.marq');
+    var over = false;
+    var setBusy = function () { window.__bandBusy = over || dragging; };
+    if (wrap) {
+      wrap.addEventListener('pointerenter', function () { over = true; setBusy(); });
+      wrap.addEventListener('pointerleave', function () { over = false; setBusy(); });
+    }
     var setEl = track.children[0];
     if (!setEl) return;
     var dur = parseFloat(getComputedStyle(track).animationDuration) || 60;
@@ -281,7 +287,7 @@
     };
     var onUp = function (e) {
       if (!dragging) return;
-      dragging = false; track.style.cursor = 'grab'; activeId = null;
+      dragging = false; track.style.cursor = 'grab'; activeId = null; setBusy();
       document.removeEventListener('pointermove', onMove);
       document.removeEventListener('pointerup', onUp);
       document.removeEventListener('pointercancel', onUp);
@@ -293,7 +299,7 @@
     };
     track.addEventListener('pointerdown', function (e) {
       dragging = true; activeId = e.pointerId; startX = e.clientX; startPos = pos; pts = [{ t: performance.now(), x: e.clientX }];
-      track.style.cursor = 'grabbing';
+      track.style.cursor = 'grabbing'; setBusy();
       document.addEventListener('pointermove', onMove);
       document.addEventListener('pointerup', onUp);
       document.addEventListener('pointercancel', onUp);

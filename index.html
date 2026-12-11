@@ -286,7 +286,7 @@
             <p>The business, the people, the real need.</p>
           </li>
           <li data-orb-host data-orb-cue="decide:deciding" class="v3-step fx-fade" data-fx="fade" data-delay="300">
-            <span class="orb-wrap"><canvas class="orb" data-state="search" aria-hidden="true"></canvas><span class="orb-l">exploring</span></span>
+            <span class="orb-wrap"><canvas class="orb-ref p-orb" data-state="search" aria-hidden="true"></canvas><span class="orb-l">exploring</span></span>
             <span class="v3-n"><code><i aria-hidden="true"></i>02</code></span>
             <h3>Shape</h3>
             <p>One clear idea in the right format.</p>
@@ -856,7 +856,9 @@ function initScrollFx() {
           if (!video.duration) return;
           video.pause();
           targetTime = video.duration / 2;
-          smoothTime = video.duration / 2;
+          /* smoothTime stays wherever the first frame actually is (the poster's
+             intended look-aside); the tick loop below eases it to centre once
+             ready, instead of jumping there. */
         }
 
         /* Seeking before the first frame is decoded makes Chrome fire
@@ -865,9 +867,9 @@ function initScrollFx() {
            seek until a frame exists, then jump to the centre frame. */
         function onReady() {
           if (ready || !video.duration) return;
-          ready = true;
           video.pause();
-          video.currentTime = video.duration / 2;
+          smoothTime = video.currentTime;
+          ready = true;
         }
 
         function requestSeek() {
@@ -893,8 +895,10 @@ function initScrollFx() {
         video.addEventListener('loadeddata', onReady);
         video.addEventListener('canplay', onReady);
         video.addEventListener('seeked', onSeeked);
-        window.addEventListener('pointermove', function (e) { setTargetFromX(e.clientX); });
-        window.addEventListener('touchmove', function (e) { setTargetFromX(e.touches[0].clientX); }, { passive: true });
+        /* The running phrase band (marq-drag.js) sets this while the pointer is
+           over it or dragging it, so scrubbing the band never turns the head. */
+        window.addEventListener('pointermove', function (e) { if (!window.__bandBusy) setTargetFromX(e.clientX); });
+        window.addEventListener('touchmove', function (e) { if (!window.__bandBusy) setTargetFromX(e.touches[0].clientX); }, { passive: true });
 
         if (video.readyState >= 1) onMeta();
         if (video.readyState >= 2) onReady();
