@@ -1181,5 +1181,3 @@ a.mpill--dark:hover { border-color:rgba(255,255,255,.45); background:rgba(255,25
 @media (prefers-reduced-motion:reduce) { .seg button canvas.orb-ref { transition:none; } }
 .seg button canvas.orb-ref { width:14px; margin-left:-14px; margin-right:0; transform:scale(.6); transition:margin .3s var(--e-out), opacity .25s ease, transform .3s var(--e-out); }
 .seg button[aria-selected="true"] canvas.orb-ref { margin-left:0; margin-right:8px; transform:none; }
-.v3-bio p:nth-child(3) { color:var(--grey); }
-.v3-bio p + p:nth-child(2) { color:#3a3a38; }
