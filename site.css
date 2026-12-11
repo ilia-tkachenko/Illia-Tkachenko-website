@@ -1499,3 +1499,49 @@ a.mpill--dark:hover { border-color:rgba(255,255,255,.45); background:rgba(255,25
 }
 /* Human bio is now the single FeelmiX line under the lead */
 .v3-bio p { font-size:15px; color:var(--grey); }
+
+/* ===== v4.3: hero fits the phone, menu rim glow, Process line with a rare pulse, orbs light up on scroll ===== */
+@media (max-width:767px) {
+  /* hero is as tall as figure + headline, so the dark band peeks in below */
+  .hero-sec { height:min(100dvh, calc(119vw + 200px)) !important; }
+  .hero-foot-c { bottom:3.9rem !important; }
+}
+
+/* a quiet light runs along the nav outline, always (phones) */
+@property --na { syntax:'<angle>'; initial-value:0deg; inherits:false; }
+@media (max-width:767px) {
+  .nav-pill::before { --na:0deg; padding:1.2px; animation:na-run 7s linear infinite;
+    background:
+      conic-gradient(from var(--na), transparent 0deg 250deg, rgba(134,194,156,.0) 262deg, rgba(134,194,156,.95) 300deg, rgba(150,200,235,.85) 322deg, rgba(255,255,255,0) 345deg 360deg),
+      linear-gradient(135deg, #fff, rgba(255,255,255,.25) 34%, rgba(0,0,0,.09) 62%, rgba(255,255,255,.95)); }
+  .nav.is-dark .nav-pill::before {
+    background:
+      conic-gradient(from var(--na), transparent 0deg 250deg, rgba(134,194,156,0) 262deg, rgba(134,194,156,.95) 300deg, rgba(255,255,255,.75) 322deg, rgba(255,255,255,0) 345deg 360deg),
+      linear-gradient(135deg, rgba(255,255,255,.5), rgba(255,255,255,.05) 40%, rgba(255,255,255,.02) 62%, rgba(255,255,255,.32)); }
+}
+@keyframes na-run { to { --na:360deg; } }
+@media (prefers-reduced-motion:reduce) { .nav-pill::before { animation:none; } }
+
+/* Process: orbs wait dim and light up as each step scrolls in */
+.v3-step canvas.orb { transition:opacity 1s var(--e-out), filter 1s var(--e-out); }
+.fx-on .v3-step:not(.lit) canvas.orb { opacity:.28; filter:blur(1px); }
+
+/* phones: a thin vertical line from step to step with a rare soft pulse */
+@media (max-width:700px) {
+  .v3-steps { gap:3.4rem; }
+  .v3-step:not(:last-child)::after { content:""; position:absolute; left:50%; top:calc(100% + 12px); width:1px; height:calc(3.4rem - 24px);
+    background:rgba(255,255,255,.16); transform:scaleY(0); transform-origin:top; transition:transform .9s var(--e-out) .2s; }
+  .v3-step.lit:not(:last-child)::after { transform:scaleY(1); }
+  .v3-step:not(:last-child)::before { content:""; position:absolute; z-index:1; left:calc(50% - 2px); top:calc(100% + 10px); width:5px; height:5px; border-radius:50%;
+    background:var(--accent); box-shadow:0 0 8px var(--accent); opacity:0; animation:pulse-down 6s ease-in-out infinite 2s; }
+  .v3-step:nth-child(2)::before { animation-delay:3.4s; }
+}
+@keyframes pulse-down {
+  0% { opacity:0; transform:translateY(0); }
+  6% { opacity:1; }
+  24% { opacity:1; }
+  28% { opacity:0; transform:translateY(calc(3.4rem - 28px)); }
+  100% { opacity:0; transform:translateY(calc(3.4rem - 28px)); }
+}
+@media (prefers-reduced-motion:reduce) { .v3-step::before { display:none !important; } }
+@media (min-width:701px) { .v3-step:nth-child(2) canvas.orb { transition-delay:.3s; } .v3-step:nth-child(3) canvas.orb { transition-delay:.6s; } }
