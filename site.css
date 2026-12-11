@@ -728,3 +728,55 @@ canvas.orb-ref { display:block; }
 .sendb svg { width:14px; height:14px; transition:transform .45s var(--ease2); }
 @media (hover:hover) { .sendb:hover { background:#000; } .sendb:hover svg { transform:translateX(3px); } }
 .sendb:active { transform:scale(.98); }
+
+/* =====================================================================
+   v2.1: the hero carries the weight, everything after it is quieter.
+   One family (Inter) below the hero, smaller headings, more air.
+   ===================================================================== */
+:root { --accent:#86c29c; } /* the phosphor green of the hero monitor */
+.sx { padding:clamp(6rem,12vw,10rem) 0; }
+.h-doc, .h-xl, .h-xxl { font-size:clamp(2.1rem,3.9vw,3.3rem); line-height:1.06; letter-spacing:-.035em; font-weight:400; }
+.h-doc-sub, .h-sub { margin-top:14px; font-size:clamp(1.05rem,1.45vw,1.25rem); line-height:1.45; letter-spacing:-.012em; color:var(--grey); }
+.hu-short { font-size:clamp(1.12rem,1.5vw,1.3rem); line-height:1.45; }
+.hu-more, .body-copy { font-size:clamp(1rem,1.15vw,1.08rem); line-height:1.65; }
+.pr-lead { font-size:clamp(1.08rem,1.4vw,1.22rem); }
+.st-h { font-size:clamp(1.35rem,2vw,1.7rem); }
+.pr-quote { font-size:clamp(1.35rem,2.4vw,2rem); line-height:1.25; }
+.work-title { font-size:clamp(1.6rem,2.8vw,2.3rem); letter-spacing:-.035em; }
+.cn-lead { font-size:clamp(1.12rem,1.6vw,1.35rem); }
+.cn-v { font-size:clamp(1rem,1.35vw,1.15rem); }
+.cn-rule { margin:clamp(2rem,4vw,3rem) 0; }
+.fm-h { font-size:clamp(1.25rem,1.9vw,1.6rem); font-weight:500; }
+
+/* photo: small and quiet */
+.hu-photo { max-width:210px; padding:7px 7px 10px; border-radius:16px; }
+.hu-photo .pt-btn { border-radius:10px; }
+.hu-photo figcaption { font-size:12px; margin-top:8px; }
+@media (min-width:800px) { .hu-body { grid-template-columns:minmax(0,1fr) 210px; } }
+@media (max-width:799px) { .hu-photo { max-width:180px; } }
+
+/* dots in the monitor green, no outline */
+.sx-dot { box-shadow:none; background:var(--accent); }
+.st-node { border:0; }
+.fx-on .st-node { background:#dcdcd6; }
+.fx-on .step.fx-in .st-node { background:var(--accent); }
+
+/* hero line: an orb on each side */
+.hero-sub canvas.orb-ref:last-child { color:#2a2a28; }
+
+/* FeelmiX card: the logo stays still, a thin line travels around the card */
+.fm { position:relative; }
+.fm-mark.is-still::after { display:none; }
+@property --fa { syntax:'<angle>'; inherits:false; initial-value:0deg; }
+.fm-line { position:absolute; inset:-1px; border-radius:inherit; padding:1px; pointer-events:none;
+  background:conic-gradient(from var(--fa), transparent 0deg, transparent 290deg, rgba(21,21,21,.18) 320deg, rgba(21,21,21,.75) 352deg, transparent 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude;
+  animation:fm-orbit 11s linear infinite; }
+@keyframes fm-orbit { to { --fa:360deg; } }
+@media (prefers-reduced-motion:reduce) { .fm-line { animation:none; display:none; } }
+
+/* band: no white fades, small orbs between the phrases */
+.marq--orbs { -webkit-mask-image:none; mask-image:none; }
+.marq--orbs .marq-set { gap:clamp(18px,2.4vw,32px); padding-right:clamp(18px,2.4vw,32px); }
+.marq--orbs canvas.orb-ref { width:15px; height:15px; color:rgba(242,242,239,.85); flex-shrink:0; }
+.marq--orbs span { font-weight:500; letter-spacing:0; color:rgba(242,242,239,.8); }

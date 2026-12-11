@@ -1,6 +1,6 @@
-/* Hero headline: a slow, soft tone wave. A wide graphite band drifts across
+/* Hero headline: a slow, soft tone wave. A wide diagonal band drifts across
    "Where ideas become solutions." and back again, easing at each end, so the
-   black breathes into graphite and back. The words themselves stay still.
+   black breathes into graphite and silver and back. The words themselves stay still.
    Each word carries its own slice of one gradient that spans the whole
    headline, so the band reads as one continuous wave across both lines.
    Runs only while the hero is on screen; off under reduced motion. */
@@ -10,16 +10,18 @@
   if (!h1) return;
   var words = Array.prototype.slice.call(h1.querySelectorAll('.hw'));
   if (!words.length) return;
-  var INK = '#151515', TONE = '#6a6a66';
-  var PERIOD = 16000;          // there and back again
-  var W = 0, lefts = [];
+  var INK = '#151515';
+  var GRAD = 'linear-gradient(118deg,' + INK + ' 0%,' + INK + ' 30%,#5c5c58 38%,#a9a9a3 46%,#c4c4bd 49%,#8a8a85 54%,#4a4a47 61%,' + INK + ' 68%,' + INK + ' 100%)';
+  var PERIOD = 13000;          // there and back again
+  var W = 0, H = 0, lefts = [], tops = [];
   var measure = function () {
     var box = h1.getBoundingClientRect();
-    W = box.width || 1;
+    W = box.width || 1; H = box.height || 1;
     lefts = words.map(function (w) { return w.getBoundingClientRect().left - box.left; });
+    tops = words.map(function (w) { return w.getBoundingClientRect().top - box.top; });
     words.forEach(function (w) {
-      w.style.backgroundImage = 'linear-gradient(100deg,' + INK + ' 0%,' + INK + ' 36%,' + TONE + ' 50%,' + INK + ' 64%,' + INK + ' 100%)';
-      w.style.backgroundSize = (W * 3) + 'px 100%';
+      w.style.backgroundImage = GRAD;
+      w.style.backgroundSize = (W * 3) + 'px ' + H + 'px';
       w.style.backgroundRepeat = 'no-repeat';
       w.style.webkitBackgroundClip = 'text';
       w.style.backgroundClip = 'text';
@@ -27,7 +29,7 @@
     });
   };
   var place = function (bandX) { // band centre, in headline coordinates
-    words.forEach(function (w, i) { w.style.backgroundPosition = (bandX - 1.5 * W - lefts[i]) + 'px 0'; });
+    words.forEach(function (w, i) { w.style.backgroundPosition = (bandX - 1.5 * W - lefts[i]) + 'px ' + (-tops[i]) + 'px'; });
   };
   var visible = true, t0 = performance.now();
   new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(h1);
