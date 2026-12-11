@@ -1410,7 +1410,6 @@ a.mpill--dark:hover { border-color:rgba(255,255,255,.45); background:rgba(255,25
   .v3-role canvas.orb-ref { width:14px; height:14px; }
   .v3-lead { font-size:16px; line-height:1.5; margin-top:16px; }
   .v3-bio { margin-top:12px; }
-  .v3-bio p:first-child { display:none; }
   .v3-bio p + p { margin-top:0; font-size:14.5px; }
   .v3-hands { margin-top:1.8rem; }
   .v3-tiles { gap:5px 4px; }
@@ -1498,3 +1497,5 @@ a.mpill--dark:hover { border-color:rgba(255,255,255,.45); background:rgba(255,25
   .nav-panel a.active { color:var(--ink-2); }
   .nav-panel a::after { position:absolute; left:18px; top:50%; width:5px; height:5px; margin-top:-2.5px; }
 }
+/* Human bio is now the single FeelmiX line under the lead */
+.v3-bio p { font-size:15px; color:var(--grey); }
