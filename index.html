@@ -256,7 +256,7 @@
     <section id="human" class="sx s-human v3c">
       <div class="wrap" data-fx="parallax" data-speed="22">
 
-        <span class="deco-pill deco-pill--lt fx-fade hu-pill" data-fx="fade" aria-hidden="true"><canvas class="orb-ref" data-state="think"></canvas><span class="pshim">About me</span></span>
+        <span class="deco-pill deco-pill--lt fx-fade hu-pill" data-fx="fade" aria-hidden="true"><canvas class="orb-ref" data-state="think"></canvas><span class="pshim">Who&rsquo;s behind it</span></span>
         <span class="hu-par" data-fx="parallax" data-speed="-22"><button type="button" class="pt-btn hu-pic fx-fade" data-fx="fade" aria-label="Enlarge portrait"><img src="portrait.jpg" alt="Illia Tkachenko" width="780" height="726" loading="lazy" /></button></span>
         <h2 class="v3-h" data-fx="mask">Hello, I&rsquo;m Illia Tkachenko.</h2>
         <p class="v3-role v3-role--plain fx-fade" data-fx="fade" data-delay="120">Creative director with a marketing&nbsp;mindset</p>
@@ -786,6 +786,32 @@ function initScrollFx() {
             es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('lit'); io.unobserve(e.target); } });
           }, { rootMargin: '0px 0px -38% 0px' });
           steps.forEach(function (s) { io.observe(s); });
+        })();
+
+        /* Process links: a row of tiny pixels between the orbs, a light wave runs through them */
+        (function () {
+          var steps = [].slice.call(document.querySelectorAll('.v3-step'));
+          if (steps.length < 2) return;
+          function build() {
+            var mob = window.matchMedia('(max-width: 700px)').matches, acc = 0;
+            steps.forEach(function (s, k) {
+              var old = s.querySelector('.px-link'); if (old) old.remove();
+              if (k === steps.length - 1) return;
+              var a = s.querySelector('canvas.orb').getBoundingClientRect(), b = steps[k + 1].querySelector('canvas.orb').getBoundingClientRect(), r = s.getBoundingClientRect();
+              var gap = 18, len, x, y, sp = 9;
+              if (mob) { x = a.left + a.width / 2 - r.left; y = s.offsetHeight + 8; len = (b.top - r.top) - y - gap; }
+              else { x = a.right - r.left + gap; y = a.top + a.height / 2 - r.top; len = b.left - a.right - gap * 2; }
+              var n = Math.max(3, Math.floor(len / sp) + 1), L = document.createElement('span');
+              L.className = 'px-link' + (mob ? ' px-v' : ''); L.setAttribute('aria-hidden', 'true');
+              L.style.left = x + 'px'; L.style.top = y + 'px';
+              var html = '';
+              for (var i = 0; i < n; i++) html += '<b style="--p:' + (i * (len / (n - 1))).toFixed(1) + 'px;--d:' + ((acc + i) * 55) + 'ms"></b>';
+              L.innerHTML = html; acc += n + 6; s.appendChild(L);
+            });
+          }
+          build();
+          var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(build, 200); });
+          window.addEventListener('load', build);
         })();
 
         var navEl = document.getElementById('nav');
