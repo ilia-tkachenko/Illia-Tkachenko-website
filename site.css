@@ -1143,3 +1143,18 @@ a.mpill--dark:hover { border-color:rgba(255,255,255,.45); background:rgba(255,25
 .cn-card .v { font-size:14px; color:var(--ink-2); }
 .cn-card .v.is-ph { color:#a3a39e; }
 .cn-card i { font-style:normal; color:#c2c2bd; font-size:13px; }
+
+/* v3.2: format switch in Output, mono numbers, no crumbs */
+.v3-n code { font-family:var(--mono); font-size:11px; color:rgba(245,245,247,.7); padding:2px 7px; border:1px solid rgba(255,255,255,.16); border-radius:6px; }
+.v3-n { gap:8px; }
+.s-paper .seg { background:#e8e8eb; }
+.fmt .seg-panel { display:flex; flex-direction:column; align-items:center; }
+.fmt .seg-panel[hidden] { display:none; }
+.fmt code { font-family:var(--mono); font-size:11.5px; color:#555; padding:3px 8px; border:1px solid rgba(0,0,0,.12); border-radius:7px; background:#fff; }
+.fmt h3 { margin:14px 0 0; font-size:17px; font-weight:500; letter-spacing:-.015em; color:var(--ink-2); }
+.fmt p { margin:6px 0 0; font-size:14.5px; line-height:1.55; color:var(--grey); }
+.fmt .v3-tags { margin-top:18px; }
+.s-paper .fmt .v3-tags li { background:#fff; }
+.fmt { min-height:190px; }
+.v3c .v3-h { margin-top:0; }
+.s-human.v3c .hu-pic { margin-top:0; }
