@@ -1283,3 +1283,26 @@ a.mpill--dark:hover { border-color:rgba(255,255,255,.45); background:rgba(255,25
 .v3-lead { margin:18px 0 0; max-width:27em; font-size:17px; line-height:1.5; letter-spacing:-.01em; color:var(--ink-2); text-wrap:balance; }
 .v3-lead + .v3-bio { margin-top:16px; }
 #localtime { color:var(--ink-2); font-variant-numeric:tabular-nums; }
+
+/* v3.9: cases open large. The viewer fits any media format, image or video. */
+.cs-slide { cursor:zoom-in; }
+.cs-slide .sw-media { aspect-ratio:16/9; }
+.cs-slide:focus-visible { outline:2px solid var(--ink-2); outline-offset:3px; }
+.cs-view { width:min(1040px, calc(100vw - 32px)); max-height:calc(100dvh - 32px); padding:10px; border:0; border-radius:22px; background:#fff; color:var(--ink-2);
+  box-shadow:0 30px 80px -20px rgba(0,0,0,.35); overflow:auto; opacity:0; transform:scale(.97) translateY(8px); transition:opacity .28s var(--e-out), transform .28s var(--e-out); }
+.cs-view[open].is-in { opacity:1; transform:none; }
+.cs-view::backdrop { background:rgba(20,20,20,.0); backdrop-filter:blur(0); transition:background .28s ease, backdrop-filter .28s ease; }
+.cs-view.is-in::backdrop { background:rgba(20,20,20,.45); backdrop-filter:blur(6px); }
+.cs-view-media { border-radius:14px; overflow:hidden; background:#ececef; display:grid; place-items:center; max-height:70dvh; }
+.cs-view-media img, .cs-view-media video { display:block; max-width:100%; max-height:70dvh; width:auto; height:auto; object-fit:contain; }
+.cs-view-meta { padding:18px 14px 10px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.4fr); gap:6px 32px; align-items:start; }
+.cs-view-meta .cs-tags { grid-column:1; }
+.cs-view-meta h4 { grid-column:1; margin:4px 0 0; font-size:20px; font-weight:500; letter-spacing:-.02em; }
+.cs-view-meta .cs-line { grid-column:2; margin:0 !important; text-align:left; font-size:14.5px !important; }
+.cs-view-meta .cs-line:first-of-type { grid-row:1 / span 2; }
+.cs-view-meta .cs-lines { grid-column:2; grid-row:1 / span 2; display:grid; gap:12px; }
+.cs-x { position:absolute; top:18px; right:18px; z-index:2; width:38px; height:38px; border-radius:50%; border:0; background:rgba(255,255,255,.9); color:var(--ink-2); display:grid; place-items:center; cursor:pointer; backdrop-filter:blur(8px); }
+.cs-x svg { width:16px; height:16px; }
+@media (max-width:640px) { .cs-view-meta { grid-template-columns:1fr; } .cs-view-meta .cs-lines { grid-column:1; grid-row:auto; } }
+@media (prefers-reduced-motion:reduce) { .cs-view, .cs-view::backdrop { transition:none; } }
+.cs-view-meta .cs-line, .cs-view-meta .cs-tags { max-width:none !important; margin:0 !important; text-align:left; }

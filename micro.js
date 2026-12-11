@@ -165,3 +165,38 @@
   var tick = function () { el.textContent = f.format(new Date()); };
   tick(); setInterval(tick, 30000);
 })();
+
+/* Case viewer: click or Enter on a case opens it large in a <dialog>.
+   A card with data-video="file.mp4" plays that video instead of the still. */
+(function () {
+  var dlg = document.getElementById('cs-view');
+  if (!dlg || !dlg.showModal) return;
+  var media = dlg.querySelector('.cs-view-media'), meta = dlg.querySelector('.cs-view-meta');
+  var last = null;
+  var open = function (card) {
+    last = card; media.innerHTML = ''; meta.innerHTML = '';
+    var img = card.querySelector('.sw-media img');
+    if (card.dataset.video) {
+      var v = document.createElement('video'); v.src = card.dataset.video; v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.controls = true; media.appendChild(v);
+    } else if (img) { var i = img.cloneNode(); i.removeAttribute('loading'); media.appendChild(i); }
+    var m = card.querySelector('.cs-meta');
+    if (m) {
+      var tags = m.querySelector('.cs-tags'), h = m.querySelector('h4'), lines = document.createElement('div');
+      lines.className = 'cs-lines';
+      m.querySelectorAll('.cs-line').forEach(function (l) { lines.appendChild(l.cloneNode(true)); });
+      if (tags) meta.appendChild(tags.cloneNode(true)); if (h) meta.appendChild(h.cloneNode(true)); meta.appendChild(lines);
+    }
+    dlg.showModal(); requestAnimationFrame(function () { dlg.classList.add('is-in'); });
+  };
+  var close = function () {
+    dlg.classList.remove('is-in');
+    setTimeout(function () { dlg.close(); media.innerHTML = ''; if (last) last.focus(); }, 220);
+  };
+  document.querySelectorAll('.cs-slide').forEach(function (c) {
+    c.addEventListener('click', function () { open(c); });
+    c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(c); } });
+  });
+  dlg.querySelector('.cs-x').addEventListener('click', close);
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
+  dlg.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
+})();
