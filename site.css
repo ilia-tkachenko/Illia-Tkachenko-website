@@ -1338,3 +1338,11 @@ a.mpill--dark:hover { border-color:rgba(255,255,255,.45); background:rgba(255,25
 .cs-line + .cs-line { margin-top:7px !important; }
 .cs-tags { margin:0 !important; text-align:left; }
 @media (max-width:560px) { .cs-slide { grid-template-columns:1fr; } .cs-meta { padding:12px 8px 6px; } }
+
+/* v3.12: portrait drifts gently and arrives softer; graphite instead of black */
+.hu-par { display:block; will-change:transform; }
+.fx-on .hu-pic.fx-fade { transform:translate3d(0,10px,0) scale(.96); filter:blur(8px); transition-duration:1.6s; }
+.fx-on .hu-pic.fx-fade.fx-in { transform:none; filter:none; }
+@media (prefers-reduced-motion:reduce) { .hu-par { transform:none !important; } }
+:root { --dark:#1c1c1e; }
+.s-process.s-dark, .marq--dark { background:#1c1c1e; }
