@@ -1244,3 +1244,4 @@ a.mpill--dark:hover { border-color:rgba(255,255,255,.45); background:rgba(255,25
   100% { opacity:0; left:calc(150% + var(--g) - 51px); }
 }
 @media (prefers-reduced-motion:reduce) { .v3-step::before { display:none; } .v3-step::after { transition:none; } }
+.v3-step p { max-width:12.5em; text-wrap:balance; }
