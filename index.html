@@ -197,7 +197,7 @@
         <div class="nav-side"><div class="nav-in"><a href="#human" data-section="human">Human<span class="ext" data-ext="exe,bio,id" aria-hidden="true">.exe</span></a><a href="#process" data-section="process">Process<span class="ext" data-ext="doc,txt,md" aria-hidden="true">.doc</span></a></div></div>
         <a class="nav-logo" href="#top" aria-label="FeelmiX home"><span class="logo-box"><img src="feelmix-logo-black.png" alt="FeelmiX" /><img src="feelmix-logo-white.png" alt="" /></span></a>
         <div class="nav-side"><div class="nav-in"><a href="#output" data-section="output">Output<span class="ext" data-ext="mp4,app,web,png" aria-hidden="true">.mp4</span></a><a href="#connect" data-section="connect">Connect<span class="ext" data-ext="url,mail,link" aria-hidden="true">.url</span></a></div></div>
-        <button class="nav-menu" id="menu-btn" aria-label="Menu"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/></svg></button>
+        <button class="nav-menu" id="menu-btn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><line class="mb1" x1="6" x2="18" y1="10" y2="10"/><line class="mb2" x1="6" x2="18" y1="14.5" y2="14.5"/></svg></button>
       </nav>
       <div class="nav-panel" id="nav-panel"><a href="#human" data-section="human">Human<span class="ext" data-ext="exe,bio,id" aria-hidden="true">.exe</span></a><a href="#process" data-section="process">Process<span class="ext" data-ext="doc,txt,md" aria-hidden="true">.doc</span></a><a href="#output" data-section="output">Output<span class="ext" data-ext="mp4,app,web,png" aria-hidden="true">.mp4</span></a><a href="#connect" data-section="connect">Connect<span class="ext" data-ext="url,mail,link" aria-hidden="true">.url</span></a></div>
     </header>
@@ -761,6 +761,17 @@ function initScrollFx() {
         var navEl = document.getElementById('nav');
         document.getElementById('menu-btn').addEventListener('click', function () { navEl.classList.toggle('open'); });
         document.querySelectorAll('.nav-panel a').forEach(function (l) { l.addEventListener('click', function () { navEl.classList.remove('open'); }); });
+        /* Phones: the floating nav steps aside while reading down and comes back on the way up. */
+        (function () {
+          var last = window.scrollY, mq = window.matchMedia('(max-width: 767px)');
+          window.addEventListener('scroll', function () {
+            var y = window.scrollY, d = y - last;
+            if (!mq.matches || navEl.classList.contains('open')) { navEl.classList.remove('nav-hide'); last = y; return; }
+            if (y < 120 || d < -6) navEl.classList.remove('nav-hide');
+            else if (d > 6) navEl.classList.add('nav-hide');
+            if (Math.abs(d) > 6) last = y;
+          }, { passive: true });
+        })();
 
         /* ---------- Hero scrub (same logic as src/Hero.tsx) ---------- */
         var LERP = 0.1;
@@ -818,7 +829,12 @@ function initScrollFx() {
         if (video.readyState >= 2) onReady();
         /* Safety net: slow/metered mobile networks can stall before 'loadeddata' fires.
            The poster keeps the frame visible either way; this just unlocks cursor-scrub once we can. */
-        setTimeout(onReady, 3500);
+        /* iOS Safari ignores preload and paints nothing for a paused video that
+           has never played: seeking it early drops the poster and leaves the hero
+           blank. Prime it with a muted play, and never seek before a frame exists. */
+        var primed = video.play && video.play();
+        if (primed && primed.then) primed.then(function () { video.pause(); onReady(); }).catch(function () {});
+        setTimeout(function () { if (video.readyState >= 2) onReady(); }, 3500);
 
         (function tick() {
           if (ready) {

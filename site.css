@@ -1359,3 +1359,100 @@ a.mpill--dark:hover { border-color:rgba(255,255,255,.45); background:rgba(255,25
 .deco-pill--dk .pshim { animation-delay:-1.8s; }
 .deco-pill--lt .pshim { animation-delay:-3.6s; }
 @media (prefers-reduced-motion:reduce) { .pshim { animation:none; -webkit-text-fill-color:currentColor; background:none; } }
+
+/* ===== v4: phone pass (iPhone 11 Pro first). Desktop rules above stay untouched. ===== */
+/* poster stays painted behind the video, so the hero is never blank while frames load */
+.hero-video { background:url(hero-poster-sm.jpg) center / contain no-repeat; }
+
+/* Output: the case comes first under the switch, so a tab change is seen at once */
+.fmt .seg-panel > .cs-car { order:-1; }
+.fmt .seg-panel > .cs-k { display:none; }
+.fmt .seg-panel > h3 { margin-top:clamp(1.6rem,3vw,2.1rem); }
+.seg-panels { margin-top:clamp(1.4rem,2.6vw,1.9rem); }
+
+/* menu icon: two thin lines that fold into a cross */
+.nav-menu svg { width:20px; height:20px; }
+.nav-menu line { transition:transform .35s var(--e-out); transform-origin:12px 12.25px; }
+.nav.open .mb1 { transform:translateY(2.25px) rotate(45deg); }
+.nav.open .mb2 { transform:translateY(-2.25px) rotate(-45deg); }
+
+@media (max-width:767px) {
+  /* nav: smaller pill, steps aside while scrolling down */
+  .nav { top:12px; transition:transform .45s var(--e-out), opacity .3s ease; }
+  .nav.nav-hide { transform:translate(-50%,-80px); opacity:0; pointer-events:none; }
+  .nav-pill { padding:3px 3px 3px 4px; }
+  .nav-logo { padding:0 14px 0 18px; }
+  .nav-logo img { height:11.5px; }
+  .nav-menu { width:34px; height:34px; }
+  .nav-panel { top:50px; width:210px; padding:6px; border-radius:20px; background:rgba(250,250,251,.94);
+    box-shadow:0 0 0 1px rgba(0,0,0,.04), 0 18px 40px -18px rgba(0,0,0,.25); }
+  .nav-panel a { padding:11px 14px; font-size:16px; letter-spacing:-.01em; border-radius:14px; }
+
+  /* hero: bigger figure, bigger headline, no empty gap */
+  .hero-video-wrap { padding-top:max(60px, 7vh); }
+  .hero-video-wrap .hero-video { width:250%; }
+  .hero-foot-c { bottom:max(2.6rem, calc(100dvh - 142vw - 112px)) !important; gap:10px; }
+  .hero-h1-c > span:first-child { font-size:7.2vw !important; }
+  .hero-h1-c > span:last-child { font-size:11vw !important; white-space:nowrap; }
+  .hero-foot-c .hero-sig { margin-top:6px; }
+  .hero-sign { white-space:normal; max-width:250px; }
+  .hero-sign .shim { font-size:11px; line-height:1.55; text-wrap:balance; }
+  .scroll-hint { display:none; }
+
+  /* rhythm */
+  .sx.v3c, .s-process.v3c { padding:4.25rem 0; }
+  .s-human.v3c { padding-top:3.5rem; }
+  .v3-h { font-size:1.5rem; }
+  .v3-sub { font-size:15px; margin-top:10px; }
+  .deco-pill { margin-bottom:16px; padding:7px 14px 7px 11px; }
+  .deco-pill .pshim { font-size:11px; }
+
+  /* human: one-line role pill, shorter copy, compact chips */
+  .v3c .hu-pic { width:128px; border-radius:20px; margin-bottom:1.4rem; }
+  .v3-role { padding:6px 12px 6px 9px; gap:7px; white-space:nowrap; }
+  .v3-role .pshim { font-size:10.5px; }
+  .v3-role canvas.orb-ref { width:14px; height:14px; }
+  .v3-lead { font-size:16px; line-height:1.5; margin-top:16px; }
+  .v3-bio { margin-top:12px; }
+  .v3-bio p:first-child { display:none; }
+  .v3-bio p + p { margin-top:0; font-size:14.5px; }
+  .v3-hands { margin-top:1.8rem; }
+  .v3-tiles { gap:5px 4px; }
+  .v3-tiles li { padding:5px 7px; font-size:11px; letter-spacing:-.01em; border-radius:7px; }
+
+  /* process: orb, then number and title on one line, then the line of text */
+  .v3-steps { margin-top:2.6rem; gap:2.2rem; }
+  .v3-step { flex-direction:row; flex-wrap:wrap; justify-content:center; align-items:center; column-gap:10px; }
+  .v3-step .orb-wrap { flex-basis:100%; margin:0 0 12px; }
+  .v3-step .orb-l { display:none; }
+  .v3-step canvas.orb { width:44px; height:44px; }
+  .v3-n { margin:0; }
+  .v3-step h3 { margin:0; font-size:16.5px; }
+  .v3-step p { flex-basis:100%; max-width:none; margin-top:6px; font-size:14px; }
+
+  /* output */
+  .seg button { font-size:14px; }
+  .fmt .seg-panel > h3 { font-size:16px; }
+  .fmt p { font-size:14px; }
+  .fmt .v3-tags { margin-top:14px; gap:6px; }
+  .fmt .v3-tags li { font-size:12px; padding:7px 11px; }
+  .cs-slide { padding:6px; border-radius:16px; }
+  .cs-slide .sw-media { border-radius:11px; }
+  .cs-meta { padding:10px 8px 6px; }
+  .cs-meta h4 { font-size:14.5px; margin:4px 0 6px; }
+  .cs-line { font-size:12.5px !important; }
+  .cs-line + .cs-line { margin-top:5px !important; }
+  .cs-nav { margin-top:10px; }
+  .cs-note { font-size:12px; }
+
+  /* connect: values stay on one line */
+  .cn-card { margin-top:2rem; }
+  .cn-card li { grid-template-columns:78px minmax(0,1fr) 12px; gap:10px; padding:13px 16px; }
+  .cn-card .k { font-size:12.5px; }
+  .cn-card .v { font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+}
+/* very small phones */
+@media (max-width:360px) {
+  .v3-role .pshim { font-size:9.5px; }
+  .hero-sign { max-width:230px; }
+}
