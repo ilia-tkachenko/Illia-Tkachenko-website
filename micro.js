@@ -179,7 +179,9 @@
       slides.forEach(function (sl) {
         var o = Math.min(1, Math.abs(sl.offsetLeft - track.scrollLeft) / w);
         sl.style.opacity = (1 - o * 0.65).toFixed(3);
-        sl.style.transform = 'scale(' + (1 - o * 0.05).toFixed(4) + ')';
+        /* only the image zooms a touch; the text stays crisp and never scales */
+        var media = sl.querySelector('.sw-media');
+        if (media) media.style.transform = 'scale(' + (1 - o * 0.08).toFixed(4) + ')';
       });
     }
     var raf = 0;
@@ -267,28 +269,35 @@
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
-    var pts = [];
-    track.addEventListener('pointerdown', function (e) {
-      dragging = true; startX = e.clientX; startPos = pos; pts = [{ t: performance.now(), x: e.clientX }];
-      track.setPointerCapture(e.pointerId); track.style.cursor = 'grabbing';
-    });
-    track.addEventListener('pointermove', function (e) {
-      if (!dragging) return;
+    /* No setPointerCapture here on purpose: the hero's head-turn listens for
+       pointermove/touchmove on window too, and capturing the pointer on this
+       track can stop those events from ever reaching it on iOS Safari. Plain
+       document-level listeners, added only while dragging, avoid that. */
+    var pts = [], activeId = null;
+    var onMove = function (e) {
+      if (!dragging || (activeId !== null && e.pointerId !== activeId)) return;
       pos = startPos + (e.clientX - startX); norm(); apply();
       pts.push({ t: performance.now(), x: e.clientX }); if (pts.length > 6) pts.shift();
-    });
-    var release = function (e) {
+    };
+    var onUp = function (e) {
       if (!dragging) return;
-      dragging = false; track.style.cursor = 'grab';
-      try { track.releasePointerCapture(e.pointerId); } catch (err) {}
+      dragging = false; track.style.cursor = 'grab'; activeId = null;
+      document.removeEventListener('pointermove', onMove);
+      document.removeEventListener('pointerup', onUp);
+      document.removeEventListener('pointercancel', onUp);
       if (pts.length > 1) {
         var a = pts[0], b = pts[pts.length - 1], dt = b.t - a.t;
         vel = dt > 0 ? (b.x - a.x) / dt : -speed;
       } else vel = -speed;
       vel = Math.max(-speed * 6, Math.min(speed * 6, vel));
     };
-    track.addEventListener('pointerup', release);
-    track.addEventListener('pointercancel', release);
+    track.addEventListener('pointerdown', function (e) {
+      dragging = true; activeId = e.pointerId; startX = e.clientX; startPos = pos; pts = [{ t: performance.now(), x: e.clientX }];
+      track.style.cursor = 'grabbing';
+      document.addEventListener('pointermove', onMove);
+      document.addEventListener('pointerup', onUp);
+      document.addEventListener('pointercancel', onUp);
+    });
     window.addEventListener('resize', measure);
   });
 })();
