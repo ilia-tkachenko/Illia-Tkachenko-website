@@ -899,3 +899,63 @@ a.mpill--dark:hover { border-color:rgba(255,255,255,.45); background:rgba(255,25
 .marq--orbs canvas.orb-ref { width:20px; height:20px; color:rgba(242,242,239,.9); }
 
 .pr-quote { font-size:clamp(1.6rem,3vw,2.5rem); line-height:1.15; max-width:20em; }
+
+/* =====================================================================
+   v2.5: static crumbs, bigger photo, Expertise grid, section rhythm
+   light Human / dark Process / light Output / dark Selected work / Connect
+   ===================================================================== */
+.marq:hover .marq-track { animation-play-state:running; }
+.marq--orbs { border-bottom:1px solid rgba(255,255,255,.07); }
+
+/* Human intro: photo 1.7x, text block matches its height */
+.hu-intro2 { grid-template-columns:auto minmax(0,1fr); gap:clamp(1.4rem,3vw,2.4rem); align-items:stretch; }
+.hu-pic { width:clamp(132px,15vw,176px); border-radius:22px; align-self:start; }
+.hu-hello { display:flex; flex-direction:column; justify-content:center; }
+.h-doc .hi { font-weight:400; color:var(--grey); }
+.h-doc b { font-weight:600; letter-spacing:-.03em; }
+.hu-fm { margin-top:.7rem; font-size:14.5px; line-height:1.6; color:#8a8a85; max-width:36em; }
+@media (max-width:560px) { .hu-pic { width:120px; } }
+.hu-text { margin-top:clamp(2.4rem,4.5vw,3.2rem); }
+
+/* Expertise: an even 3 x 2 grid, plain words, nothing to press */
+.xp { margin-top:clamp(2.4rem,4.5vw,3.2rem); }
+.xp-grid { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-top:1px solid rgba(0,0,0,.1); }
+.xp-grid li { display:flex; align-items:center; gap:10px; padding:14px 12px 14px 0; border-bottom:1px solid rgba(0,0,0,.1); font-size:14.5px; color:var(--ink-2); cursor:default; }
+.xp-grid li::before { content:''; width:5px; height:5px; border-radius:50%; background:var(--accent); flex-shrink:0; }
+@media (max-width:560px) { .xp-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.mini-k { font-size:12.5px; letter-spacing:.02em; color:#8a8a85; }
+
+/* Process on dark: the orbs turn light */
+.s-process.s-dark { background:var(--dark); padding-top:clamp(5rem,10vw,8rem); }
+.s-dark .h-xl, .s-dark .st-h, .s-dark .pr-lead { color:#f5f5f7; }
+.s-dark .body-copy, .s-dark .st-p, .s-dark .body-copy p { color:rgba(245,245,247,.6); }
+.s-dark .st-num, .s-dark .st-tag, .s-dark .orb-l { color:rgba(245,245,247,.4); }
+.s-dark .orb, .s-dark .orb-tile .orb { color:#f2f2ef; }
+.s-dark .steps-line { background:rgba(255,255,255,.16) !important; }
+.s-dark.fx-on .st-node, .fx-on .s-dark .st-node { background:#3a3a3a; }
+.fx-on .s-dark .step.fx-in .st-node { background:var(--accent); }
+.s-dark .cr-p { color:rgba(255,255,255,.4); } .s-dark .cr-p.is-cur { color:#fff; } .s-dark .c-sep, .s-dark .crumb .n { color:rgba(255,255,255,.3); }
+.s-dark .pr-quote { color:#f5f5f7; }
+
+/* Output on light */
+.s-output.s-light { background:#fff; color:var(--ink-2); }
+.s-light .h-xl { color:var(--ink-2); }
+.s-light .h-sub { color:var(--grey); }
+.s-light .crumb .n, .s-light .c-sep { color:#b5b5af; }
+.s-light .cr-p { color:#a3a39e; } .s-light .cr-p.is-cur { color:var(--ink-2); }
+.s-light .crumb canvas.mo { color:var(--ink-2); }
+.s-light .dir { border-top-color:rgba(0,0,0,.1); }
+.s-light .dir-n { color:#a6a6a0; }
+.s-light .dir-name { color:var(--ink-2); }
+.s-light .dir-d { color:var(--grey); }
+
+/* Selected work on dark */
+.s-work { background:var(--dark); color:#f2f2ef; padding-top:clamp(5rem,9vw,7.5rem); }
+.s-work .sw { margin-top:0; }
+.s-work .work-title { color:#fff; }
+.s-work .tag { color:rgba(255,255,255,.45); }
+
+/* footer: no logo, just the name */
+.ft-name { margin:0 !important; font-size:15px !important; font-weight:600; color:#f5f5f7 !important; letter-spacing:-.015em; }
+.ft-brand p + p { margin-top:6px; }
+.ft { padding-bottom:clamp(2rem,4vw,3rem); }

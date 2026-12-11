@@ -8,7 +8,7 @@
   if (btn) {
     var cv = btn.querySelector('canvas.orb-ref');
     var on = function () { set(cv, 'generate'); };
-    var off = function () { set(cv, 'idle'); };
+    var off = function () { set(cv, 'think'); };
     btn.addEventListener('pointerenter', on); btn.addEventListener('pointerleave', off);
     btn.addEventListener('focus', on); btn.addEventListener('blur', off);
   }
