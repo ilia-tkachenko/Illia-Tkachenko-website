@@ -780,3 +780,6 @@ canvas.orb-ref { display:block; }
 .marq--orbs .marq-set { gap:clamp(18px,2.4vw,32px); padding-right:clamp(18px,2.4vw,32px); }
 .marq--orbs canvas.orb-ref { width:15px; height:15px; color:rgba(242,242,239,.85); flex-shrink:0; }
 .marq--orbs span { font-weight:500; letter-spacing:0; color:rgba(242,242,239,.8); }
+
+/* background: the cool light grey from the reference (#F5F5F7) */
+:root { --paper:#F5F5F7; }
