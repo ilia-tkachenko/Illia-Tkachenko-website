@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pixel effects library</title>
+<meta name="robots" content="noindex" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Inter:wght@300;400;500&family=Playfair+Display:ital@1&display=swap" />
+<style>
+  :root { --ink:#141414; --grey:#8a8a85; --line:#e7e7e3; --paper:#fafaf8; --dark:#141414; --mono:'IBM Plex Mono', ui-monospace, Menlo, monospace; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:Inter, system-ui, sans-serif; background:var(--paper); color:var(--ink); -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 32px; }
+  header.top { padding:72px 0 40px; border-bottom:1px solid var(--line); }
+  .crumb { font-family:var(--mono); font-size:11px; color:var(--grey); }
+  .crumb b { font-weight:400; color:var(--ink); }
+  h1 { font-weight:400; font-size:clamp(2.2rem,4.6vw,3.6rem); letter-spacing:-.035em; line-height:1.02; margin:18px 0 14px; }
+  h1 i { font-family:'Playfair Display',serif; font-weight:400; }
+  .lead { color:#5d5d59; max-width:640px; line-height:1.55; font-size:15px; }
+  section.fx { padding:64px 0; border-bottom:1px solid var(--line); }
+  section.fx.dark { background:var(--dark); color:#f2f2ef; border-bottom-color:#222; }
+  .fx-head { display:grid; grid-template-columns:72px 1fr minmax(0,360px); gap:24px; align-items:start; margin-bottom:36px; }
+  .fx-n { font-family:var(--mono); font-size:11px; color:var(--grey); padding-top:6px; }
+  .fx-head h2 { font-weight:400; font-size:24px; letter-spacing:-.02em; }
+  .fx-head p { color:#6b6b66; font-size:14px; line-height:1.55; margin-top:6px; }
+  .dark .fx-head p { color:rgba(242,242,239,.55); }
+  .use { font-size:13px; line-height:1.55; color:#5d5d59; border-left:1px solid var(--line); padding-left:16px; }
+  .dark .use { color:rgba(242,242,239,.6); border-left-color:#2a2a2a; }
+  .use b { display:block; font-family:var(--mono); font-weight:400; font-size:10.5px; color:var(--grey); margin-bottom:6px; text-transform:lowercase; }
+  @media (max-width:860px) { .fx-head { grid-template-columns:1fr; gap:10px; } .use { border-left:0; padding-left:0; } }
+
+  /* 01 state grid */
+  .grid8 { display:grid; grid-template-columns:repeat(4,1fr); gap:36px 12px; }
+  .cell { display:flex; flex-direction:column; align-items:center; gap:12px; padding:18px 0; border-radius:14px; transition:background .4s; cursor:default; }
+  .cell:hover { background:rgba(0,0,0,.025); }
+  .dark .cell:hover { background:rgba(255,255,255,.04); }
+  .ref-grid { display:grid; grid-template-columns:repeat(4,1fr); row-gap:clamp(48px,9vw,120px); padding:30px 0 20px; }
+  .ref-cell { display:flex; flex-direction:column; align-items:center; gap:clamp(28px,4vw,52px); }
+  canvas.orb-ref { width:clamp(84px,10vw,128px); height:clamp(84px,10vw,128px); color:#fff; display:block; }
+  .ref-w canvas.orb-ref { color:#141414; }
+  .ref-cell span { font-size:clamp(14px,1.55vw,20px); letter-spacing:-.005em; color:#f2f2ef; }
+  .ref-w .ref-cell span { color:#141414; }
+  section.fx.ref { background:#000; border-bottom-color:#111; }
+  canvas.orb-sig { width:clamp(84px,10vw,128px); height:clamp(84px,10vw,128px); color:#141414; display:block; }
+  .sig-d canvas.orb-sig { color:#fff; } .sig-w .ref-cell span { color:#141414; }
+  section.fx.sig-d { background:#000; border-bottom-color:#111; }
+  .seq canvas.orb-ref { width:150px; height:150px; transition:opacity .2s ease; }
+  @media (max-width:640px) { .ref-grid { grid-template-columns:repeat(2,1fr); } }
+  .cell canvas.orb { width:76px; height:76px; color:var(--ink); }
+  .dark .cell canvas.orb { color:#f2f2ef; }
+  .lbl { font-size:12.5px; color:#6b6b66; }
+  .dark .lbl { color:rgba(242,242,239,.7); }
+  .lbl small { display:block; text-align:center; font-family:var(--mono); font-size:10px; color:#aaa; margin-top:3px; }
+  @media (max-width:640px) { .grid8 { grid-template-columns:repeat(2,1fr); } }
+
+  /* 02 single orb sequence */
+  .seq { display:flex; flex-direction:column; align-items:center; gap:18px; padding:30px 0 10px; }
+  .seq canvas.orb { width:132px; height:132px; color:#f2f2ef; }
+  .seq .orb-l { font-size:15px; color:rgba(242,242,239,.85); transition:opacity .18s, filter .18s; min-height:20px; }
+  .seq .orb-l.is-swap { opacity:0; filter:blur(2px); }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:8px; }
+  .chip { font:inherit; font-size:12px; padding:7px 12px; border-radius:999px; border:1px solid #2c2c2c; background:none; color:rgba(242,242,239,.6); cursor:pointer; transition:all .3s; }
+  .chip.on, .chip:hover { color:#fff; border-color:#555; }
+
+  /* 03 cubes + timeline */
+  .cubes { display:flex; gap:48px; flex-wrap:wrap; justify-content:center; }
+  canvas.cube { width:96px; height:96px; color:var(--ink); display:block; }
+  .tl { position:relative; display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:52px; }
+  .tl::before { content:""; position:absolute; left:28px; right:28px; top:28px; height:1px; background:var(--line); }
+  .tl-fill { position:absolute; left:28px; top:28px; height:1px; background:var(--ink); width:0; transition:width .9s cubic-bezier(.16,1,.3,1); }
+  .tl-step { position:relative; cursor:pointer; }
+  .tl-step canvas.cube { width:56px; height:56px; background:var(--paper); }
+  .tl-step h3 { font-weight:400; font-size:20px; letter-spacing:-.02em; margin-top:14px; }
+  .tl-step p { font-family:var(--mono); font-size:10.5px; color:var(--grey); margin-top:6px; }
+  @media (max-width:640px) { .tl { grid-template-columns:repeat(2,1fr); row-gap:28px; } .tl::before, .tl-fill { display:none; } }
+
+  /* 04 nav pixel progress */
+  .navdemo { position:relative; height:260px; border:1px solid var(--line); border-radius:18px; overflow:hidden; background:#fff; }
+  .navdemo .scroller { position:absolute; inset:0; overflow:auto; }
+  .navdemo .pill { position:sticky; top:14px; margin:0 auto; width:max-content; display:flex; gap:22px; align-items:center; padding:12px 26px 14px; border-radius:999px; background:rgba(255,255,255,.9); box-shadow:0 8px 30px rgba(0,0,0,.06), inset 0 0 0 1px rgba(0,0,0,.04); font-size:13px; color:#555; z-index:2; }
+  .navdemo .pill b { font-weight:600; color:var(--ink); letter-spacing:-.02em; display:flex; align-items:center; gap:8px; }
+  .navdemo .pill b canvas.orb { width:16px; height:16px; color:var(--ink); }
+  canvas.pbar { position:absolute; left:26px; right:26px; bottom:5px; height:4px; width:calc(100% - 52px); color:var(--ink); }
+  .navdemo .fake { padding:80px 40px 40px; }
+  .navdemo .fake div { height:110px; border-radius:12px; background:#f3f3f0; margin-bottom:16px; display:flex; align-items:center; padding-left:22px; font-family:var(--mono); font-size:11px; color:#aaa; }
+
+  /* 05 decode text */
+  .decode-row { display:flex; flex-direction:column; gap:26px; }
+  .decode { font-weight:400; font-size:clamp(2rem,5vw,4.2rem); letter-spacing:-.04em; line-height:1.05; position:relative; display:inline-block; cursor:pointer; }
+  .decode canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; color:var(--ink); }
+  .decode .txt { transition:opacity .5s ease; }
+  .hint { font-family:var(--mono); font-size:10.5px; color:var(--grey); }
+
+  /* 06 dither transition */
+  .dith { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; }
+  .dcard { position:relative; aspect-ratio:4/3; border-radius:16px; overflow:hidden; background:#1c1c1c; }
+  .dcard canvas { position:absolute; inset:0; width:100%; height:100%; }
+  .dcard .tg { position:absolute; left:14px; bottom:14px; display:flex; background:rgba(20,20,20,.55); backdrop-filter:blur(8px); border-radius:999px; padding:3px; }
+  .dcard .tg button { font:inherit; font-size:12px; color:rgba(255,255,255,.65); background:none; border:0; padding:6px 13px; border-radius:999px; cursor:pointer; }
+  .dcard .tg button.on { background:#fff; color:#111; }
+  @media (max-width:640px) { .dith { grid-template-columns:1fr; } }
+
+  /* 07 listening bars, 08 pixel field, 09 status */
+  .row3 { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .tile { border:1px solid var(--line); border-radius:16px; padding:22px; min-height:220px; display:flex; flex-direction:column; justify-content:space-between; gap:18px; background:#fff; }
+  .tile h4 { font-weight:400; font-size:15px; }
+  .tile p { font-size:12.5px; color:#77776f; line-height:1.5; }
+  canvas.eq { width:100%; height:70px; color:var(--ink); }
+  .field { position:relative; height:120px; border-radius:10px; overflow:hidden; }
+  canvas.pfield { position:absolute; inset:0; width:100%; height:100%; color:var(--ink); }
+  .status { display:inline-flex; align-items:center; gap:9px; font-size:13px; padding:8px 14px 8px 10px; border:1px solid var(--line); border-radius:999px; width:max-content; }
+  .status canvas.orb { width:18px; height:18px; color:var(--ink); }
+  @media (max-width:860px) { .row3 { grid-template-columns:1fr; } }
+
+
+  /* 03 orb timeline */
+  .otl { position:relative; display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .otl-line, .otl-fill { position:absolute; left:36px; top:36px; height:1px; }
+  .otl-line { right:36px; background:var(--line); }
+  .otl-fill { width:0; background:var(--ink); transition:width .7s cubic-bezier(.16,1,.3,1); }
+  .otl-step { position:relative; cursor:pointer; }
+  .otl-step canvas.orb-ref { width:72px; height:72px; color:var(--ink); background:var(--paper); transition:opacity .5s ease; }
+  .otl-step.wait canvas.orb-ref { opacity:.22; }
+  .otl-s { display:block; font-family:var(--mono); font-size:10.5px; color:var(--grey); margin-top:10px; min-height:14px; }
+  .otl-step.now .otl-s { color:var(--ink); }
+  .otl-step h3 { font-weight:400; font-size:21px; letter-spacing:-.02em; margin-top:8px; transition:color .5s; }
+  .otl-step.wait h3 { color:#b5b5b0; }
+  .otl-step p { font-size:13px; color:#7a7a74; margin-top:6px; line-height:1.5; }
+  @media (max-width:700px) { .otl { grid-template-columns:repeat(2,1fr); row-gap:30px; } .otl-line, .otl-fill { display:none; } }
+
+  /* 04 menu */
+  .mwin { border:1px solid var(--line); border-radius:16px; overflow:hidden; background:#fff; box-shadow:0 30px 60px -30px rgba(0,0,0,.12); }
+  .mwin-bar { height:34px; border-bottom:1px solid var(--line); display:flex; gap:7px; align-items:center; padding-left:14px; background:#fbfbfa; }
+  .mwin-bar i { width:10px; height:10px; border-radius:50%; background:#e3e3df; }
+  .mscroll { position:relative; height:440px; overflow:auto; }
+  .mpill { position:sticky; top:16px; z-index:3; margin:0 auto; width:max-content; display:flex; align-items:center; gap:6px; padding:7px 10px 11px; border-radius:999px;
+    background:rgba(255,255,255,.86); backdrop-filter:blur(14px); box-shadow:0 10px 30px rgba(0,0,0,.07), inset 0 0 0 1px rgba(0,0,0,.05); transition:background .5s, box-shadow .5s; }
+  .mpill a { font-size:13px; padding:7px 13px; border-radius:999px; color:rgba(29,29,31,.62); transition:color .4s, background .4s; cursor:default; }
+  .mpill a.on { color:#111; background:rgba(0,0,0,.04); }
+  .mlogo { display:flex; align-items:center; gap:7px; font-weight:650; letter-spacing:-.03em; font-size:15px; padding:0 14px; color:#111; transition:color .5s; }
+  .mlogo canvas.orb-ref { width:16px; height:16px; color:#111; }
+  .mpill.dark { background:rgba(24,24,24,.78); box-shadow:0 10px 30px rgba(0,0,0,.25), inset 0 0 0 1px rgba(255,255,255,.06); }
+  .mpill.dark a { color:rgba(245,245,247,.6); } .mpill.dark a.on { color:#fff; background:rgba(255,255,255,.08); }
+  .mpill.dark .mlogo, .mpill.dark .mlogo canvas.orb-ref, .mpill.dark canvas.pbar { color:#f2f2ef; }
+  canvas.pbar { position:absolute; left:22px; right:22px; bottom:4px; height:3px; width:calc(100% - 44px); color:#111; }
+  .mhero { height:300px; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding-bottom:40px; font-size:34px; letter-spacing:-.04em; text-align:center; }
+  .mhero em { font-style:normal; display:block; font-size:46px; }
+  .msec { padding:70px 60px 90px; border-top:1px solid #f0f0ec; }
+  .msec.dk { background:#141414; color:#f2f2ef; border-top-color:#141414; }
+  .mcrumb { font-family:var(--mono); font-size:10.5px; color:var(--grey); }
+  .msec h4 { font-weight:400; font-size:30px; letter-spacing:-.03em; margin:12px 0 22px; }
+  .mline { height:10px; border-radius:5px; background:#f0f0ec; max-width:420px; margin-bottom:10px; }
+  .mline.s { max-width:260px; } .msec.dk .mline { background:#252525; }
+
+  /* 07 micro */
+  .micro { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .mi { border:1px solid var(--line); border-radius:16px; padding:28px 24px; background:#fff; display:flex; flex-direction:column; align-items:flex-start; gap:18px; min-height:150px; justify-content:space-between; }
+  .mi p { font-size:12.5px; color:#77776f; line-height:1.5; }
+  .status, .loadl { display:inline-flex; align-items:center; gap:9px; font-size:13.5px; }
+  .status { padding:8px 15px 8px 11px; border:1px solid var(--line); border-radius:999px; }
+  .status canvas.orb-ref, .loadl canvas.orb-ref { width:18px; height:18px; color:var(--ink); }
+  .loadl { font-family:var(--mono); font-size:11.5px; color:#5d5d59; }
+  .sendb { font:inherit; font-size:14px; display:inline-flex; align-items:center; gap:10px; padding:11px 18px 11px 13px; border-radius:999px; border:0; background:#141414; color:#fff; cursor:pointer; transition:transform .3s; }
+  .sendb:active { transform:scale(.98); }
+  .sendb canvas.orb-ref { width:20px; height:20px; color:#fff; }
+  @media (max-width:860px) { .micro { grid-template-columns:1fr; } }
+
+  /* 10 map */
+  table.map { width:100%; border-collapse:collapse; font-size:14px; }
+  table.map td, table.map th { text-align:left; padding:14px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  table.map th { font-family:var(--mono); font-weight:400; font-size:10.5px; color:var(--grey); }
+  table.map td:first-child { color:var(--grey); font-family:var(--mono); font-size:11px; width:48px; }
+  footer { padding:40px 0 80px; font-family:var(--mono); font-size:11px; color:var(--grey); }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <p class="crumb">Illia › <b>lab.html</b></p>
+  <h1>Pixel effects <i>library</i></h1>
+  <p class="lead">One visual language for the whole site. Checker pixels on a sphere, a cube, a line or a word. Every piece works on white and on black and calms down under reduced motion. Each block says where it could live on the site. Hover things, most of them react.</p>
+</div></header>
+
+<!-- SIG: signature set -->
+<section class="fx sig-w"><div class="wrap">
+  <div class="fx-head"><span class="fx-n">★</span><div><h2>Signature set, on white</h2><p>Our own orbs as the base, with volume and rhythm taken from the reference. The lit side carries big squares, the far side small ones. Moves come in beats with pauses, like in the video.</p></div>
+  <p class="use"><b>where</b>The orb system for the whole site. The earlier versions stay below, unchanged.</p></div>
+  <div class="ref-grid" id="sig-light"></div>
+</div></section>
+<section class="fx dark sig-d"><div class="wrap">
+  <div class="fx-head"><span class="fx-n">★b</span><div><h2>Signature set, on black</h2><p>The same set on the dark ground.</p></div><span></span></div>
+  <div class="ref-grid" id="sig-dark"></div>
+</div></section>
+
+<!-- 00: reference, one to one -->
+<section class="fx dark ref"><div class="wrap">
+  <div class="fx-head"><span class="fx-n">00</span><div><h2>The reference, rebuilt in 3D</h2><p>For comparison. The eight states from the video on a 3D halftone sphere.</p></div>
+  <p class="use"><b>where</b>The main orb system for the site. Pick the states per block below.</p></div>
+  <div class="ref-grid" id="ref-dark"></div>
+</div></section>
+<section class="fx ref-w"><div class="wrap">
+  <div class="fx-head"><span class="fx-n">00b</span><div><h2>The reference, on white</h2><p>Same orbs, dark squares on the page.</p></div><span></span></div>
+  <div class="ref-grid" id="ref-light"></div>
+</div></section>
+
+<!-- 01 -->
+<section class="fx"><div class="wrap">
+  <div class="fx-head"><span class="fx-n">01</span><div><h2>My versions, on white</h2><p>The earlier take on the states you liked, plus three of ours. Hover a state and it turns toward the cursor.</p></div>
+  <p class="use"><b>where</b>Section orbs beside each breadcrumb, Process steps, a tiny one in the menu next to FeelmiX.</p></div>
+  <div class="grid8" id="g-light"></div>
+</div></section>
+
+<!-- 01b -->
+<section class="fx dark"><div class="wrap">
+  <div class="fx-head"><span class="fx-n">01b</span><div><h2>The same states, on black</h2><p>Light squares straight on the dark ground. No tiles.</p></div>
+  <p class="use"><b>where</b>Output section, the dark marquee band, the footer.</p></div>
+  <div class="grid8" id="g-dark"></div>
+</div></section>
+
+<!-- 02 -->
+<section class="fx dark"><div class="wrap">
+  <div class="fx-head"><span class="fx-n">02</span><div><h2>One orb, changing its mind</h2><p>A single reference orb moves through the eight states, the way the second half of the video does it. The label swaps softly. Click a chip to jump.</p></div>
+  <p class="use"><b>where</b>The Idea / Result switch in Explorations, a loading moment before a case opens, the contact form while it sends.</p></div>
+  <div class="seq" data-orb-host>
+    <canvas class="orb-ref" id="seq-orb" data-state="think"></canvas>
+    <span class="orb-l" id="seq-l">Thinking…</span>
+    <div class="chips" id="seq-chips"></div>
+  </div>
+</div></section>
+
+<!-- 03 -->
+<section class="fx"><div class="wrap">
+  <div class="fx-head"><span class="fx-n">03</span><div><h2>Process timeline on orbs</h2><p>Every step is an orb. Done steps rest as a still sphere, the current one works in its own state, the next ones wait faded. It walks on its own, hover or tap a step to jump.</p></div>
+  <p class="use"><b>where</b>The Process section, instead of the round dots on the line.</p></div>
+  <div class="otl" id="otl">
+    <span class="otl-line"></span><span class="otl-fill"></span>
+    <div class="otl-step" data-st="search" data-l="searching"><canvas class="orb-ref" data-state="idle"></canvas><span class="otl-s">done</span><h3>Understand</h3><p>The business, the audience, the goal.</p></div>
+    <div class="otl-step" data-st="explore" data-l="exploring"><canvas class="orb-ref" data-state="idle"></canvas><span class="otl-s">next</span><h3>Explore</h3><p>The angle and the idea.</p></div>
+    <div class="otl-step" data-st="decide" data-l="deciding"><canvas class="orb-ref" data-state="idle"></canvas><span class="otl-s">next</span><h3>Shape</h3><p>The approach and the right tools.</p></div>
+    <div class="otl-step" data-st="generate" data-l="generating"><canvas class="orb-ref" data-state="idle"></canvas><span class="otl-s">next</span><h3>Deliver</h3><p>A finished result that does its job.</p></div>
+  </div>
+</div></section>
+
+<!-- 04 -->
+<section class="fx"><div class="wrap">
+  <div class="fx-head"><span class="fx-n">04</span><div><h2>The menu, as I would build it</h2><p>The same pill as on the site. Along its bottom edge a line of tiny pixels fills as you read, the front pixels flicker softly. Beside FeelmiX a small orb shows what the section you are in is doing. The current link darkens, and over the black Output block the pill turns dark too. Scroll inside the window.</p></div>
+  <p class="use"><b>how hard</b>Simple. About 60 lines on top of the current menu, no new libraries, and it stays quiet. It never changes the hero or its video.</p></div>
+  <div class="mwin"><div class="mwin-bar"><i></i><i></i><i></i></div><div class="mscroll" id="nd-scroll">
+    <nav class="mpill" id="mpill">
+      <a data-sec="human">Human</a><a data-sec="process">Process</a>
+      <b class="mlogo"><canvas class="orb-ref" id="nd-orb" data-state="think"></canvas>FeelmiX</b>
+      <a data-sec="output">Output</a><a data-sec="connect">Connect</a>
+      <canvas class="pbar" id="nd-bar"></canvas>
+    </nav>
+    <div class="mhero">Where ideas <em>become solutions.</em></div>
+    <section class="msec" data-sec="human" data-st="think"><p class="mcrumb">01 Illia › human.exe</p><h4>Illia Tkachenko</h4><div class="mline"></div><div class="mline s"></div></section>
+    <section class="msec" data-sec="process" data-st="search"><p class="mcrumb">02 Illia › process.doc</p><h4>Think beyond the obvious.</h4><div class="mline"></div><div class="mline s"></div></section>
+    <section class="msec dk" data-sec="output" data-st="generate"><p class="mcrumb">03 Illia › output.mp4</p><h4>From direction to delivery.</h4><div class="mline"></div><div class="mline s"></div></section>
+    <section class="msec" data-sec="connect" data-st="explore"><p class="mcrumb">04 Illia › connect.url</p><h4>Let’s create what’s next.</h4><div class="mline"></div><div class="mline s"></div></section>
+  </div></div>
+</div></section>
+
+<!-- 05 -->
+<section class="fx"><div class="wrap">
+  <div class="fx-head"><span class="fx-n">05</span><div><h2>Words that resolve from pixels</h2><p>A heading arrives as loose squares and settles into type, once, when it scrolls into view. Click to replay.</p></div>
+  <p class="use"><b>where</b>Big section titles, at most one per section. Not the hero, it stays still.</p></div>
+  <div class="decode-row">
+    <div><span class="decode" data-decode><span class="txt">Think beyond the obvious.</span></span></div>
+    <div><span class="decode" data-decode><span class="txt">Let’s create what’s next.</span></span></div>
+    <p class="hint">click a line to replay</p>
+  </div>
+</div></section>
+
+<!-- 06 -->
+<section class="fx dark"><div class="wrap">
+  <div class="fx-head"><span class="fx-n">06</span><div><h2>Idea to result, through pixels</h2><p>The picture changes square by square in an ordered dither, like an old screen redrawing. Left is ordered, right grows from the centre.</p></div>
+  <p class="use"><b>where</b>The Idea / Result toggle on the Explorations cards.</p></div>
+  <div class="dith">
+    <div class="dcard" data-mode="bayer"><canvas></canvas><div class="tg"><button class="on" data-v="0">Idea</button><button data-v="1">Result</button></div></div>
+    <div class="dcard" data-mode="radial"><canvas></canvas><div class="tg"><button class="on" data-v="0">Idea</button><button data-v="1">Result</button></div></div>
+  </div>
+</div></section>
+
+<!-- 07 -->
+<section class="fx"><div class="wrap">
+  <div class="fx-head"><span class="fx-n">07</span><div><h2>Micro pieces</h2><p>Tiny orbs inside text and buttons. Small enough to feel alive, not a toy.</p></div>
+  <p class="use"><b>where</b>Connect, the contact button, the case cards.</p></div>
+  <div class="micro">
+    <div class="mi"><span class="status"><canvas class="orb-ref" data-state="think"></canvas><span>open for projects</span></span><p>Status line in Connect. The orb thinks quietly.</p></div>
+    <div class="mi"><button class="sendb" id="sendb" type="button"><canvas class="orb-ref" data-state="idle"></canvas><span>Start a conversation</span></button><p>Click it. The orb generates while it sends, then it says sent.</p></div>
+    <div class="mi"><span class="loadl"><canvas class="orb-ref" data-state="search"></canvas><span>loading the case</span></span><p>While a case or a video loads.</p></div>
+  </div>
+</div></section>
+
+<!-- 10 -->
+<section class="fx"><div class="wrap">
+  <div class="fx-head"><span class="fx-n">10</span><div><h2>Where I would put them</h2><p>A proposal. Nothing here is on the site yet.</p></div><span></span></div>
+  <table class="map">
+    <tr><th>#</th><th>Block</th><th>Effect</th><th>Why</th></tr>
+    <tr><td>04</td><td>Menu pill</td><td>Pixel progress line along its bottom, tiny orb by the logo</td><td>Shows where you are without a new element</td></tr>
+    <tr><td>00</td><td>Section orbs</td><td>Reference orbs. Human thinking, Output generating, Connect exploring</td><td>One voice across the site</td></tr>
+    <tr><td>03</td><td>Process</td><td>Orb timeline, each step switches on as you scroll</td><td>The process plays itself out</td></tr>
+    <tr><td>05</td><td>Process title</td><td>Words resolve from pixels, once</td><td>One strong moment per section, no more</td></tr>
+    <tr><td>06</td><td>Explorations</td><td>Dither switch Idea to Result, with the single orb saying generating</td><td>Makes the idea to result story visible</td></tr>
+    <tr><td>01b</td><td>Output, marquee</td><td>Light orbs on black</td><td>Same system, dark ground</td></tr>
+    <tr><td>07</td><td>Connect</td><td>Status orb on open for projects, orb in the contact button</td><td>Feels like someone is there</td></tr>
+  </table>
+</div></section>
+
+<footer><div class="wrap">lab.html · vanilla canvas · respects reduced motion</div></footer>
+
+<script>
+(function () {
+  var REF = [['think','Thinking'],['search','Searching'],['explore','Exploring'],['decide','Deciding'],['generate','Generating'],['extract','Extracting'],['accelerate','Accelerating'],['define','Defining']];
+  var S = [['think','Thinking'],['search','Searching'],['explore','Exploring'],['decide','Deciding'],['extract','Extracting'],['define','Defining'],['shape','Shaping','ours'],['deliver','Delivering','ours'],['listen','Listening','ours']];
+  var SIG = [['think','Thinking'],['search','Searching'],['explore','Exploring'],['decide','Deciding'],['generate','Generating'],['extract','Extracting'],['accelerate','Accelerating'],['define','Defining'],['shape','Shaping'],['deliver','Delivering'],['listen','Listening']];
+  ['sig-light','sig-dark'].forEach(function (id) {
+    var g = document.getElementById(id);
+    SIG.forEach(function (s) { var d = document.createElement('div'); d.className = 'ref-cell'; d.setAttribute('data-orb-host', ''); d.innerHTML = '<canvas class="orb-sig" data-state="' + s[0] + '"></canvas><span>' + s[1] + '</span>'; g.appendChild(d); });
+  });
+  ['ref-dark','ref-light'].forEach(function (id) {
+    var g = document.getElementById(id);
+    REF.forEach(function (s) { var d = document.createElement('div'); d.className = 'ref-cell'; d.innerHTML = '<canvas class="orb-ref" data-state="' + s[0] + '"></canvas><span>' + s[1] + '</span>'; g.appendChild(d); });
+  });
+  ['g-light','g-dark'].forEach(function (id) {
+    var g = document.getElementById(id);
+    S.forEach(function (s) {
+      var d = document.createElement('div'); d.className = 'cell'; d.setAttribute('data-orb-host', '');
+      d.innerHTML = '<canvas class="orb" data-state="' + s[0] + '"></canvas><span class="lbl">' + s[1] + '<small>' + (s[2] || 'mine') + '</small></span>';
+      g.appendChild(d);
+    });
+  });
+  var c = document.getElementById('seq-chips');
+  REF.forEach(function (s, i) { var b = document.createElement('button'); b.className = 'chip' + (i ? '' : ' on'); b.dataset.i = i; b.textContent = s[1]; c.appendChild(b); });
+  window.LAB_STATES = REF;
+})();
+</script>
+<script src="orb.js" defer></script>
+<script src="orb-ref.js" defer></script>
+<script src="orb-sig.js" defer></script>
+<script src="lab.js" defer></script>
+</body>
+</html>
