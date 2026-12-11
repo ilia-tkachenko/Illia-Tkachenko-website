@@ -1348,3 +1348,14 @@ a.mpill--dark:hover { border-color:rgba(255,255,255,.45); background:rgba(255,25
 .s-process.s-dark, .marq--dark { background:#1c1c1e; }
 .v3-role { display:inline-flex; align-items:center; gap:9px; margin-top:14px; padding:7px 15px 7px 11px; border-radius:999px; background:#f3f3f5; color:#4a4a48; font-size:13.5px; }
 .v3-role canvas.orb-ref { width:16px; height:16px; color:var(--ink-2); flex-shrink:0; }
+
+/* pills speak in the hero's mono voice, with the same quiet shimmer */
+.pshim { font-family:var(--mono); font-size:12px; font-weight:400; letter-spacing:0;
+  background:linear-gradient(90deg,var(--sh-a) 0%,var(--sh-a) 40%,var(--sh-b) 50%,var(--sh-a) 60%,var(--sh-a) 100%) 0 0 / 260% 100%;
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; animation:shim 5.5s linear infinite; }
+.v3-role, .deco-pill--lt { --sh-a:#6f6f6c; --sh-b:#141414; }
+.deco-pill, .deco-pill--dk { --sh-a:rgba(255,255,255,.62); --sh-b:#fff; }
+.deco-pill--lt { --sh-a:#6f6f6c; --sh-b:#141414; }
+.deco-pill--dk .pshim { animation-delay:-1.8s; }
+.deco-pill--lt .pshim { animation-delay:-3.6s; }
+@media (prefers-reduced-motion:reduce) { .pshim { animation:none; -webkit-text-fill-color:currentColor; background:none; } }
