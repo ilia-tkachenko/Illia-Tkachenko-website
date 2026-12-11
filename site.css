@@ -1280,3 +1280,5 @@ a.mpill--dark:hover { border-color:rgba(255,255,255,.45); background:rgba(255,25
   .hero-h1-c > span:last-child { font-size:calc(var(--hu) * 8.5) !important; }
   .hero-h1-c > span:first-child { font-size:calc(var(--hu) * 5.1) !important; }
 }
+.v3-lead { margin:18px 0 0; max-width:27em; font-size:17px; line-height:1.5; letter-spacing:-.01em; color:var(--ink-2); text-wrap:balance; }
+.v3-lead + .v3-bio { margin-top:16px; }
