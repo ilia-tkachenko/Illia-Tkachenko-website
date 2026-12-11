@@ -1503,22 +1503,12 @@ a.mpill--dark:hover { border-color:rgba(255,255,255,.45); background:rgba(255,25
 /* ===== v4.3: hero fits the phone, menu rim glow, Process line with a rare pulse, orbs light up on scroll ===== */
 @media (max-width:767px) {
   /* hero is as tall as figure + headline, so the dark band peeks in below */
-  .hero-sec { height:min(100dvh, calc(119vw + 200px)) !important; }
-  .hero-foot-c { bottom:3.9rem !important; }
+  /* full-height hero again; figure and headline sit as one group in the middle of the free space */
+  .hero-video-wrap { padding-top:calc(max(60px, 7vh) + max(0px, (100dvh - 119vw - 104px - 2.6rem) / 2)) !important; }
+  .hero-foot-c { bottom:max(2.6rem, calc((100dvh - 119vw - 104px + 2.6rem) / 2)) !important; }
 }
 
-/* a quiet light runs along the nav outline, always (phones) */
 @property --na { syntax:'<angle>'; initial-value:0deg; inherits:false; }
-@media (max-width:767px) {
-  .nav-pill::before { --na:0deg; padding:1.2px; animation:na-run 7s linear infinite;
-    background:
-      conic-gradient(from var(--na), transparent 0deg 250deg, rgba(134,194,156,.0) 262deg, rgba(134,194,156,.95) 300deg, rgba(150,200,235,.85) 322deg, rgba(255,255,255,0) 345deg 360deg),
-      linear-gradient(135deg, #fff, rgba(255,255,255,.25) 34%, rgba(0,0,0,.09) 62%, rgba(255,255,255,.95)); }
-  .nav.is-dark .nav-pill::before {
-    background:
-      conic-gradient(from var(--na), transparent 0deg 250deg, rgba(134,194,156,0) 262deg, rgba(134,194,156,.95) 300deg, rgba(255,255,255,.75) 322deg, rgba(255,255,255,0) 345deg 360deg),
-      linear-gradient(135deg, rgba(255,255,255,.5), rgba(255,255,255,.05) 40%, rgba(255,255,255,.02) 62%, rgba(255,255,255,.32)); }
-}
 @keyframes na-run { to { --na:360deg; } }
 @media (prefers-reduced-motion:reduce) { .nav-pill::before { animation:none; } }
 
@@ -1545,3 +1535,23 @@ a.mpill--dark:hover { border-color:rgba(255,255,255,.45); background:rgba(255,25
 }
 @media (prefers-reduced-motion:reduce) { .v3-step::before { display:none !important; } }
 @media (min-width:701px) { .v3-step:nth-child(2) canvas.orb { transition-delay:.3s; } .v3-step:nth-child(3) canvas.orb { transition-delay:.6s; } }
+
+/* v4.4: the dropdown is glass, with a slow iridescent light running round its edge */
+@media (max-width:767px) {
+  .nav-scrim { background:rgba(245,245,247,.18); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); }
+  .nav-panel { overflow:visible; background:linear-gradient(160deg, rgba(255,255,255,.62), rgba(246,246,250,.38));
+    backdrop-filter:blur(26px) saturate(1.9); -webkit-backdrop-filter:blur(26px) saturate(1.9);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(0,0,0,.03), 0 22px 50px -20px rgba(0,0,0,.28); }
+  .nav-panel::before { content:""; position:absolute; inset:0; border-radius:inherit; padding:1.3px; pointer-events:none; --na:0deg;
+    background:conic-gradient(from var(--na), rgba(134,194,156,.95), rgba(120,200,235,.9), rgba(170,150,240,.85), rgba(240,160,200,.8), rgba(255,255,255,.9), rgba(134,194,156,.95));
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude;
+    opacity:.85; animation:na-run 6s linear infinite; }
+  .nav-panel::after { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+    background:linear-gradient(115deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.55) 45%, rgba(255,255,255,0) 60%) no-repeat; background-size:250% 100%;
+    background-position:120% 0; mix-blend-mode:soft-light; }
+  .nav.open .nav-panel::after { background-position:-20% 0; transition:background-position 1.4s var(--e-out) .1s; }
+  .nav-panel a { position:relative; z-index:1; color:#2c2c2e; }
+  .nav.is-dark .nav-panel { background:linear-gradient(160deg, rgba(40,40,44,.62), rgba(20,20,22,.45)); box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 22px 50px -20px rgba(0,0,0,.6); }
+  .nav.is-dark .nav-panel a { color:#f2f2f4; }
+}
+@media (prefers-reduced-motion:reduce) { .nav-panel::before { animation:none; } }
