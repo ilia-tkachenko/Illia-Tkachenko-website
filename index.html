@@ -197,10 +197,11 @@
         <div class="nav-side"><div class="nav-in"><a href="#human" data-section="human">Human<span class="ext" data-ext="exe,bio,id" aria-hidden="true">.exe</span></a><a href="#process" data-section="process">Process<span class="ext" data-ext="doc,txt,md" aria-hidden="true">.doc</span></a></div></div>
         <a class="nav-logo" href="#top" aria-label="FeelmiX home"><span class="logo-box"><img src="feelmix-logo-black.png" alt="FeelmiX" /><img src="feelmix-logo-white.png" alt="" /></span></a>
         <div class="nav-side"><div class="nav-in"><a href="#output" data-section="output">Output<span class="ext" data-ext="mp4,app,web,png" aria-hidden="true">.mp4</span></a><a href="#connect" data-section="connect">Connect<span class="ext" data-ext="url,mail,link" aria-hidden="true">.url</span></a></div></div>
-        <button class="nav-menu" id="menu-btn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><line class="mb1" x1="6" x2="18" y1="10" y2="10"/><line class="mb2" x1="6" x2="18" y1="14.5" y2="14.5"/></svg></button>
+        <button class="nav-menu" id="menu-btn" aria-label="Menu" aria-expanded="false"><i class="mb1"></i><i class="mb2"></i></button>
       </nav>
       <div class="nav-panel" id="nav-panel"><a href="#human" data-section="human">Human<span class="ext" data-ext="exe,bio,id" aria-hidden="true">.exe</span></a><a href="#process" data-section="process">Process<span class="ext" data-ext="doc,txt,md" aria-hidden="true">.doc</span></a><a href="#output" data-section="output">Output<span class="ext" data-ext="mp4,app,web,png" aria-hidden="true">.mp4</span></a><a href="#connect" data-section="connect">Connect<span class="ext" data-ext="url,mail,link" aria-hidden="true">.url</span></a></div>
     </header>
+    <div class="nav-scrim" id="nav-scrim" aria-hidden="true"></div>
 
     <!-- ================= HERO ================= -->
     <section class="hero-sec relative w-full overflow-hidden bg-white" style="height: 100dvh">
@@ -315,7 +316,6 @@
         </div>
         <div class="seg-panels fmt">
           <div class="seg-panel" role="tabpanel" id="op-digital" aria-labelledby="ot-digital">
-            <h3>Websites and apps that bring clients</h3><p>A site that impresses at first glance and turns visitors into requests. An app or a small SaaS when your clients need a tool.</p>
             <ul class="v3-tags"><li>Websites and landing pages</li><li>Interactive web</li><li>Apps and small SaaS</li></ul>
             <p class="cs-k">From task to solution</p>
             <div class="cs-car"><div class="cs-track" tabindex="0" aria-label="Cases, swipe sideways">
@@ -332,7 +332,6 @@
             </div>
           </div>
           <div class="seg-panel" role="tabpanel" id="op-creative" aria-labelledby="ot-creative" hidden>
-            <h3>Ideas that get you noticed</h3><p>One clear idea for your brand or launch, so people remember you and come back.</p>
             <ul class="v3-tags"><li>Campaign ideas</li><li>Brand visuals</li><li>Social content</li></ul>
             <p class="cs-k">From task to solution</p>
             <div class="cs-car"><div class="cs-track" tabindex="0" aria-label="Cases, swipe sideways">
@@ -349,7 +348,6 @@
             </div>
           </div>
           <div class="seg-panel" role="tabpanel" id="op-production" aria-labelledby="ot-production" hidden>
-            <h3>Video and motion that sell</h3><p>Commercials, short films and motion graphics that explain your product fast and get shared. AI helps keep budgets lean.</p>
             <ul class="v3-tags"><li>Commercials</li><li>Motion graphics and 3D</li><li>AI video</li></ul>
             <p class="cs-k">From task to solution</p>
             <div class="cs-car"><div class="cs-track" tabindex="0" aria-label="Cases, swipe sideways">
@@ -759,8 +757,12 @@ function initScrollFx() {
         }
 
         var navEl = document.getElementById('nav');
-        document.getElementById('menu-btn').addEventListener('click', function () { navEl.classList.toggle('open'); });
-        document.querySelectorAll('.nav-panel a').forEach(function (l) { l.addEventListener('click', function () { navEl.classList.remove('open'); }); });
+        var menuBtn = document.getElementById('menu-btn');
+        function setMenu(o) { navEl.classList.toggle('open', o); menuBtn.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+        menuBtn.addEventListener('click', function () { setMenu(!navEl.classList.contains('open')); });
+        document.getElementById('nav-scrim').addEventListener('click', function () { setMenu(false); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+        document.querySelectorAll('.nav-panel a').forEach(function (l) { l.addEventListener('click', function () { setMenu(false); }); });
         /* Phones: the floating nav steps aside while reading down and comes back on the way up. */
         (function () {
           var last = window.scrollY, mq = window.matchMedia('(max-width: 767px)');
