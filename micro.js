@@ -142,14 +142,36 @@
     btns.forEach(function (b) {
       b.addEventListener('click', function () {
         var i = Math.max(0, Math.min(slides.length - 1, cur() + +b.dataset.dir));
-        track.scrollTo({ left: slides[i].offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+        glide(slides[i].offsetLeft);
       });
     });
     track.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); btns[e.key === 'ArrowRight' ? 1 : 0].click(); }
     });
+    /* arrows: a soft eased glide instead of the browser's quick smooth scroll */
+    var gl = 0;
+    function glide(to) {
+      if (reduce) { track.scrollLeft = to; return; }
+      cancelAnimationFrame(gl);
+      var from = track.scrollLeft, d = to - from, t0 = performance.now(), dur = 620;
+      track.style.scrollSnapType = 'none';
+      (function step(now) {
+        var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 4);
+        track.scrollLeft = from + d * e;
+        if (k < 1) gl = requestAnimationFrame(step); else track.style.scrollSnapType = '';
+      })(t0);
+    }
+    /* slides ease in and out of focus as they move: the leaving one fades and settles back */
+    function depth() {
+      var w = track.clientWidth || 1;
+      slides.forEach(function (sl) {
+        var o = Math.min(1, Math.abs(sl.offsetLeft - track.scrollLeft) / w);
+        sl.style.opacity = (1 - o * 0.65).toFixed(3);
+        sl.style.transform = 'scale(' + (1 - o * 0.05).toFixed(4) + ')';
+      });
+    }
     var raf = 0;
-    track.addEventListener('scroll', function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(sync); }, { passive: true });
+    track.addEventListener('scroll', function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(function () { sync(); depth(); }); }, { passive: true });
     window.addEventListener('resize', sync);
     new MutationObserver(sync).observe(car.closest('.seg-panel'), { attributes: true, attributeFilter: ['hidden'] });
     sync();

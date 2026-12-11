@@ -315,7 +315,6 @@
         </div>
         <div class="seg-panels fmt">
           <div class="seg-panel" role="tabpanel" id="op-digital" aria-labelledby="ot-digital">
-            <ul class="v3-tags"><li>Websites and landing pages</li><li>Interactive web</li><li>Apps and small SaaS</li></ul>
             <p class="cs-k">From task to solution</p>
             <div class="cs-car"><div class="cs-track" tabindex="0" aria-label="Cases, swipe sideways">
               <article class="cs-slide sw-card" tabindex="0" role="button" aria-label="Open case">
@@ -331,7 +330,6 @@
             </div>
           </div>
           <div class="seg-panel" role="tabpanel" id="op-creative" aria-labelledby="ot-creative" hidden>
-            <ul class="v3-tags"><li>Campaign ideas</li><li>Brand visuals</li><li>Social content</li></ul>
             <p class="cs-k">From task to solution</p>
             <div class="cs-car"><div class="cs-track" tabindex="0" aria-label="Cases, swipe sideways">
               <article class="cs-slide sw-card" tabindex="0" role="button" aria-label="Open case">
@@ -347,7 +345,6 @@
             </div>
           </div>
           <div class="seg-panel" role="tabpanel" id="op-production" aria-labelledby="ot-production" hidden>
-            <ul class="v3-tags"><li>Commercials</li><li>Motion graphics and 3D</li><li>AI video</li></ul>
             <p class="cs-k">From task to solution</p>
             <div class="cs-car"><div class="cs-track" tabindex="0" aria-label="Cases, swipe sideways">
               <article class="cs-slide sw-card" tabindex="0" role="button" aria-label="Open case">
@@ -375,11 +372,12 @@
         <h2 class="v3-h" data-fx="mask">Have something in mind?</h2>
         <p class="v3-sub fx-fade" data-fx="fade" data-delay="120">A project, a challenge or just an idea. Let&rsquo;s talk and see what we can make happen.</p>
         <!-- CONTACTS: placeholders until real channels are confirmed. Rows become <a> links then. -->
-        <ul class="cn-card fx-fade" id="cn-list" data-fx="fade" data-delay="260">
-          <li><span class="k">WhatsApp</span><span class="v is-ph">[number to be confirmed]</span><i aria-hidden="true">&rarr;</i></li>
-          <li id="cn-email"><span class="k">Email</span><span class="v is-ph">[email to be confirmed]</span><i aria-hidden="true">&rarr;</i></li>
-          <li><span class="k">LinkedIn</span><span class="v is-ph">[profile to be confirmed]</span><i aria-hidden="true">&rarr;</i></li>
-        </ul>
+        <!-- WhatsApp is the main action. Set href to https://wa.me/<number> once the number is confirmed. Email and LinkedIn stay as quiet icons. -->
+        <a class="wa-btn fx-fade" data-fx="fade" data-delay="240" href="#connect" aria-label="Message me on WhatsApp"><canvas class="orb-ref" data-state="generate" aria-hidden="true"></canvas><span class="wa-t">Message me on WhatsApp</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+        <div class="cn-icons fx-fade" data-fx="fade" data-delay="320">
+          <a href="#connect" id="cn-email" aria-label="Email (address to be confirmed)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="3"/><path d="m4.5 7.5 7.5 6 7.5-6" stroke-linecap="round"/></svg></a>
+          <a href="#connect" aria-label="LinkedIn (profile to be confirmed)"><b class="li">in</b></a>
+        </div>
         <p class="v3-base fx-fade" data-fx="fade" data-delay="300">Based in Da Nang, Vietnam. Working worldwide.</p>
       </div>
     </section>

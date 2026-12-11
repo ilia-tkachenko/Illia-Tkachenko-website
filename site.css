@@ -1580,3 +1580,51 @@ a.mpill--dark:hover { border-color:rgba(255,255,255,.45); background:rgba(255,25
   .nav.is-dark .nav-panel::before { background:conic-gradient(from var(--na), rgba(255,255,255,.75), rgba(255,255,255,.12) 25%, rgba(255,255,255,.5) 50%, rgba(255,255,255,.1) 75%, rgba(255,255,255,.75)); }
 }
 @media (max-width:767px) { .nav-panel a::after, .nav-panel a.active::after { position:static; margin:0; height:1px; background:none; box-shadow:none; opacity:0; } }
+
+/* ===== v4.6: white impulses, WhatsApp button, softer cases ===== */
+/* Process: the green dots become small white lights with a very soft glow */
+.v3-n code i { background:#fff; box-shadow:0 0 6px rgba(255,255,255,.7); animation:dot-breathe 3.6s ease-in-out infinite; }
+.v3-step:nth-child(2) .v3-n code i { animation-delay:1.2s; }
+.v3-step:nth-child(3) .v3-n code i { animation-delay:2.4s; }
+@keyframes dot-breathe { 0%,100% { opacity:.55; box-shadow:0 0 3px rgba(255,255,255,.35); } 50% { opacity:1; box-shadow:0 0 9px rgba(255,255,255,.85); } }
+.v3-step:not(:last-child)::before { background:#fff !important; box-shadow:0 0 10px 1px rgba(255,255,255,.75), 0 0 2px #fff !important; }
+@media (prefers-reduced-motion:reduce) { .v3-n code i { animation:none; opacity:.9; } }
+
+/* Connect: one clear WhatsApp action, email and LinkedIn as quiet icons */
+.wa-btn { position:relative; display:inline-flex; align-items:center; gap:12px; margin-top:clamp(2rem,4vw,2.6rem); padding:8px 8px 8px 18px; border-radius:999px;
+  background:#111112; color:#fff; font-size:15px; font-weight:500; letter-spacing:-.01em; box-shadow:0 16px 34px -16px rgba(0,0,0,.5);
+  transition:transform .35s var(--e-out), box-shadow .35s var(--e-out); -webkit-tap-highlight-color:transparent; }
+.wa-btn::before { content:""; position:absolute; inset:0; border-radius:inherit; padding:1px; pointer-events:none; --na:0deg; animation:na-run 9s linear infinite;
+  background:conic-gradient(from var(--na), rgba(255,255,255,.75), rgba(255,255,255,.06) 25%, rgba(255,255,255,.45) 50%, rgba(255,255,255,.05) 75%, rgba(255,255,255,.75));
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; }
+.wa-btn canvas.orb-ref { width:18px; height:18px; color:#fff; flex-shrink:0; }
+/* the label shimmers like the old slide to unlock */
+.wa-t { background:linear-gradient(90deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,.55) 38%, #fff 50%, rgba(255,255,255,.55) 62%, rgba(255,255,255,.55) 100%) 0 0 / 250% 100%;
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; animation:wa-unlock 3.2s linear infinite; }
+@keyframes wa-unlock { from { background-position:100% 0; } to { background-position:-150% 0; } }
+.wa-btn i { display:grid; place-items:center; width:38px; height:38px; border-radius:50%; background:#fff; color:#111; flex-shrink:0; transition:transform .45s var(--e-out); }
+.wa-btn i svg { width:16px; height:16px; }
+@media (hover:hover) and (pointer:fine) { .wa-btn:hover { transform:translateY(-1px); box-shadow:0 20px 40px -16px rgba(0,0,0,.55); } .wa-btn:hover i { transform:translateX(3px); } }
+.wa-btn:active { transform:scale(.98); }
+.cn-icons { display:flex; justify-content:center; gap:10px; margin-top:16px; }
+.cn-icons a { display:grid; place-items:center; width:44px; height:44px; border-radius:50%; background:var(--paper); color:#3a3a3c; transition:background-color .25s ease, color .25s ease, transform .3s var(--e-out); }
+.cn-icons a svg { width:19px; height:19px; }
+@media (hover:hover) and (pointer:fine) { .cn-icons a:hover { background:#ececef; color:#111; } }
+.cn-icons a:active { transform:scale(.95); }
+.cn-icons + .v3-base { margin-top:22px; }
+@media (prefers-reduced-motion:reduce) { .wa-t { animation:none; -webkit-text-fill-color:#fff; background:none; } .wa-btn::before { animation:none; } }
+
+/* Output: tabs and cases arrive softly */
+.fmt .seg-panel { animation:segSoft .7s var(--e-out); }
+@keyframes segSoft { from { opacity:0; transform:translateY(10px); filter:blur(6px); } }
+.fmt .seg-panel .cs-slide:first-child .sw-media img { animation:imgSoft 1.1s var(--e-out); }
+@keyframes imgSoft { from { transform:scale(1.07); opacity:.4; } }
+.fmt .seg-panel .cs-slide:first-child .cs-meta > * { animation:metaSoft .7s var(--e-out) backwards; }
+.fmt .seg-panel .cs-slide:first-child .cs-meta > :nth-child(2) { animation-delay:.08s; }
+.fmt .seg-panel .cs-slide:first-child .cs-meta > :nth-child(3) { animation-delay:.14s; }
+.fmt .seg-panel .cs-slide:first-child .cs-meta > :nth-child(4) { animation-delay:.2s; }
+@keyframes metaSoft { from { opacity:0; transform:translateY(6px); } }
+.cs-slide { transform-origin:50% 50%; will-change:transform, opacity; }
+.cs-note { margin-top:20px; }
+@media (prefers-reduced-motion:reduce) { .fmt .seg-panel, .fmt .seg-panel * { animation:none !important; } }
+.cn-icons .li { font-size:16px; font-weight:700; letter-spacing:-.04em; line-height:1; transform:translateY(-1px); }
