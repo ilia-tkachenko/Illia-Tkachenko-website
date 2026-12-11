@@ -1724,3 +1724,19 @@ a.mpill--dark:hover { border-color:rgba(255,255,255,.45); background:rgba(255,25
 .wa-btn i svg { width:18px; height:18px; }
 @media (hover:hover) and (pointer:fine) { .wa-btn:hover { box-shadow:inset 0 1px 0 #fff, inset 0 -1px 0 rgba(0,0,0,.035), 0 1px 1px rgba(0,0,0,.03), 0 20px 44px -16px rgba(0,0,0,.26); } .wa-btn:hover i { transform:translateX(4px); } }
 @media (max-width:700px) { .wa-btn { gap:18px; padding:13px 20px 13px 22px; } .wa-btn .wa-t { font-size:15px; } }
+/* v5.2: WhatsApp as a chat card, the draft is already typed */
+.wa-chat { display:block; width:min(340px,100%); margin:clamp(2rem,4vw,2.6rem) auto 0; padding:16px 16px 14px; border-radius:24px; background:#F5F5F7; color:#141414; text-align:left;
+  box-shadow:0 0 0 1px rgba(0,0,0,.05), 0 18px 40px -20px rgba(0,0,0,.25); transition:transform .4s var(--e-out), box-shadow .4s var(--e-out); -webkit-tap-highlight-color:transparent; }
+.wc-hd { display:flex; align-items:center; gap:10px; font-size:13.5px; font-weight:600; letter-spacing:-.01em; }
+.wc-hd img { width:32px; height:32px; border-radius:50%; object-fit:cover; object-position:50% 25%; }
+.wc-hd > span { display:flex; flex-direction:column; gap:3px; }
+.wc-hd small { font-family:var(--mono); font-size:10.5px; line-height:1; color:#8a8a8e; font-weight:400; }
+.wc-bb { display:block; margin:14px 0; padding:11px 14px; min-height:42px; border-radius:16px 16px 16px 4px; background:#fff; font-size:14.5px; line-height:1.4; color:#3a3a3c; box-shadow:0 1px 2px rgba(0,0,0,.05); }
+.wc-bb::after { content:""; display:inline-block; width:1.5px; height:16px; margin-left:2px; background:#141414; vertical-align:-3px; animation:wc-blink 1s steps(1) infinite; }
+@keyframes wc-blink { 50% { opacity:0; } }
+.wc-go { display:flex; align-items:center; justify-content:space-between; padding:12px 8px 12px 18px; border-radius:999px; background:#141414; color:#fff; font-size:15px; font-weight:600; letter-spacing:-.01em; }
+.wc-go i { display:grid; place-items:center; width:32px; height:32px; border-radius:50%; background:#fff; color:#141414; transition:transform .45s var(--e-out); }
+.wc-go i svg { width:15px; height:15px; }
+@media (hover:hover) and (pointer:fine) { .wa-chat:hover { transform:translateY(-2px); box-shadow:0 0 0 1px rgba(0,0,0,.06), 0 24px 48px -20px rgba(0,0,0,.3); } .wa-chat:hover .wc-go i { transform:translateX(3px); } }
+.wa-chat:active { transform:scale(.985); }
+@media (prefers-reduced-motion:reduce) { .wc-bb::after { animation:none; } }
