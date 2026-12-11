@@ -738,15 +738,6 @@ function initScrollFx() {
             { passive: false }
           );
 
-          document.addEventListener('click', function (e) {
-            var a = e.target.closest && e.target.closest('a[href^="#"]');
-            if (!a || a.getAttribute('href') === '#') return;
-            var t = document.querySelector(a.getAttribute('href'));
-            if (!t) return;
-            e.preventDefault();
-            target = Math.min(maxScroll(), Math.max(0, t.getBoundingClientRect().top + window.scrollY - 88));
-            if (!running) { running = true; requestAnimationFrame(loop); }
-          });
           /* Keyboard, anchor jumps and resizes resync the target. */
           window.addEventListener('scroll', function () {
             if (!running) { target = window.scrollY; current = target; }
@@ -755,6 +746,32 @@ function initScrollFx() {
             target = Math.min(maxScroll(), target);
           });
         }
+
+        /* ---------- Anchor jumps (menu, logo, scroll hint): one eased glide on every device ---------- */
+        (function () {
+          var raf = 0;
+          function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+          ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.addEventListener(ev, stop, { passive: true }); });
+          function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+          document.addEventListener('click', function (e) {
+            var a = e.target.closest && e.target.closest('a[href^="#"]');
+            if (!a || a.getAttribute('href') === '#') return;
+            var t = document.querySelector(a.getAttribute('href'));
+            if (!t) return;
+            e.preventDefault();
+            var off = window.innerWidth < 768 ? 0 : 88;
+            var max = document.documentElement.scrollHeight - window.innerHeight;
+            var from = window.scrollY, to = Math.min(max, Math.max(0, t.getBoundingClientRect().top + from - off)), d = to - from;
+            if (reduce || Math.abs(d) < 2) { window.scrollTo(0, to); return; }
+            var dur = Math.min(1500, Math.max(700, Math.abs(d) * 0.35)), t0 = performance.now();
+            stop();
+            (function step(now) {
+              var k = Math.min(1, (now - t0) / dur);
+              window.scrollTo(0, from + d * ease(k));
+              raf = k < 1 ? requestAnimationFrame(step) : 0;
+            })(t0);
+          });
+        })();
 
         var navEl = document.getElementById('nav');
         var menuBtn = document.getElementById('menu-btn');
