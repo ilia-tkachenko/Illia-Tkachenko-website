@@ -1456,3 +1456,7 @@ a.mpill--dark:hover { border-color:rgba(255,255,255,.45); background:rgba(255,25
   .v3-role .pshim { font-size:9.5px; }
   .hero-sign { max-width:230px; }
 }
+/* Output text under the case: quieter, so the visual leads */
+.fmt .seg-panel > h3 { font-size:16.5px; }
+.fmt .seg-panel > p:not(.cs-k) { max-width:30em; }
+.fmt .v3-tags li { font-size:12.5px; padding:7px 12px; }
