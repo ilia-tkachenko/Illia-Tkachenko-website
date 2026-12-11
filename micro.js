@@ -67,14 +67,30 @@
   var pill = seg.querySelector('.seg-pill');
   var tabs = Array.prototype.slice.call(seg.querySelectorAll('[role="tab"]'));
   var place = function (t) { pill.style.width = t.offsetWidth + 'px'; pill.style.transform = 'translateX(' + t.offsetLeft + 'px)'; };
+  var panelsWrap = seg.parentElement.querySelector('.seg-panels');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var swapping = false;
   var pick = function (t, focus) {
-    tabs.forEach(function (o) {
-      var on = o === t, p = document.getElementById(o.getAttribute('aria-controls'));
-      o.setAttribute('aria-selected', on); o.tabIndex = on ? 0 : -1;
-      if (p) { p.hidden = !on; }
-    });
+    if (t.getAttribute('aria-selected') === 'true' || swapping) { if (focus) t.focus(); return; }
+    var oldPanel = tabs.map(function (o) { return document.getElementById(o.getAttribute('aria-controls')); }).filter(function (p) { return p && !p.hidden; })[0];
+    var newPanel = document.getElementById(t.getAttribute('aria-controls'));
+    tabs.forEach(function (o) { var on = o === t; o.setAttribute('aria-selected', on); o.tabIndex = on ? 0 : -1; });
     place(t); if (focus) t.focus();
     var t0 = performance.now(); (function follow(now) { place(t); if (now - t0 < 340) requestAnimationFrame(follow); })(t0);
+    if (reduce || !panelsWrap || !oldPanel || oldPanel === newPanel) {
+      if (oldPanel) oldPanel.hidden = true; if (newPanel) newPanel.hidden = false; return;
+    }
+    swapping = true;
+    var fromH = panelsWrap.getBoundingClientRect().height;
+    panelsWrap.style.height = fromH + 'px'; panelsWrap.classList.add('fmt-locked');
+    oldPanel.classList.add('fmt-leaving');
+    setTimeout(function () {
+      oldPanel.classList.remove('fmt-leaving'); oldPanel.hidden = true;
+      newPanel.hidden = false;
+      var toH = panelsWrap.scrollHeight;
+      panelsWrap.style.height = toH + 'px';
+      setTimeout(function () { panelsWrap.classList.remove('fmt-locked'); panelsWrap.style.height = ''; swapping = false; }, 420);
+    }, 200);
   };
   tabs.forEach(function (t, i) {
     t.addEventListener('click', function () { pick(t); });
@@ -130,23 +146,19 @@
   document.querySelectorAll('.cs-car').forEach(function (car) {
     var track = car.querySelector('.cs-track');
     var slides = Array.prototype.slice.call(track.children);
-    var btns = car.querySelectorAll('.wk-btn');
     var dots = car.querySelector('.cs-dots');
-    slides.forEach(function () { dots.appendChild(document.createElement('b')); });
+    var go = function (i) { i = Math.max(0, Math.min(slides.length - 1, i)); glide(slides[i].offsetLeft); };
+    slides.forEach(function (sl, n) {
+      var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Case ' + (n + 1) + ' of ' + slides.length);
+      d.addEventListener('click', function () { go(n); }); dots.appendChild(d);
+    });
     var cur = function () { return track.clientWidth ? Math.round(track.scrollLeft / track.clientWidth) : 0; };
     var sync = function () {
       var i = cur();
-      Array.prototype.forEach.call(dots.children, function (d, n) { d.classList.toggle('on', n === i); });
-      btns[0].disabled = i <= 0; btns[1].disabled = i >= slides.length - 1;
+      Array.prototype.forEach.call(dots.children, function (d, n) { d.classList.toggle('on', n === i); d.setAttribute('aria-current', n === i ? 'true' : 'false'); });
     };
-    btns.forEach(function (b) {
-      b.addEventListener('click', function () {
-        var i = Math.max(0, Math.min(slides.length - 1, cur() + +b.dataset.dir));
-        glide(slides[i].offsetLeft);
-      });
-    });
     track.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); btns[e.key === 'ArrowRight' ? 1 : 0].click(); }
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); go(cur() + (e.key === 'ArrowRight' ? 1 : -1)); }
     });
     /* arrows: a soft eased glide instead of the browser's quick smooth scroll */
     var gl = 0;
@@ -167,7 +179,9 @@
       slides.forEach(function (sl) {
         var o = Math.min(1, Math.abs(sl.offsetLeft - track.scrollLeft) / w);
         sl.style.opacity = (1 - o * 0.65).toFixed(3);
-        sl.style.transform = 'scale(' + (1 - o * 0.05).toFixed(4) + ')';
+        /* only the image zooms a touch; the text stays crisp and never scales */
+        var media = sl.querySelector('.sw-media');
+        if (media) media.style.transform = 'scale(' + (1 - o * 0.08).toFixed(4) + ')';
       });
     }
     var raf = 0;
@@ -221,4 +235,75 @@
   dlg.querySelector('.cs-x').addEventListener('click', close);
   dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
   dlg.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
+})();
+
+/* Marquee bands: draggable. Pointer-drag stops the drift and scrubs it by hand; on release it glides back up to cruising speed. */
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+  document.querySelectorAll('.marq-track').forEach(function (track) {
+    var wrap = track.closest('.marq');
+    var over = false;
+    var setBusy = function () { window.__bandBusy = over || dragging; };
+    if (wrap) {
+      wrap.addEventListener('pointerenter', function () { over = true; setBusy(); });
+      wrap.addEventListener('pointerleave', function () { over = false; setBusy(); });
+    }
+    var setEl = track.children[0];
+    if (!setEl) return;
+    var dur = parseFloat(getComputedStyle(track).animationDuration) || 60;
+    var setW = 0, speed = 0, pos = 0, vel = 0, dragging = false, startX = 0, startPos = 0, last = { t: 0, x: 0 }, raf = 0;
+    var measure = function () {
+      setW = setEl.getBoundingClientRect().width;
+      speed = setW / (dur * 1000);
+      if (!dragging) pos = ((pos % setW) + setW) % setW * -1;
+    };
+    measure();
+    track.style.animation = 'none';
+    track.style.willChange = 'transform';
+    track.style.touchAction = 'pan-y';
+    track.style.cursor = 'grab';
+    var apply = function () { track.style.transform = 'translate3d(' + pos.toFixed(2) + 'px,0,0)'; };
+    var norm = function () { while (pos > 0) pos -= setW; while (pos <= -setW) pos += setW; };
+    vel = -speed;
+    var tick = function (now) {
+      var dt = last.rt ? Math.min(40, now - last.rt) : 16; last.rt = now;
+      if (!dragging) {
+        vel += (-speed - vel) * 0.04;
+        pos += vel * dt; norm(); apply();
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    /* No setPointerCapture here on purpose: the hero's head-turn listens for
+       pointermove/touchmove on window too, and capturing the pointer on this
+       track can stop those events from ever reaching it on iOS Safari. Plain
+       document-level listeners, added only while dragging, avoid that. */
+    var pts = [], activeId = null;
+    var onMove = function (e) {
+      if (!dragging || (activeId !== null && e.pointerId !== activeId)) return;
+      pos = startPos + (e.clientX - startX); norm(); apply();
+      pts.push({ t: performance.now(), x: e.clientX }); if (pts.length > 6) pts.shift();
+    };
+    var onUp = function (e) {
+      if (!dragging) return;
+      dragging = false; track.style.cursor = 'grab'; activeId = null; setBusy();
+      document.removeEventListener('pointermove', onMove);
+      document.removeEventListener('pointerup', onUp);
+      document.removeEventListener('pointercancel', onUp);
+      if (pts.length > 1) {
+        var a = pts[0], b = pts[pts.length - 1], dt = b.t - a.t;
+        vel = dt > 0 ? (b.x - a.x) / dt : -speed;
+      } else vel = -speed;
+      vel = Math.max(-speed * 6, Math.min(speed * 6, vel));
+    };
+    track.addEventListener('pointerdown', function (e) {
+      dragging = true; activeId = e.pointerId; startX = e.clientX; startPos = pos; pts = [{ t: performance.now(), x: e.clientX }];
+      track.style.cursor = 'grabbing'; setBusy();
+      document.addEventListener('pointermove', onMove);
+      document.addEventListener('pointerup', onUp);
+      document.addEventListener('pointercancel', onUp);
+    });
+    window.addEventListener('resize', measure);
+  });
 })();

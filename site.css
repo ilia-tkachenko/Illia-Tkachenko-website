@@ -1303,7 +1303,7 @@ a.mpill--dark:hover { border-color:rgba(255,255,255,.45); background:rgba(255,25
 .cs-view-meta .cs-lines { grid-column:2; grid-row:1 / span 2; display:grid; gap:12px; }
 .cs-x { position:absolute; top:18px; right:18px; z-index:2; width:38px; height:38px; border-radius:50%; border:0; background:rgba(255,255,255,.9); color:var(--ink-2); display:grid; place-items:center; cursor:pointer; backdrop-filter:blur(8px); }
 .cs-x svg { width:16px; height:16px; }
-@media (max-width:640px) { .cs-view-meta { grid-template-columns:1fr; } .cs-view-meta .cs-lines { grid-column:1; grid-row:auto; } }
+@media (max-width:640px) { .cs-view-meta { grid-template-columns:1fr; } .cs-view-meta .cs-lines { grid-column:1; grid-row:auto; } .cs-view-meta .cs-line { grid-column:1; } .cs-view-meta .cs-line:first-of-type { grid-row:auto; } }
 @media (prefers-reduced-motion:reduce) { .cs-view, .cs-view::backdrop { transition:none; } }
 .cs-view-meta .cs-line, .cs-view-meta .cs-tags { max-width:none !important; margin:0 !important; text-align:left; }
 
@@ -1751,3 +1751,31 @@ a.mpill--dark:hover { border-color:rgba(255,255,255,.45); background:rgba(255,25
 .wc-tx { opacity:1; transition:opacity .5s ease, transform .6s var(--e-out), filter .6s var(--e-out); }
 .wc-bb.typing .wc-dots { opacity:1; }
 .wc-bb.typing .wc-tx { opacity:0; transform:translateY(4px); filter:blur(3px); }
+/* v5.4: cases switch with quiet hairline segments, no arrows, no note */
+.cs-nav { margin-top:14px !important; }
+.cs-dots { display:flex; gap:6px; }
+.cs-dots button { position:relative; width:26px; height:20px; padding:0; border:0; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.cs-dots button::before { content:""; position:absolute; left:0; right:0; top:9px; height:2px; border-radius:2px; background:rgba(0,0,0,.12); }
+.cs-dots button::after { content:""; position:absolute; left:0; right:0; top:9px; height:2px; border-radius:2px; background:var(--ink-2); transform:scaleX(0); transform-origin:left; transition:transform .55s var(--e-out); }
+.cs-dots button.on::after { transform:scaleX(1); }
+@media (hover:hover) and (pointer:fine) { .cs-dots button:not(.on):hover::before { background:rgba(0,0,0,.28); } }
+.s-output.v3c { padding-bottom:clamp(3.5rem,7vw,5rem); }
+/* Process: Learn and Build use the reference orbs (explore, generate), Shape keeps its search orb */
+.v3-step canvas.p-orb { display:block; width:58px; height:58px; color:#fff; transition:opacity 1s var(--e-out), filter 1s var(--e-out); }
+.fx-on .v3-step:not(.lit) canvas.p-orb { opacity:.28; filter:blur(1px); }
+@media (min-width:701px) { .v3-step:nth-child(3) canvas.p-orb { transition-delay:.6s; } }
+@media (max-width:700px) { .v3-step canvas.p-orb { width:44px; height:44px; } }
+.v3-step canvas.p-orb { width:50px; height:50px; margin:4px auto; color:rgba(242,242,239,.78); }
+@media (max-width:700px) { .v3-step canvas.p-orb { width:38px; height:38px; margin:3px auto; } }
+/* v5.6: smoother Output tab switch, crossfade + height morph instead of an instant cut */
+.seg-panels.fmt-locked { overflow:hidden; transition:height .42s var(--e-out); }
+.fmt .seg-panel.fmt-leaving { animation:segLeave .2s ease forwards; pointer-events:none; }
+@keyframes segLeave { to { opacity:0; transform:translateY(-6px); filter:blur(4px); } }
+/* v5.7: the marquee band can be dragged by hand; JS now drives its position */
+.marq-track { user-select:none; -webkit-user-select:none; }
+/* v5.8: case cards — only the image zooms as it scrolls (text stays crisp), and the rounded image corners get a compositing hint so they don't leave stray dark pixels mid-swipe */
+.cs-slide .sw-media { will-change:transform; transform:translateZ(0); -webkit-backface-visibility:hidden; backface-visibility:hidden; background:#e9e9ec; }
+.cs-slide .sw-media img { will-change:auto; }
+.cs-slide { transform:none !important; }
+/* v5.9: neat emphasis in the Human lead paragraph, matching the site's weight-600 convention */
+.v3-lead b { font-weight:600; color:var(--ink-2); }
