@@ -1490,3 +1490,11 @@ a.mpill--dark:hover { border-color:rgba(255,255,255,.45); background:rgba(255,25
   .nav-panel a.active::after { opacity:1; }
 }
 @media (prefers-reduced-motion:reduce) { .nav-panel, .nav-panel a, .nav-scrim, .nav-menu i { transition:none !important; } }
+/* v4.2: compact centred phone menu */
+@media (max-width:767px) {
+  .nav-panel { top:58px; width:180px; padding:6px; border-radius:20px; clip-path:inset(0 0 100% 0 round 20px); }
+  .nav.open .nav-panel { clip-path:inset(0 0 0 0 round 20px); }
+  .nav-panel a { position:relative; justify-content:center; padding:9px 12px; font-size:15px; letter-spacing:-.01em; color:#3a3a3c; }
+  .nav-panel a.active { color:var(--ink-2); }
+  .nav-panel a::after { position:absolute; left:18px; top:50%; width:5px; height:5px; margin-top:-2.5px; }
+}
