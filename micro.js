@@ -74,6 +74,7 @@
       if (p) { p.hidden = !on; }
     });
     place(t); if (focus) t.focus();
+    var t0 = performance.now(); (function follow(now) { place(t); if (now - t0 < 340) requestAnimationFrame(follow); })(t0);
   };
   tabs.forEach(function (t, i) {
     t.addEventListener('click', function () { pick(t); });

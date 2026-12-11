@@ -1160,3 +1160,24 @@ a.mpill--dark:hover { border-color:rgba(255,255,255,.45); background:rgba(255,25
 .s-human.v3c .hu-pic { margin-top:0; }
 .v3-hands { margin:clamp(1.8rem,3.4vw,2.4rem) 0 0; font-family:var(--mono); font-size:11.5px; color:#9a9a94; }
 .v3-hands + .v3-tags { margin-top:12px; }
+
+/* v3.4: cases live inside each format; the active tab carries a small orb */
+.seg button { display:inline-flex; align-items:center; }
+.seg button canvas.orb-ref { width:0; height:14px; margin-right:0; opacity:0; color:var(--ink-2); flex-shrink:0;
+  transition:width .3s var(--e-out), margin-right .3s var(--e-out), opacity .25s ease; }
+.seg button[aria-selected="true"] canvas.orb-ref { width:14px; margin-right:8px; opacity:1; }
+.seg-panel { animation:segIn .5s var(--e-out); }
+@keyframes segIn { from { opacity:0; transform:translateY(8px); filter:blur(4px); } }
+.fmt p { max-width:32em; }
+.cs-k { margin:clamp(2.6rem,5vw,3.4rem) 0 14px !important; font-family:var(--mono); font-size:11.5px !important; color:#9a9a94 !important; }
+.cs-grid { width:100%; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; text-align:left; }
+.cs { background:#fff; border-radius:18px; padding:8px; }
+.cs .sw-media { aspect-ratio:4/3; border-radius:12px; background:#e9e9ec; }
+.cs .sw-media img { top:0; height:100%; opacity:1; }
+.cs .wk-meta p.log-st { margin:0; font-size:13px; color:#55555a; max-width:none; }
+.cs .wk-meta ul li { font-size:13.5px; }
+.cs-note { margin:16px 0 0; font-size:12.5px; color:#9a9a94; }
+@media (max-width:640px) { .cs-grid { grid-template-columns:1fr; } }
+@media (prefers-reduced-motion:reduce) { .seg button canvas.orb-ref { transition:none; } }
+.seg button canvas.orb-ref { width:14px; margin-left:-14px; margin-right:0; transform:scale(.6); transition:margin .3s var(--e-out), opacity .25s ease, transform .3s var(--e-out); }
+.seg button[aria-selected="true"] canvas.orb-ref { margin-left:0; margin-right:8px; transform:none; }
