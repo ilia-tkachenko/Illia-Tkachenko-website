@@ -20,3 +20,17 @@
     set(c, 'idle');
   });
 })();
+
+/* The path so far: each row opens for a little more, one at a time. */
+(function () {
+  var rows = Array.prototype.slice.call(document.querySelectorAll('.path-row'));
+  rows.forEach(function (row) {
+    var btn = row.querySelector('.path-top');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var open = !row.classList.contains('is-open');
+      rows.forEach(function (r) { r.classList.remove('is-open'); var b = r.querySelector('.path-top'); if (b) b.setAttribute('aria-expanded', 'false'); });
+      if (open) { row.classList.add('is-open'); btn.setAttribute('aria-expanded', 'true'); }
+    });
+  });
+})();
