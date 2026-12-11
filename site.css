@@ -1222,3 +1222,25 @@ a.mpill--dark:hover { border-color:rgba(255,255,255,.45); background:rgba(255,25
 .v3-bio p + p { font-size:15px; }
 .cs-tags { margin:0 auto !important; max-width:none !important; }
 .marq--orbs .mq-m { color:rgba(242,242,239,.62); }
+
+/* v3.6: tighter Human top, brighter Process orbs linked by a drawn line with a soft pulse */
+.s-human.v3c { padding-top:clamp(4rem,7vw,5.5rem); }
+.v3-steps { --g:clamp(1.5rem,4vw,3rem); gap:var(--g); }
+.v3-step { position:relative; }
+.v3-step canvas.orb { width:58px; height:58px; color:#fff; }
+@media (min-width:701px) {
+  .v3-step:not(:last-child)::after { content:""; position:absolute; top:29px; left:calc(50% + 46px); width:calc(100% + var(--g) - 92px); height:1px;
+    background:rgba(255,255,255,.18); transform:scaleX(0); transform-origin:left; transition:transform 1.1s var(--e-out) .5s; }
+  .fx-on .v3-step.fx-in:not(:last-child)::after, .v3-step:not(.fx-fade):not(:last-child)::after { transform:scaleX(1); }
+  .v3-step:not(:last-child)::before { content:""; position:absolute; z-index:1; top:27px; left:calc(50% + 46px); width:5px; height:5px; border-radius:50%;
+    background:var(--accent); box-shadow:0 0 8px var(--accent); opacity:0; animation:pulse-go 4.2s ease-in-out infinite 1.8s; --len:calc(100% + var(--g) - 97px); }
+  .v3-step:nth-child(2)::before { animation-delay:3.2s; }
+}
+@keyframes pulse-go {
+  0% { opacity:0; left:calc(50% + 46px); }
+  5% { opacity:1; }
+  30% { opacity:1; }
+  34% { opacity:0; left:calc(150% + var(--g) - 51px); }
+  100% { opacity:0; left:calc(150% + var(--g) - 51px); }
+}
+@media (prefers-reduced-motion:reduce) { .v3-step::before { display:none; } .v3-step::after { transition:none; } }
