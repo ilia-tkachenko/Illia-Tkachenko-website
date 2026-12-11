@@ -1181,3 +1181,44 @@ a.mpill--dark:hover { border-color:rgba(255,255,255,.45); background:rgba(255,25
 @media (prefers-reduced-motion:reduce) { .seg button canvas.orb-ref { transition:none; } }
 .seg button canvas.orb-ref { width:14px; margin-left:-14px; margin-right:0; transform:scale(.6); transition:margin .3s var(--e-out), opacity .25s ease, transform .3s var(--e-out); }
 .seg button[aria-selected="true"] canvas.orb-ref { margin-left:0; margin-right:8px; transform:none; }
+
+/* v3.5 */
+/* Process: lighter orbs, green dot inside the number pill */
+.v3-step canvas.orb { width:54px; height:54px; }
+.v3-n code { display:inline-flex; align-items:center; gap:6px; }
+.v3-n code i { width:5px; height:5px; border-radius:50%; background:var(--accent); }
+.v3-n > i { display:none; }
+
+/* band: bold sans and light mono, alternating */
+.marq--orbs .mq-b { font-family:Inter, sans-serif; font-size:13.5px; font-weight:600; letter-spacing:-.01em; color:rgba(242,242,239,.92); }
+.marq--orbs .mq-m { font-family:var(--mono); font-size:12px; font-weight:400; letter-spacing:0; color:rgba(242,242,239,.5); }
+
+/* Output cases: one 16:9 case per view, centred, swipe or arrows */
+.cs-car { width:100%; }
+.cs-track { position:relative; display:grid; grid-auto-flow:column; grid-auto-columns:100%; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory;
+  overscroll-behavior-x:contain; scrollbar-width:none; }
+.cs-track::-webkit-scrollbar { display:none; }
+.cs-track:focus-visible { outline:2px solid var(--ink-2); outline-offset:4px; border-radius:20px; }
+.cs-slide { scroll-snap-align:center; background:#fff; border-radius:20px; padding:8px; }
+.cs-slide .sw-media { aspect-ratio:16/9; border-radius:14px; background:#e9e9ec; }
+.cs-slide .sw-media img { top:0; height:100%; opacity:1; }
+.cs-meta { padding:18px 16px 14px; text-align:center; }
+.cs-tags { margin:0 !important; font-family:var(--mono); font-size:11.5px !important; color:#9a9a94 !important; }
+.cs-meta h4 { margin:8px 0 10px; font-size:17px; font-weight:500; letter-spacing:-.015em; color:var(--ink-2); }
+.cs-line { margin:4px auto 0 !important; font-size:14px !important; color:var(--grey) !important; }
+.cs-line span { display:inline-block; margin-right:8px; font-family:var(--mono); font-size:11px; color:#b0b0ab; }
+.cs-nav { display:flex; align-items:center; justify-content:center; gap:14px; margin-top:16px; }
+.cs-dots { display:flex; gap:6px; }
+.cs-dots b { width:6px; height:6px; border-radius:50%; background:#cfcfd2; transition:background-color .25s ease, width .3s var(--e-out); }
+.cs-dots b.on { width:18px; border-radius:3px; background:var(--ink-2); }
+.cs-k { margin-top:clamp(2.2rem,4vw,2.8rem) !important; }
+
+/* Connect: a quiet accent above the heading, not a button */
+.deco-pill { display:inline-flex; align-items:center; gap:9px; margin-bottom:22px; padding:9px 18px 9px 13px; border-radius:999px; background:#141414; color:#fff;
+  font-size:13.5px; font-weight:500; pointer-events:none; user-select:none; }
+.deco-pill canvas.orb-ref { width:18px; height:18px; color:#fff; }
+.v3c p, .v3c h2, .v3c h3, .v3c h4 { text-wrap:balance; }
+.v3-bio { max-width:31em; }
+.v3-bio p + p { font-size:15px; }
+.cs-tags { margin:0 auto !important; max-width:none !important; }
+.marq--orbs .mq-m { color:rgba(242,242,239,.62); }
