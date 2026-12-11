@@ -34,3 +34,28 @@
     });
   });
 })();
+
+/* Breadcrumb extensions turn over quietly, like a counter (exe -> bio -> id ...).
+   Staggered, slow, paused when the tab is hidden; off under reduced motion. */
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els = Array.prototype.slice.call(document.querySelectorAll('.cr-ext[data-ext]'));
+  els.forEach(function (el, n) {
+    var list = el.dataset.ext.split(','), i = 0;
+    el.textContent = '';
+    var roll = document.createElement('span'); roll.className = 'cr-roll';
+    var a = document.createElement('span'); a.textContent = '.' + list[0];
+    roll.appendChild(a); el.appendChild(roll);
+    el.style.width = a.offsetWidth + 'px';
+    var turn = function () {
+      if (document.hidden) return;
+      i = (i + 1) % list.length;
+      var b = document.createElement('span'); b.textContent = '.' + list[i];
+      roll.appendChild(b);
+      el.style.width = b.offsetWidth + 'px';
+      requestAnimationFrame(function () { roll.classList.add('go'); });
+      setTimeout(function () { roll.classList.remove('go'); roll.removeChild(roll.firstChild); }, 900);
+    };
+    setTimeout(function () { turn(); setInterval(turn, 4200); }, 1800 + n * 700);
+  });
+})();
