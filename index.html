@@ -752,7 +752,7 @@ function initScrollFx() {
           var raf = 0;
           function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
           ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.addEventListener(ev, stop, { passive: true }); });
-          function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+          function ease(t) { return -(Math.cos(Math.PI * t) - 1) / 2; } /* sine in-out: soft start, soft landing */
           document.addEventListener('click', function (e) {
             var a = e.target.closest && e.target.closest('a[href^="#"]');
             if (!a || a.getAttribute('href') === '#') return;
@@ -763,13 +763,19 @@ function initScrollFx() {
             var max = document.documentElement.scrollHeight - window.innerHeight;
             var from = window.scrollY, to = Math.min(max, Math.max(0, t.getBoundingClientRect().top + from - off)), d = to - from;
             if (reduce || Math.abs(d) < 2) { window.scrollTo(0, to); return; }
-            var dur = Math.min(1500, Math.max(700, Math.abs(d) * 0.35)), t0 = performance.now();
+            var dur = Math.min(1900, Math.max(1000, Math.sqrt(Math.abs(d)) * 30));
+            var fromMenu = !!a.closest('.nav-panel');
             stop();
-            (function step(now) {
-              var k = Math.min(1, (now - t0) / dur);
-              window.scrollTo(0, from + d * ease(k));
-              raf = k < 1 ? requestAnimationFrame(step) : 0;
-            })(t0);
+            /* from the phone menu, let the panel fold away first */
+            setTimeout(function () {
+              from = window.scrollY; d = to - from;
+              var t0 = performance.now();
+              (function step(now) {
+                var k = Math.min(1, (now - t0) / dur);
+                window.scrollTo(0, Math.round((from + d * ease(k)) * 10) / 10);
+                raf = k < 1 ? requestAnimationFrame(step) : 0;
+              })(t0);
+            }, fromMenu ? 220 : 0);
           });
         })();
 
