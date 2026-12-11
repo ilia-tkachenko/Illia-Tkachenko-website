@@ -260,7 +260,7 @@
         <span class="hu-par" data-fx="parallax" data-speed="-22"><button type="button" class="pt-btn hu-pic fx-fade" data-fx="fade" aria-label="Enlarge portrait"><img src="portrait.jpg" alt="Illia Tkachenko" width="780" height="726" loading="lazy" /></button></span>
         <h2 class="v3-h" data-fx="mask">Hello, I&rsquo;m Illia Tkachenko.</h2>
         <p class="v3-role v3-role--plain fx-fade" data-fx="fade" data-delay="120">Creative director with a marketing&nbsp;mindset</p>
-        <p class="v3-lead fx-fade" data-fx="fade" data-delay="160">I bring together marketing expertise, creative thinking and visual production, combining proven approaches with new digital tools and AI to turn ideas into meaningful solutions.</p>
+        <p class="v3-lead" data-fx="scrub" data-mode="color">I bring together marketing expertise, creative thinking and visual production, combining proven approaches with new digital tools and AI to turn ideas into meaningful solutions.</p>
 
         <div class="v3-bio">
           <!-- Roles confirmed by Illia: editor, creative director. Add more when known. -->
@@ -583,7 +583,7 @@ function initScrollFx() {
         // scrubbed words
         scrubs.forEach((s) => {
             const r = s.el.getBoundingClientRect();
-            const p = clamp((h * 0.86 - r.top) / (r.height + h * 0.3));
+            const p = clamp((h * 0.78 - r.top) / (r.height + h * 0.55));
             if (p === s.last)
                 return;
             s.last = p;

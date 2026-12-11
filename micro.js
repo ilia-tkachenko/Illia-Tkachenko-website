@@ -67,14 +67,30 @@
   var pill = seg.querySelector('.seg-pill');
   var tabs = Array.prototype.slice.call(seg.querySelectorAll('[role="tab"]'));
   var place = function (t) { pill.style.width = t.offsetWidth + 'px'; pill.style.transform = 'translateX(' + t.offsetLeft + 'px)'; };
+  var panelsWrap = seg.parentElement.querySelector('.seg-panels');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var swapping = false;
   var pick = function (t, focus) {
-    tabs.forEach(function (o) {
-      var on = o === t, p = document.getElementById(o.getAttribute('aria-controls'));
-      o.setAttribute('aria-selected', on); o.tabIndex = on ? 0 : -1;
-      if (p) { p.hidden = !on; }
-    });
+    if (t.getAttribute('aria-selected') === 'true' || swapping) { if (focus) t.focus(); return; }
+    var oldPanel = tabs.map(function (o) { return document.getElementById(o.getAttribute('aria-controls')); }).filter(function (p) { return p && !p.hidden; })[0];
+    var newPanel = document.getElementById(t.getAttribute('aria-controls'));
+    tabs.forEach(function (o) { var on = o === t; o.setAttribute('aria-selected', on); o.tabIndex = on ? 0 : -1; });
     place(t); if (focus) t.focus();
     var t0 = performance.now(); (function follow(now) { place(t); if (now - t0 < 340) requestAnimationFrame(follow); })(t0);
+    if (reduce || !panelsWrap || !oldPanel || oldPanel === newPanel) {
+      if (oldPanel) oldPanel.hidden = true; if (newPanel) newPanel.hidden = false; return;
+    }
+    swapping = true;
+    var fromH = panelsWrap.getBoundingClientRect().height;
+    panelsWrap.style.height = fromH + 'px'; panelsWrap.classList.add('fmt-locked');
+    oldPanel.classList.add('fmt-leaving');
+    setTimeout(function () {
+      oldPanel.classList.remove('fmt-leaving'); oldPanel.hidden = true;
+      newPanel.hidden = false;
+      var toH = panelsWrap.scrollHeight;
+      panelsWrap.style.height = toH + 'px';
+      setTimeout(function () { panelsWrap.classList.remove('fmt-locked'); panelsWrap.style.height = ''; swapping = false; }, 420);
+    }, 200);
   };
   tabs.forEach(function (t, i) {
     t.addEventListener('click', function () { pick(t); });
@@ -217,4 +233,62 @@
   dlg.querySelector('.cs-x').addEventListener('click', close);
   dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
   dlg.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
+})();
+
+/* Marquee bands: draggable. Pointer-drag stops the drift and scrubs it by hand; on release it glides back up to cruising speed. */
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+  document.querySelectorAll('.marq-track').forEach(function (track) {
+    var wrap = track.closest('.marq');
+    var setEl = track.children[0];
+    if (!setEl) return;
+    var dur = parseFloat(getComputedStyle(track).animationDuration) || 60;
+    var setW = 0, speed = 0, pos = 0, vel = 0, dragging = false, startX = 0, startPos = 0, last = { t: 0, x: 0 }, raf = 0;
+    var measure = function () {
+      setW = setEl.getBoundingClientRect().width;
+      speed = setW / (dur * 1000);
+      if (!dragging) pos = ((pos % setW) + setW) % setW * -1;
+    };
+    measure();
+    track.style.animation = 'none';
+    track.style.willChange = 'transform';
+    track.style.touchAction = 'pan-y';
+    track.style.cursor = 'grab';
+    var apply = function () { track.style.transform = 'translate3d(' + pos.toFixed(2) + 'px,0,0)'; };
+    var norm = function () { while (pos > 0) pos -= setW; while (pos <= -setW) pos += setW; };
+    vel = -speed;
+    var tick = function (now) {
+      var dt = last.rt ? Math.min(40, now - last.rt) : 16; last.rt = now;
+      if (!dragging) {
+        vel += (-speed - vel) * 0.04;
+        pos += vel * dt; norm(); apply();
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    var pts = [];
+    track.addEventListener('pointerdown', function (e) {
+      dragging = true; startX = e.clientX; startPos = pos; pts = [{ t: performance.now(), x: e.clientX }];
+      track.setPointerCapture(e.pointerId); track.style.cursor = 'grabbing';
+    });
+    track.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      pos = startPos + (e.clientX - startX); norm(); apply();
+      pts.push({ t: performance.now(), x: e.clientX }); if (pts.length > 6) pts.shift();
+    });
+    var release = function (e) {
+      if (!dragging) return;
+      dragging = false; track.style.cursor = 'grab';
+      try { track.releasePointerCapture(e.pointerId); } catch (err) {}
+      if (pts.length > 1) {
+        var a = pts[0], b = pts[pts.length - 1], dt = b.t - a.t;
+        vel = dt > 0 ? (b.x - a.x) / dt : -speed;
+      } else vel = -speed;
+      vel = Math.max(-speed * 6, Math.min(speed * 6, vel));
+    };
+    track.addEventListener('pointerup', release);
+    track.addEventListener('pointercancel', release);
+    window.addEventListener('resize', measure);
+  });
 })();

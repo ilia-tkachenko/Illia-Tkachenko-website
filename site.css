@@ -1767,3 +1767,12 @@ a.mpill--dark:hover { border-color:rgba(255,255,255,.45); background:rgba(255,25
 @media (max-width:700px) { .v3-step canvas.p-orb { width:44px; height:44px; } }
 .v3-step canvas.p-orb { width:50px; height:50px; margin:4px auto; color:rgba(242,242,239,.78); }
 @media (max-width:700px) { .v3-step canvas.p-orb { width:38px; height:38px; margin:3px auto; } }
+/* v5.5: scroll-scrubbed line/word reveal for the Human lead paragraph */
+.fx-w { transition:color .2s linear; }
+@media (prefers-reduced-motion:reduce) { [data-fx="scrub"] .fx-w { color:inherit !important; filter:none !important; transform:none !important; } }
+/* v5.6: smoother Output tab switch, crossfade + height morph instead of an instant cut */
+.seg-panels.fmt-locked { overflow:hidden; transition:height .42s var(--e-out); }
+.fmt .seg-panel.fmt-leaving { animation:segLeave .2s ease forwards; pointer-events:none; }
+@keyframes segLeave { to { opacity:0; transform:translateY(-6px); filter:blur(4px); } }
+/* v5.7: the marquee band can be dragged by hand; JS now drives its position */
+.marq-track { user-select:none; -webkit-user-select:none; }
